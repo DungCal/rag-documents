@@ -1,6 +1,13 @@
 ### ▶ SEAT ADJUSTMENT
 
-![](4a03e69761e17bb032d6c30d0782de032b63e187b513c9c09ddf78a4b10b89f0.jpg)
+![](images/4a03e69761e17bb032d6c30d0782de032b63e187b513c9c09ddf78a4b10b89f0.jpg)
+
+<details>
+<summary>text_image</summary>
+
+BACK ANGLE LEVER
+SLIDING LEVER SAFETY BELT
+</details>
 
 #### - Seat sliding
 
@@ -22,13 +29,22 @@ Its height can be adjusted by pressing the lock on the seatback and headrest mou
 
 Before driving, adjust the length of the seat belt properly and fit its tongue into the receptacle until it clicks.
 
-#### WARNING
+> **WARNING**
+>
+> - Make sure to fasten your seat belt to protect yourself in case of rollover or collision.
+> - Never adjust the seat during driving.
 
-- Make sure to fasten your seat belt to protect yourself in case of rollover or collision.
+![](images/996815d3c13cba21c19aed8cd279e08a978b0876a7b1c563711a36b12b220406.jpg)
 
-- Never adjust the seat during driving.
+<details>
+<summary>text_image</summary>
 
-![](996815d3c13cba21c19aed8cd279e08a978b0876a7b1c563711a36b12b220406.jpg)
+SEAT ROTATING
+ADJUSTMENT LEVER
+SEAT HEIGHT
+ADJUSTMENT SWITCH
+UP DOWN
+</details>
 
 #### - Seat rotating adjustment
 

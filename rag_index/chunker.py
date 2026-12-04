@@ -1,16 +1,26 @@
-"""Hierarchical chunk splitting with parent heading context.
+"""BGE-M3 token-aware hierarchical chunk splitting with parent heading context.
 
-New chunking rules:
-  1. For each ## chunk (file), count tokens
-  2. If tokens <= MAX_CHUNK_TOKENS: keep as single chunk
-  3. If tokens > MAX_CHUNK_TOKENS: split at ### headings
-  4. For each ### chunk:
-     a. Add parent ## heading as prefix
-     b. Add parent ## heading + next ### heading as suffix
-     c. Count tokens
-     d. If tokens > MAX_CHUNK_TOKENS: split at #### headings or recursive
+Splitting rules (measured with BAAI/bge-m3 tokenizer against MAX_CHUNK_TOKENS=2048):
+  1. For each ## section chunk (or special chunk), count BGE-M3 tokens.
+  2. If tokens <= MAX_CHUNK_TOKENS: keep as a single chunk.
+  3. If tokens > MAX_CHUNK_TOKENS:
+     a. Split ## section at ### headings (preserving any preamble before first ###).
+     b. Prepend parent ## heading as breadcrumb prefix to each ### sub-chunk.
+     c. If any ### sub-chunk still exceeds MAX_CHUNK_TOKENS:
+        - Split at #### headings (preserving any preamble before first ####)
+          with [##, ###] breadcrumb prefix.
+        - If no #### headings exist (or a #### sub-chunk still overflows), fall back
+          to paragraph/block-aware RecursiveCharacterTextSplitter sized to
+          (MAX_CHUNK_TOKENS - prefix_overhead) so intact blocks (e.g. HTML tables)
+          stay unbroken whenever possible.
+
+CLI usage (from repo root):
+    python -m rag_index.chunker
 """
 
+from __future__ import annotations
+
+import argparse
 import json
 import re
 from pathlib import Path
@@ -20,29 +30,17 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from . import config
 from .logging_config import logger
 from .noise_filter import filter_noise
-from .token_counter import count_tokens
+from .token_counter import count_tokens, get_tokenizer_name
 
 HEADING4_RE = re.compile(r"^####\s+(.+)$")
 HEADING3_RE = re.compile(r"^###\s+(.+)$")
 HEADING2_RE = re.compile(r"^##\s+(.+)$")
 
 
-def _get_heading_level(heading: str) -> int:
-    """Determine heading level from heading string prefix."""
-    if heading.startswith("####"):
-        return 4
-    elif heading.startswith("###"):
-        return 3
-    elif heading.startswith("##"):
-        return 2
-    elif heading.startswith("#"):
-        return 1
-    return 2  # default
-
-
 # ---------------------------------------------------------------------------
 # Index / chunk I/O
 # ---------------------------------------------------------------------------
+
 
 def load_index_records(index_jsonl: str | Path) -> list[dict]:
     records = []
@@ -54,7 +52,7 @@ def load_index_records(index_jsonl: str | Path) -> list[dict]:
     return records
 
 
-def load_chunks(records: list[dict]) -> list[dict]:
+def load_chunks(records: list[dict]):
     """Yield one dict per (chunk_file, index record) with full metadata + content."""
     base = Path(config.CHUNKS_DIR)
     for rec in records:
@@ -66,43 +64,128 @@ def load_chunks(records: list[dict]) -> list[dict]:
             continue
         yield {
             **rec,
-            "content": path.read_text(encoding="utf-8"),
+            "content": path.read_text(encoding="utf-8").strip(),
         }
 
 
-def _sanitize_filename(name: str) -> str:
-    """Sanitize a string to be used as a filename."""
-    invalid = '<>:"/\\|?*\x00-\x1f'
-    for c in invalid:
-        name = name.replace(c, "_")
-    name = re.sub(r"_+", "_", name)
-    if len(name) > 100:
-        name = name[:100]
-    return name
+def _slugify_part(text: str, max_len: int = 44) -> str:
+    """Create a filesystem-safe slug for a sub-heading filename suffix."""
+    t = re.sub(r"^#{1,6}\s+", "", text.strip())
+    t = re.sub(r"^[▶•\-\*]\s*", "", t)
+    t = re.sub(r"[^A-Za-z0-9]+", "_", t).strip("_").lower()
+    if len(t) > max_len:
+        t = t[:max_len].rstrip("_")
+    return t or "part"
+
+
+def _strip_md_ext(rel_path: str) -> tuple[str, str]:
+    """Split 'sections/A_01_foo.md' -> ('sections', 'A_01_foo')."""
+    norm = rel_path.replace("\\", "/")
+    if "/" in norm:
+        folder, name = norm.rsplit("/", 1)
+    else:
+        folder, name = "", norm
+    if name.endswith(".md"):
+        name = name[:-3]
+    return folder, name
+
+
+def _make_child_chunk_file(parent_rel_path: str, suffix: str) -> str:
+    folder, stem = _strip_md_ext(parent_rel_path)
+    filename = f"{stem}__{suffix}.md"
+    return f"{folder}/{filename}" if folder else filename
+
+
+def _strip_leading_hashes(heading: str) -> str:
+    return re.sub(r"^#{1,6}\s+", "", heading.strip()).strip()
 
 
 # ---------------------------------------------------------------------------
-# Noise pre-filtering
+# Noise pre-filtering & text formatting helpers
 # ---------------------------------------------------------------------------
+
 
 def prefilter_content(chunk: dict) -> dict:
     """Apply noise filter to chunk content in-place and return it."""
     if config.NOISE_FILTER_ENABLED:
-        chunk["content"] = filter_noise(chunk["content"])
+        chunk["content"] = filter_noise(chunk["content"]).strip()
     return chunk
 
 
+def _chapter_heading(chunk: dict) -> str | None:
+    """Return top-level '# <CHAPTER>' heading for section chunks, or None for special chunks."""
+    chapter = (chunk.get("chapter") or "").strip()
+    if not chapter:
+        return None
+    return chapter if chapter.startswith("#") else f"# {chapter}"
+
+
+def _chunk_text(chunk: dict) -> str:
+    """Build full text for a chunk with top-level # chapter heading (if any), no duplicates."""
+    chapter_h1 = _chapter_heading(chunk)
+    heading = (chunk.get("heading") or "").strip()
+    content = (chunk.get("content") or "").strip()
+    body = content
+    if heading and not content:
+        body = heading
+    elif heading and content:
+        first_line = content.splitlines()[0].strip()
+        if not (
+            first_line == heading
+            or _strip_leading_hashes(first_line).upper() == _strip_leading_hashes(heading).upper()
+        ):
+            body = f"{heading}\n\n{content}".strip()
+    return _build_prefixed_text([chapter_h1] if chapter_h1 else [], body)
+
+
+def _build_prefixed_text(ancestors: list[str], body: str) -> str:
+    """Join non-empty ancestor breadcrumb headings with body text (prefix-only, no duplicates)."""
+    parts: list[str] = []
+    for h in ancestors:
+        h_clean = (h or "").strip()
+        if h_clean and (not parts or parts[-1] != h_clean):
+            parts.append(h_clean)
+    body_clean = (body or "").strip()
+    if body_clean:
+        # Avoid duplicating the last ancestor heading if body already starts with it
+        first_line = body_clean.splitlines()[0].strip()
+        if parts and first_line == parts[-1]:
+            parts.pop()
+        parts.append(body_clean)
+    return "\n\n".join(parts).strip()
+
+
+def _build_full_text_with_parent(
+    parent_heading: str, content: str, next_heading: str | None = None
+) -> str:
+    """Backwards-compatible helper: prepend parent heading breadcrumb (prefix-only)."""
+    _ = next_heading  # intentionally unused (prefix-only design avoids next-topic pollution)
+    return _build_prefixed_text([parent_heading] if parent_heading else [], content)
+
+
+def _strip_leading_heading_line(text: str, heading: str | None) -> str:
+    """Remove a leading heading line matching `heading` from preamble/body text."""
+    lines = text.splitlines()
+    if not lines or not heading:
+        return text.strip()
+    first = lines[0].strip()
+    if (
+        first == heading.strip()
+        or _strip_leading_hashes(first).upper() == _strip_leading_hashes(heading).upper()
+    ):
+        return "\n".join(lines[1:]).strip()
+    return text.strip()
+
+
 # ---------------------------------------------------------------------------
-# Recursive text splitter for token overflow
+# Intact-block / recursive fallback splitter for token overflow
 # ---------------------------------------------------------------------------
 
 
-def _split_text(text: str, chunk_size: int | None = None, overlap: int | None = None) -> list[str]:
-    size = chunk_size or config.RECURSIVE_CHUNK_SIZE
-    ov = overlap or config.RECURSIVE_OVERLAP
+def _split_text(text: str, chunk_size: int, overlap: int) -> list[str]:
     splitter = RecursiveCharacterTextSplitter(
-        chunk_size=size,
-        chunk_overlap=ov,
+        chunk_size=chunk_size,
+        chunk_overlap=overlap,
         length_function=count_tokens,
         separators=["\n\n", "\n", " ", ""],
     )
@@ -110,329 +193,321 @@ def _split_text(text: str, chunk_size: int | None = None, overlap: int | None = 
 
 
 def recursive_split_chunk(chunk: dict) -> list[dict]:
-    """Split a chunk's content with RecursiveCharacterTextSplitter.
+    """Split a leaf chunk that still exceeds MAX_CHUNK_TOKENS using BGE-M3 token counts.
 
-    Uses a token-aware length function so chunk_size is in tokens, not chars.
-    Accounts for parent context overhead when calculating effective chunk size.
-    Preserves parent_headings structure across splits.
+    Sizes effective budget to (MAX_CHUNK_TOKENS - prefix_overhead) so intact blocks
+    such as HTML tables stay whole whenever they fit within 2048 tokens.
     """
-    parent_headings = chunk.get("parent_headings", [])
-    next_heading = chunk.get("next_heading") or ""
-    # Calculate overhead from all parent headings
-    overhead = sum(count_tokens(p["content"]) for p in parent_headings) + count_tokens(next_heading) + 10
+    ancestors: list[str] = list(chunk.get("ancestor_headings") or [])
+    chapter_h1 = _chapter_heading(chunk)
+    if chapter_h1 and (not ancestors or ancestors[0] != chapter_h1):
+        ancestors.insert(0, chapter_h1)
+    heading = (chunk.get("heading") or "").strip()
+    if heading and (not ancestors or ancestors[-1] != heading):
+        ancestors.append(heading)
 
-    effective_size = max(256, config.RECURSIVE_CHUNK_SIZE - overhead)
+    body = _strip_leading_heading_line(chunk.get("content", ""), heading)
+    if not body:
+        body = chunk.get("content", "").strip()
 
-    parts = _split_text(chunk["content"], chunk_size=effective_size)
+    prefix_text = _build_prefixed_text(ancestors, "")
+    overhead = count_tokens(prefix_text) + 8 if prefix_text else 8
+
+    # Prefer intact paragraph/table boundaries without overlap when HTML tables are present
+    has_html_table = "<table" in body.lower()
+    overlap = 0 if has_html_table else min(config.RECURSIVE_OVERLAP, 100)
+
+    budget = min(config.MAX_CHUNK_TOKENS, max(config.RECURSIVE_CHUNK_SIZE, config.MAX_CHUNK_TOKENS))
+    effective_size = max(256, budget - overhead)
+
+    parts = _split_text(body, chunk_size=effective_size, overlap=overlap)
+
+    # Tighten slightly if any prefixed part still edges past MAX_CHUNK_TOKENS
+    for _ in range(3):
+        if not parts:
+            break
+        worst = max(count_tokens(_build_prefixed_text(ancestors, p)) for p in parts)
+        if worst <= config.MAX_CHUNK_TOKENS:
+            break
+        effective_size = max(128, effective_size - (worst - config.MAX_CHUNK_TOKENS) - 32)
+        parts = _split_text(body, chunk_size=effective_size, overlap=overlap)
+
     if len(parts) <= 1:
-        return [chunk]
+        full_text = _build_prefixed_text(ancestors, body)
+        return [{**chunk, "full_text": full_text, "token_count": count_tokens(full_text)}]
 
-    result = []
+    root_parent_file = chunk.get("parent_chunk_file") or chunk["chunk_file"]
+    root_parent_heading = chunk.get("parent_heading") or chunk.get("heading")
+
+    result: list[dict] = []
     for i, text in enumerate(parts):
-        full_text = _build_full_text_with_parent(parent_headings, text, next_heading)
-        c = {
-            **chunk,
-            "content": text,
-            "full_text": full_text,
-            "chunk_file": f"{chunk['chunk_file']}_part{i}",
-            "split_from": chunk["chunk_file"],
-        }
-        result.append(c)
+        full_text = _build_prefixed_text(ancestors, text)
+        child_file = _make_child_chunk_file(chunk["chunk_file"], f"part{i:02d}")
+        result.append(
+            {
+                **chunk,
+                "parent_heading": root_parent_heading,
+                "parent_chunk_file": root_parent_file,
+                "ancestor_headings": ancestors,
+                "chunk_file": child_file,
+                "split_from": chunk["chunk_file"],
+                "content": text.strip(),
+                "full_text": full_text,
+                "token_count": count_tokens(full_text),
+            }
+        )
+
     logger.debug(
-        "Recursive split %s -> %d parts (effective_size=%d, overhead=%d)",
-        chunk["chunk_file"], len(parts), effective_size, overhead,
+        "Recursive split %s -> %d parts (effective_size=%d, overhead=%d, overlap=%d)",
+        chunk["chunk_file"],
+        len(result),
+        effective_size,
+        overhead,
+        overlap,
     )
     return result
-
-
-# ---------------------------------------------------------------------------
-# Token counting helpers
-# ---------------------------------------------------------------------------
-
-def _chunk_text(chunk: dict) -> str:
-    """Build the full text that will be embedded for a chunk."""
-    parts = [p for p in (chunk.get("heading"), chunk.get("content")) if p]
-    return "\n\n".join(parts).strip()
-
-
-def _build_full_text_with_parent(parent_headings: list[dict], content: str, next_heading: str | None = None) -> str:
-    """Build full text for a chunk with parent heading context.
-    
-    parent_headings: list of dicts like [{"heading_level": 2, "content": "## 2. SAFE OPERATION..."}, ...]
-    
-    Format: prefix (parent headings) + content. Suffix (next heading) is intentionally
-    omitted to avoid duplication at file boundaries.
-    """
-    # Build prefix from all parent headings
-    prefix = "\n\n".join([p["content"] for p in parent_headings])
-    parts = [prefix, "", content]
-    # Suffix (next_heading + parent context) is omitted to prevent duplication
-    # when writing to .md files. If needed for embedding, use _chunk_text() instead.
-    return "\n\n".join(parts).strip()
 
 
 # ---------------------------------------------------------------------------
 # #### (level-4) splitting
 # ---------------------------------------------------------------------------
 
+
 def split_at_h4(chunk: dict) -> list[dict]:
-    """Split a level-3 chunk at #### headings into level-4 sub-chunks."""
+    """Split an oversized level-3 chunk at #### headings into level-4 sub-chunks.
+
+    Preserves any preamble text before the first #### heading as a level-4 preamble chunk.
+    """
     lines = chunk["content"].split("\n")
     h3_heading = chunk.get("heading")
-    h3_chunk_file = chunk.get("chunk_file")
-    # parent_headings is a list of dicts from the level-3 chunk (contains level-2 heading)
-    parent_headings = chunk.get("parent_headings", [])
-
-    # Append the current level-3 heading to the parent headings list for level-4 children
-    h3_prefixed = h3_heading or ""
-    # Add level-3 heading as the latest parent
-    updated_parent_headings = parent_headings + [{"heading_level": 3, "content": h3_prefixed}]
+    root_parent_file = chunk.get("parent_chunk_file") or chunk["chunk_file"]
+    root_parent_heading = chunk.get("parent_heading")
+    base_ancestors = list(chunk.get("ancestor_headings") or [])
+    if h3_heading and (not base_ancestors or base_ancestors[-1] != h3_heading):
+        base_ancestors.append(h3_heading)
+    base_hierarchy = list(chunk.get("hierarchy") or [])
 
     starts: list[tuple[int, str]] = []
     for i, line in enumerate(lines):
-        m = HEADING4_RE.match(line)
+        m = HEADING4_RE.match(line.strip())
         if m:
             starts.append((i, m.group(1).strip()))
 
     if not starts:
         return [chunk]
 
-    children = []
-    for idx, (start_i, h4_heading) in enumerate(starts):
-        end_i = starts[idx + 1][0] if idx + 1 < len(starts) else len(lines)
-        body_lines = lines[start_i + 1:end_i]
-        content = "\n".join(body_lines).strip()
+    children: list[dict] = []
 
-        # Determine next heading for suffix
-        next_heading = None
-        if idx + 1 < len(starts):
-            next_heading = f"#### {starts[idx + 1][1]}"
-
-        # Build full_text with parent context (now includes both level-2 and level-3)
-        child_content_with_heading = f"#### {h4_heading}\n\n{content}"
-        h4_next_suffix = None
-        if next_heading:
-            h4_next_suffix = f"{h3_prefixed}\n{next_heading}"
-        child_full_text = _build_full_text_with_parent(
-            updated_parent_headings, child_content_with_heading, h4_next_suffix
+    # Preserve preamble content before the first #### heading
+    preamble = "\n".join(lines[: starts[0][0]]).strip()
+    preamble = _strip_leading_heading_line(preamble, h3_heading)
+    if preamble:
+        full_text = _build_prefixed_text(base_ancestors, preamble)
+        children.append(
+            {
+                **chunk,
+                "chunk_type": "section",
+                "heading_level": 4,
+                "heading": h3_heading,
+                "parent_heading": root_parent_heading,
+                "parent_chunk_file": root_parent_file,
+                "ancestor_headings": base_ancestors,
+                "hierarchy": base_hierarchy,
+                "chunk_file": _make_child_chunk_file(chunk["chunk_file"], "h4_00_preamble"),
+                "split_from": chunk["chunk_file"],
+                "content": preamble,
+                "full_text": full_text,
+                "token_count": count_tokens(full_text),
+            }
         )
 
-        child = {
-            **chunk,
-            "chunk_type": "section",
-            "heading_level": 4,
-            "heading": f"#### {h4_heading}" if h4_heading else h4_heading,
-            "parent_headings": updated_parent_headings,
-            "parent_chunk_file": h3_chunk_file,
-            "chunk_file": f"{h3_chunk_file}_part{idx}",
-            "content": content,
-            "full_text": child_full_text,
-            "next_heading": next_heading,
-        }
-        children.append(child)
+    for idx, (start_i, h4_title) in enumerate(starts, 1):
+        end_i = starts[idx][0] if idx < len(starts) else len(lines)
+        body = "\n".join(lines[start_i + 1 : end_i]).strip()
+        h4_heading = f"#### {h4_title}"
+        body_with_heading = f"{h4_heading}\n\n{body}".strip() if body else h4_heading
+        full_text = _build_prefixed_text(base_ancestors, body_with_heading)
+        slug = _slugify_part(h4_title)
+        child_hierarchy = base_hierarchy + [h4_title]
+
+        children.append(
+            {
+                **chunk,
+                "chunk_type": "section",
+                "heading_level": 4,
+                "heading": h4_heading,
+                "parent_heading": root_parent_heading,
+                "parent_chunk_file": root_parent_file,
+                "ancestor_headings": base_ancestors,
+                "hierarchy": child_hierarchy,
+                "chunk_file": _make_child_chunk_file(chunk["chunk_file"], f"h4_{idx:02d}_{slug}"),
+                "split_from": chunk["chunk_file"],
+                "content": body,
+                "full_text": full_text,
+                "token_count": count_tokens(full_text),
+            }
+        )
 
     if len(children) > 1:
-        logger.debug(
-            "Split %s at #### -> %d sub-chunks", h3_chunk_file, len(children)
-        )
+        logger.debug("Split %s at #### -> %d sub-chunks", chunk["chunk_file"], len(children))
     return children
 
 
 # ---------------------------------------------------------------------------
-# Token overflow handling
+# Token overflow dispatcher
 # ---------------------------------------------------------------------------
 
-def handle_token_overflow(chunk: dict) -> list[dict]:
-    """If a chunk exceeds MAX_CHUNK_TOKENS, split it.
 
-    Checks full_text (with parent context) if available, else heading+content.
-    For level-3 (###) chunks: first try splitting at #### headings.
-    If that doesn't help or no #### headings exist, fall back to recursive.
-    For level-4 (####) and special/level-1/level-2 chunks: recursive split.
+def handle_token_overflow(chunk: dict) -> list[dict]:
+    """If a chunk exceeds MAX_CHUNK_TOKENS under BGE-M3, recursively split it.
+
+    - Level-3 (###) chunks first try splitting at #### headings.
+    - Level-4, special, or chunks without smaller headings fall back to
+      paragraph/block-aware recursive splitting.
     """
     text = chunk.get("full_text") or _chunk_text(chunk)
     tokens = count_tokens(text)
 
     if tokens <= config.MAX_CHUNK_TOKENS:
-        return [chunk]
+        return [{**chunk, "full_text": text, "token_count": tokens}]
 
     level = chunk.get("heading_level")
-
-    # Level-3: try #### split first
     if level == 3:
         h4_parts = split_at_h4(chunk)
         if len(h4_parts) > 1:
-            result = []
+            result: list[dict] = []
             for part in h4_parts:
                 result.extend(handle_token_overflow(part))
             return result
 
-    # All cases (level-3 without ####, level-4, special): recursive split
     logger.info(
-        "Chunk %s tokens=%d > %d, splitting recursively",
-        chunk["chunk_file"], tokens, config.MAX_CHUNK_TOKENS,
+        "Chunk %s tokens=%d > %d (no smaller headings), splitting by paragraph/block",
+        chunk["chunk_file"],
+        tokens,
+        config.MAX_CHUNK_TOKENS,
     )
     return recursive_split_chunk(chunk)
 
 
 # ---------------------------------------------------------------------------
-# ### (level-3) splitting with parent context
+# ### (level-3) splitting with parent heading breadcrumb
 # ---------------------------------------------------------------------------
 
+
 def split_section_at_h3(section: dict) -> list[dict]:
-    """Split a level-2 section chunk at ### headings into level-3 sub-chunks.
-    
-    Each sub-chunk includes parent heading context as list of dicts:
-      - parent_headings: [{"heading_level": 2, "content": "## 1. SAFETY INSTRUCTIONS"}]
-    """
+    """Split an oversized level-2 section chunk at ### headings into level-3 sub-chunks."""
     lines = section["content"].split("\n")
-    # Root level-2 chunk has no grandparent; use empty list for top-level
-    initial_parent_headings = section.get("parent_headings", [])
-    # For root ## chunks, the heading IS the parent heading
-    parent_heading = section.get("heading")  # e.g. "## 1. SAFETY INSTRUCTIONS"
+    parent_heading = section.get("heading")  # e.g. "## 2. SAFE OPERATION OF YOUR TRACTOR"
     parent_chunk_file = section.get("chunk_file")
+    chapter_h1 = _chapter_heading(section)
+    base_ancestors = [h for h in (chapter_h1, parent_heading) if h]
+    base_hierarchy = list(section.get("hierarchy") or [])
 
-    # Build initial parent_headings: if this is a root ## chunk, use its heading as level-2
-    if initial_parent_headings:
-        parent_headings = initial_parent_headings
-    elif parent_heading and parent_heading.startswith("##"):
-        parent_headings = [{"heading_level": 2, "content": parent_heading}]
-    else:
-        parent_headings = []
-
-    # Find ### headings
     starts: list[tuple[int, str]] = []
     for i, line in enumerate(lines):
-        m = HEADING3_RE.match(line)
+        m = HEADING3_RE.match(line.strip())
         if m:
             starts.append((i, m.group(1).strip()))
 
     if not starts:
-        # No ### headings: check if this section itself needs token splitting
-        return handle_token_overflow(section, parent_headings=parent_headings, parent_chunk_file=parent_chunk_file)
+        return handle_token_overflow(section)
 
-    # Collect content before first ### (if any)
-    first_h3_line = starts[0][0]
-    preamble = "\n".join(lines[:first_h3_line]).strip()
+    children: list[dict] = []
 
-    children = []
-    for idx, (start_i, h3) in enumerate(starts):
-        end_i = starts[idx + 1][0] if idx + 1 < len(starts) else len(lines)
-        body_lines = lines[start_i + 1:end_i]
-        content = "\n".join(body_lines).strip()
-
-        h3_prefixed = f"### {h3}"
-
-        # Determine next heading for suffix
-        next_heading = None
-        if idx + 1 < len(starts):
-            next_heading = f"### {starts[idx + 1][1]}"
-
-        # Build full text with parent context for token counting
-        full_text = _build_full_text_with_parent(parent_headings, f"{h3_prefixed}\n\n{content}", next_heading)
-
-        child = {
-            **section,
-            "chunk_type": "section",
-            "heading_level": 3,
-            "heading": h3_prefixed,
-            "parent_headings": parent_headings,
-            "parent_chunk_file": parent_chunk_file,
-            "chunk_file": f"{parent_chunk_file}_part{idx}",
-            "content": content,
-            "full_text": full_text,
-        }
-
-        # Check token overflow (may split at #### or recursively)
-        children.extend(handle_token_overflow(child))
-
-    # If there's preamble content, add it as a separate chunk
+    # Preserve preamble content before first ### (stripping leading ## section line)
+    raw_preamble = "\n".join(lines[: starts[0][0]]).strip()
+    preamble = _strip_leading_heading_line(raw_preamble, parent_heading)
     if preamble:
-        preamble_tokens = count_tokens(_build_full_text_with_parent(parent_headings, preamble))
+        preamble_full = _build_prefixed_text(base_ancestors, preamble)
         preamble_chunk = {
             **section,
             "chunk_type": "section",
             "heading_level": 3,
             "heading": None,
-            "parent_headings": parent_headings,
+            "parent_heading": parent_heading,
             "parent_chunk_file": parent_chunk_file,
-            "chunk_file": f"{parent_chunk_file}_preamble",
+            "ancestor_headings": base_ancestors,
+            "hierarchy": base_hierarchy,
+            "chunk_file": _make_child_chunk_file(parent_chunk_file, "h3_00_preamble"),
+            "split_from": parent_chunk_file,
             "content": preamble,
-            "full_text": _build_full_text_with_parent(parent_headings, preamble),
+            "full_text": preamble_full,
+            "token_count": count_tokens(preamble_full),
         }
-        children.insert(0, preamble_chunk)
+        children.extend(handle_token_overflow(preamble_chunk))
+
+    for idx, (start_i, h3_title) in enumerate(starts, 1):
+        end_i = starts[idx][0] if idx < len(starts) else len(lines)
+        body = "\n".join(lines[start_i + 1 : end_i]).strip()
+        h3_heading = f"### {h3_title}"
+        body_with_heading = f"{h3_heading}\n\n{body}".strip() if body else h3_heading
+        full_text = _build_prefixed_text(base_ancestors, body_with_heading)
+        slug = _slugify_part(h3_title)
+        child_hierarchy = base_hierarchy + [h3_title]
+
+        child = {
+            **section,
+            "chunk_type": "section",
+            "heading_level": 3,
+            "heading": h3_heading,
+            "parent_heading": parent_heading,
+            "parent_chunk_file": parent_chunk_file,
+            "ancestor_headings": base_ancestors,
+            "hierarchy": child_hierarchy,
+            "chunk_file": _make_child_chunk_file(parent_chunk_file, f"h3_{idx:02d}_{slug}"),
+            "split_from": parent_chunk_file,
+            "content": body,
+            "full_text": full_text,
+            "token_count": count_tokens(full_text),
+        }
+        children.extend(handle_token_overflow(child))
 
     if len(children) > 1:
-        logger.debug(
-            "Split %s -> %d h3 sub-chunks", parent_chunk_file, len(children)
-        )
+        logger.debug("Split %s -> %d sub-chunks", parent_chunk_file, len(children))
     return children
 
 
 # ---------------------------------------------------------------------------
-# Main chunk builder
+# Main chunk builder & processed output writer
 # ---------------------------------------------------------------------------
 
-def build_all_chunks() -> list[dict]:
-    """Build the full chunk set with new hierarchical logic.
-    
-    Pipeline:
-      1. Load index records and chunk file contents
-      2. Convert old parent_heading (string) to new parent_headings (list of dicts) for backward compatibility
-      3. Pre-filter OCR noise from ALL chunk content (special + section)
-      4. For each ## chunk:
-         - Count tokens
-         - If tokens <= MAX_CHUNK_TOKENS: keep as single chunk
-         - If tokens > MAX_CHUNK_TOKENS: split at ### headings
-      5. For each ### chunk:
-         - Add parent heading context
-         - If tokens > MAX_CHUNK_TOKENS: split at #### or recursive
-      6. Special chunks: same logic
-    """
-    records = load_index_records(config.INDEX_JSONL)
-    logger.info("Loaded %d index records from %s", len(records), config.INDEX_JSONL)
 
-    # Backward compatibility: convert parent_heading (string) to parent_headings (list of dicts)
-    converted_records = []
-    for rec in records:
-        rec = dict(rec)  # shallow copy
-        if "parent_heading" in rec and not rec.get("parent_headings"):
-            # Convert string parent_heading to list format
-            old_parent = rec.pop("parent_heading")
-            rec["parent_headings"] = [{"heading_level": _get_heading_level(old_parent), "content": old_parent}]
-        converted_records.append(rec)
-    records = converted_records
+def build_all_chunks(write_output: bool | None = None) -> list[dict]:
+    """Build the full BGE-M3 token-bounded hierarchical chunk set."""
+    records = load_index_records(config.INDEX_JSONL)
+    logger.info(
+        "Loaded %d index records from %s (tokenizer=%s, max_tokens=%d)",
+        len(records),
+        config.INDEX_JSONL,
+        get_tokenizer_name(),
+        config.MAX_CHUNK_TOKENS,
+    )
 
     chunks: list[dict] = []
-    for doc in load_chunks(records):
-        # Step 1: Pre-filter noise from ALL chunks
-        prefilter_content(doc)
+    kept_unsplit = 0
+    split_sources = 0
 
-        # Step 2: Check token count for the ## chunk
+    for doc in load_chunks(records):
+        prefilter_content(doc)
         full_text = _chunk_text(doc)
         tokens = count_tokens(full_text)
 
         if tokens <= config.MAX_CHUNK_TOKENS:
-            # Within limit: keep as single chunk
-            chunks.append(doc)
+            chunks.append({**doc, "full_text": full_text, "token_count": tokens})
+            kept_unsplit += 1
         else:
-            # Over limit: split based on chunk type
+            split_sources += 1
             if doc.get("chunk_type") == "section":
-                # Split section at ### headings
-                parts = split_section_at_h3(doc)
-                chunks.extend(parts)
+                chunks.extend(split_section_at_h3(doc))
             else:
-                # Special chunks: split recursively
-                chunks.extend(handle_token_overflow(doc))
-
-    # Build full_text for all chunks and update metadata
-    for chunk in chunks:
-        if "full_text" not in chunk:
-            chunk["full_text"] = _chunk_text(chunk)
+                chunks.extend(handle_token_overflow({**doc, "full_text": full_text}))
 
     total = len(chunks)
     for i, chunk in enumerate(chunks, 1):
-        tokens = count_tokens(chunk.get("full_text", _chunk_text(chunk)))
+        full_text = chunk.get("full_text") or _chunk_text(chunk)
+        tokens = count_tokens(full_text)
+        chunk["full_text"] = full_text
+        chunk["token_count"] = tokens
         logger.info(
             "Chunk %d/%d: %s (type=%s, level=%s, tokens=%d)",
             i,
@@ -443,121 +518,141 @@ def build_all_chunks() -> list[dict]:
             tokens,
         )
 
-    # Summary stats
-    over_limit = sum(1 for c in chunks if count_tokens(c.get("full_text", _chunk_text(c))) > config.MAX_CHUNK_TOKENS)
+    over_limit = sum(1 for c in chunks if c["token_count"] > config.MAX_CHUNK_TOKENS)
+    logger.info(
+        "Summary: %d source chunks (%d unsplit, %d split) -> %d output chunks | over_limit=%d",
+        len(records),
+        kept_unsplit,
+        split_sources,
+        total,
+        over_limit,
+    )
     if over_limit:
-        logger.warning("%d chunks still exceed %d tokens after splitting", over_limit, config.MAX_CHUNK_TOKENS)
-    else:
-        logger.info("All %d chunks within %d token limit", total, config.MAX_CHUNK_TOKENS)
+        logger.warning("%d chunks still exceed %d BGE-M3 tokens after splitting", over_limit, config.MAX_CHUNK_TOKENS)
 
-    # Write processed chunks to disk
-    try:
-        write_processed_chunks(chunks)
-    except Exception as e:
-        logger.error("Failed to write processed chunks: %s", e)
+    should_write = config.WRITE_PROCESSED_CHUNKS if write_output is None else write_output
+    if should_write:
+        try:
+            write_processed_chunks(chunks)
+        except Exception as e:
+            logger.error("Failed to write processed chunks: %s", e)
 
     return chunks
 
 
-# ---------------------------------------------------------------------------
-# Write processed chunks
-# ---------------------------------------------------------------------------
-
 def write_processed_chunks(chunks: list[dict], base_dir: Path | None = None) -> None:
-    """Write all processed chunks to .md files with parent heading context.
-    
-    Creates directory structure:
-      - sections/*.md
-      - special/*.md
-    
-    Uses _partN suffix for sub-chunks.
-    Generates new index.jsonl in chunks_processed/.
-    """
+    """Write all processed chunks (.md) plus index.jsonl and index.json manifests."""
     if base_dir is None:
         base_dir = Path(config.PROCESSED_CHUNKS_DIR)
 
-    if not config.WRITE_PROCESSED_CHUNKS:
-        logger.info("WRITE_PROCESSED_CHUNKS is disabled, skipping file write")
-        return
-
     base_dir.mkdir(parents=True, exist_ok=True)
+    for sub in ("sections", "special"):
+        sub_dir = base_dir / sub
+        if sub_dir.exists():
+            for old_file in sub_dir.glob("*.md"):
+                old_file.unlink()
+
     written = 0
-    index_records = []
+    index_records: list[dict] = []
 
     for chunk in chunks:
-        # Determine output subdirectory
-        chunk_type = chunk.get("chunk_type", "section")
-        if chunk_type == "special":
-            out_subdir = base_dir / "special"
-        else:
-            out_subdir = base_dir / "sections"
-
-        # Build output filename
-        chunk_file = chunk.get("chunk_file", "")
-        parts = chunk_file.replace("\\", "/").split("/")
-        basename = parts[-1] if parts else "chunk.md"
-
-        # Remove .md extension for processing
-        if basename.endswith(".md"):
-            basename = basename[:-3]
-
-        # Sanitize the basename
-        basename = _sanitize_filename(basename)
-
-        # Determine part number from chunk_file
-        part_num = ""
-        if "_part" in basename:
-            # Extract part number from existing name
-            pm = re.search(r"_part(\d+)$", basename)
-            if pm:
-                part_num = f"_part{pm.group(1)}"
-                basename = basename[:pm.start()]
-        elif chunk.get("split_from"):
-            # This chunk was split from another - use _partN
-            sf = chunk.get("chunk_file", "")
-            pm = re.search(r"_part(\d+)$", sf)
-            if pm:
-                part_num = f"_part{pm.group(1)}"
-            else:
-                # Assign sequential part number
-                parent_file = chunk.get("split_from")
-                matching = [c for c in chunks if c.get("split_from") == parent_file]
-                idx = matching.index(chunk) if chunk in matching else 0
-                part_num = f"_part{idx}"
-
-        out_filename = basename + part_num + ".md"
-        out_path = out_subdir / out_filename
-
+        rel_path = chunk["chunk_file"].replace("\\", "/")
+        out_path = base_dir / rel_path
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        
-        # Write content with parent heading context
-        content = chunk.get("full_text", chunk.get("content", ""))
+
+        content = (chunk.get("full_text") or chunk.get("content") or "").strip()
         out_path.write_text(content + "\n", encoding="utf-8")
         written += 1
 
-        # Build index record
-        rel_path = str(out_path.relative_to(base_dir)).replace("\\", "/")
-        index_records.append({
-            "chunk_file": rel_path,
-            "chunk_type": chunk.get("chunk_type"),
-            "heading": chunk.get("heading"),
-            "heading_level": chunk.get("heading_level"),
-            "parent_headings": chunk.get("parent_headings", []),
-            "parent_chunk_file": chunk.get("parent_chunk_file"),
-            "pages": chunk.get("pages", []),
-            "headers": chunk.get("headers", []),
-            "footers": chunk.get("footers", []),
-            "page_numbers": chunk.get("page_numbers", []),
-            "sources": chunk.get("sources", []),
-            "page_sizes": chunk.get("page_sizes", []),
-            "token_count": count_tokens(content),
-        })
+        token_count = chunk.get("token_count")
+        if token_count is None:
+            token_count = count_tokens(content)
 
-    # Write new index.jsonl
-    index_path = base_dir / "index.jsonl"
-    with open(index_path, "w", encoding="utf-8") as f:
+        index_records.append(
+            {
+                "chunk_file": rel_path,
+                "chunk_type": chunk.get("chunk_type"),
+                "chapter_code": chunk.get("chapter_code"),
+                "chapter_title": chunk.get("chapter_title"),
+                "chapter": chunk.get("chapter"),
+                "section_number": chunk.get("section_number"),
+                "section_title": chunk.get("section_title"),
+                "hierarchy": chunk.get("hierarchy", []),
+                "heading": chunk.get("heading"),
+                "heading_level": chunk.get("heading_level"),
+                "parent_heading": chunk.get("parent_heading"),
+                "parent_chunk_file": chunk.get("parent_chunk_file"),
+                "split_from": chunk.get("split_from"),
+                "pages": chunk.get("pages", []),
+                "pdf_pages": chunk.get("pdf_pages", []),
+                "manual_pages": chunk.get("manual_pages", []),
+                "headers": chunk.get("headers", []),
+                "footers": chunk.get("footers", []),
+                "page_numbers": chunk.get("page_numbers", []),
+                "sources": chunk.get("sources", []),
+                "page_sizes": chunk.get("page_sizes", []),
+                "token_count": token_count,
+            }
+        )
+
+    index_jsonl_path = base_dir / "index.jsonl"
+    with open(index_jsonl_path, "w", encoding="utf-8") as f:
         for rec in index_records:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
+    token_counts = [r["token_count"] for r in index_records]
+    level_counts: dict[str, int] = {}
+    for r in index_records:
+        key = str(r.get("heading_level"))
+        level_counts[key] = level_counts.get(key, 0) + 1
+
+    manifest = {
+        "chunking_metadata": {
+            "tokenizer": get_tokenizer_name(),
+            "max_chunk_tokens": config.MAX_CHUNK_TOKENS,
+            "total_chunks": len(index_records),
+            "by_heading_level": level_counts,
+            "token_stats": {
+                "min": min(token_counts) if token_counts else 0,
+                "max": max(token_counts) if token_counts else 0,
+                "avg": round(sum(token_counts) / len(token_counts), 1) if token_counts else 0,
+                "total": sum(token_counts),
+                "over_limit": sum(1 for t in token_counts if t > config.MAX_CHUNK_TOKENS),
+            },
+        },
+        "chunks": index_records,
+    }
+    index_json_path = base_dir / "index.json"
+    index_json_path.write_text(
+        json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
+
     logger.info("Wrote %d processed chunks to %s", written, base_dir)
-    logger.info("Wrote %d index records to %s", len(index_records), index_path)
+    logger.info("Wrote manifests -> %s & %s", index_jsonl_path, index_json_path)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--max-tokens",
+        type=int,
+        default=None,
+        help="Override MAX_CHUNK_TOKENS (default from config: 2048)",
+    )
+    parser.add_argument(
+        "--output-dir",
+        default=None,
+        help="Override PROCESSED_CHUNKS_DIR (default: output/parsed/chunks_processed)",
+    )
+    args = parser.parse_args()
+
+    if args.max_tokens is not None:
+        config.MAX_CHUNK_TOKENS = args.max_tokens
+    if args.output_dir is not None:
+        config.PROCESSED_CHUNKS_DIR = args.output_dir
+
+    build_all_chunks(write_output=True)
+
+
+if __name__ == "__main__":
+    main()

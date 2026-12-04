@@ -1,3 +1,4 @@
+import math
 import time
 import random
 
@@ -6,6 +7,16 @@ from huggingface_hub.errors import HfHubHTTPError
 
 from . import config
 from .logging_config import logger
+
+
+def _l2_normalize(vec: list[float]) -> list[float]:
+    """Return unit L2-normalized vector (zero vector unchanged)."""
+    norm = math.sqrt(sum(x * x for x in vec))
+    if norm <= 0.0:
+        return vec
+    if abs(norm - 1.0) <= 1e-6:
+        return vec
+    return [x / norm for x in vec]
 
 
 def _retry_embedding(func, text: str, max_retries: int = 5, base_delay: float = 2.0) -> list[float]:
@@ -65,7 +76,7 @@ class BGE_M3_Embedder:
                     raise ValueError(
                         f"Unexpected embedding dim {len(arr)}, expected {config.EMBEDDING_DIM}"
                     )
-            return arr
+            return _l2_normalize(arr)
 
         return _retry_embedding(_do_embed, text)
 

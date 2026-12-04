@@ -2,9 +2,7 @@ MEMO
 
 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 
-(1)
-
-\therefore \angle {MBN} = \frac{30}{2} \cdot  \angle {CAB} = \frac{30}{2} \cdot  \angle {BDE} = \frac{30}{2} \cdot  \angle {FEG} = \frac{30}{2} \cdot  \angle {FEG} = \frac{30}{2}
+(1) $\therefore \angle {MBN} = \frac{30}{2} \cdot  \angle {CAB} = \frac{30}{2} \cdot  \angle {BDE} = \frac{30}{2} \cdot  \angle {FEG} = \frac{30}{2} \cdot  \angle {FEG} = \frac{30}{2}$
 
 • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • • •
 

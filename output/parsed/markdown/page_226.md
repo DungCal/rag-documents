@@ -1,4 +1,10 @@
-![](885eaa6b54b54e38f7fd5e31b38c34018916cbff928efb491bb8c8621a3f3af9.jpg)
+![](images/885eaa6b54b54e38f7fd5e31b38c34018916cbff928efb491bb8c8621a3f3af9.jpg)
+
+<details>
+<summary>natural_image</summary>
+
+Icon depicting a human face with airflow lines, no text or symbols present
+</details>
 
 # I. STANDARD FOR FARMWORK
 

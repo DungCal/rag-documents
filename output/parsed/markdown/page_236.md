@@ -1,17 +1,3 @@
-▶ COOLANT, OILS, REFRIGERANT
+### ▶ COOLANT, OILS, REFRIGERANT
 
-| ITEM | CAPACITY | SPECIFICATION |  |  |  |
-| --- | --- | --- | --- | --- | --- |
-| FUEL | US Gal. (l) | 50.19 (190) | DIESEL (ULTRA LOW SULFUR) |  |  |
-| COOLANT | US Gal. (l) | 4.75 (18) | RECOMMENDED MIX RATIO OF CLEAN WATER AND ANTI-FREEZE (RATIO = ANTI-FREEZE : WATER)*MIX RATIO MAY VARY DEPENDING ON THE PRODUCT AND AMBIENT TEMPERATURE. | LOWEST TEMPERATURE | RATIO |
-| ABOVE 5°F(-15°C) | 3.5 : 6.5 |  |  |  |  |
-| 5°F(-15°C) ~ -13°F(-25°C) | 4 : 6 |  |  |  |  |
-| -13°F(-25°C) ~ -31°F(-35°C) | 5 : 5 |  |  |  |  |
-| BELOW -31°F(-35°C) | 6 : 4 |  |  |  |  |
-| ENGINE OIL | US Gal. (l) | 2.11 (8) | TRACTOR ENGINE OIL EQUIVALENT TO API CJ-4 GRADE SAE 15W-40 OR HIGHER |  |  |
-| TRANSMISSION OIL | US Gal. (l) | 26.94 (102) | TRACTOR TRANSMISSION AND HYDRAULIC OIL EQUIVALENT TO API GL-4 GRADE | ABOVE -4°F(-20°C): ISO VG 46 |  |
-| BELOW -4°F(-20°C): ISO VG 32 |  |  |  |  |  |
-| FRONT AXLE OIL | US Gal. (l) | 1.90 (7.2) | GEAR OIL EQUIVALENT TO API GL-4 GRADE SAE 80W/90 | MIDDLE POINT: 1.58 US Gal. (6l) |  |
-| EACH SIDE OF LEFT/RIGHT WHEEL: 0.158 US Gal. (0.6l) |  |  |  |  |  |
-| DEF (UREA) | US Gal. (l) | 5.28 (20) | EQUIVALENT TO AdBlue® |  |  |
-| REFRIGERANT | lb (kg) | 1.32 (0.60) | R134a |  |  |
+<table><tr><td colspan="2">ITEM</td><td>CAPACITY</td><td colspan="3">SPECIFICATION</td></tr><tr><td>FUEL</td><td>US Gal. (l)</td><td>50.19 (190)</td><td colspan="3">DIESEL (ULTRA LOW SULFUR)</td></tr><tr><td rowspan="5">COOLANT</td><td rowspan="5">US Gal. (l)</td><td rowspan="5">4.75 (18)</td><td rowspan="5">RECOMMENDED MIX RATIO OF CLEAN WATER AND ANTI-FREEZE (RATIO = ANTI-FREEZE : WATER)*MIX RATIO MAY VARY DEPENDING ON THE PRODUCT AND AMBIENT TEMPERATURE.</td><td>LOWEST TEMPERATURE</td><td>RATIO</td></tr><tr><td>ABOVE 5°F(-15°C)</td><td>3.5 : 6.5</td></tr><tr><td>5°F(-15°C) ~ -13°F(-25°C)</td><td>4 : 6</td></tr><tr><td>-13°F(-25°C) ~ -31°F(-35°C)</td><td>5 : 5</td></tr><tr><td>BELOW -31°F(-35°C)</td><td>6 : 4</td></tr><tr><td>ENGINE OIL</td><td>US Gal. (l)</td><td>2.11 (8)</td><td colspan="3">TRACTOR ENGINE OIL EQUIVALENT TO API CJ-4 GRADE SAE 15W-40 OR HIGHER</td></tr><tr><td rowspan="2">TRANSMISSION OIL</td><td rowspan="2">US Gal. (l)</td><td rowspan="2">26.94 (102)</td><td rowspan="2">TRACTOR TRANSMISSION AND HYDRAULIC OIL EQUIVALENT TO API GL-4 GRADE</td><td colspan="2">ABOVE -4°F(-20°C): ISO VG 46</td></tr><tr><td colspan="2">BELOW -4°F(-20°C): ISO VG 32</td></tr><tr><td rowspan="2">FRONT AXLE OIL</td><td rowspan="2">US Gal. (l)</td><td rowspan="2">1.90 (7.2)</td><td rowspan="2">GEAR OIL EQUIVALENT TO API GL-4 GRADE SAE 80W/90</td><td colspan="2">MIDDLE POINT: 1.58 US Gal. (6l)</td></tr><tr><td colspan="2">EACH SIDE OF LEFT/RIGHT WHEEL: 0.158 US Gal. (0.6l)</td></tr><tr><td>DEF (UREA)</td><td>US Gal. (l)</td><td>5.28 (20)</td><td colspan="3">EQUIVALENT TO AdBlue®</td></tr><tr><td>REFRIGERANT</td><td>lb (kg)</td><td>1.32 (0.60)</td><td colspan="3">R134a</td></tr></table>

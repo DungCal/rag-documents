@@ -10,12 +10,12 @@ from pathlib import Path
 from . import config
 from .chunker import build_all_chunks, _chunk_text, _build_full_text_with_parent
 from .noise_filter import filter_noise, is_noise_line
-from .token_counter import count_tokens
+from .token_counter import count_tokens, get_tokenizer_name
 
 SAMPLE_FILES = [
-    Path("output/parsed/chunks/sections/12_5_universal_symbols.md"),
-    Path("output/parsed/chunks/sections/57_1_standard_for_farmwork.md"),
-    Path("output/parsed/chunks/sections/11_4_safety_decals.md"),
+    Path("output/parsed/chunks/sections/B_05_universal_symbols.md"),
+    Path("output/parsed/chunks/sections/I_01_standard_for_farmwork.md"),
+    Path("output/parsed/chunks/sections/B_04_safety_decals.md"),
 ]
 
 
@@ -54,19 +54,19 @@ def test_noise_filter():
 
 
 def test_token_counter():
-    """Verify token counting works correctly."""
+    """Verify BAAI/bge-m3 token counting works correctly."""
     print("\n" + "=" * 60)
-    print("TEST 2: Token Counter")
+    print(f"TEST 2: Token Counter ({get_tokenizer_name()})")
     print("=" * 60)
 
     test_texts = [
-        ("Hello world", 2),
-        ("0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0", 50),
+        ("Hello world", 4),
+        ("0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0", 53),
     ]
 
     for text, expected_approx in test_texts:
         tokens = count_tokens(text)
-        print(f"  Text: '{text[:50]}...' -> {tokens} tokens (expected ~{expected_approx})")
+        print(f"  Text: '{text[:50]}...' -> {tokens} BGE-M3 tokens (expected ~{expected_approx})")
 
 
 def test_parent_context():
@@ -155,7 +155,7 @@ def test_full_chunker():
         safe_print(f"\n  All chunks within {config.MAX_CHUNK_TOKENS} token limit")
 
     # Show some split examples
-    split_chunks = [c for c in chunks if c.get("split_from") or "_part" in c.get("chunk_file", "")]
+    split_chunks = [c for c in chunks if c.get("split_from") or "__" in c.get("chunk_file", "")]
     if split_chunks:
         safe_print(f"\n  Split examples (from hierarchical splitting):")
         for c in split_chunks[:10]:

@@ -3,7 +3,6 @@
 ### ▶ GENERAL INFORMATION OF DECALS
 
 In order to work with the machine safely, safety decals should be placed on the machine.
-
 Make sure to read and follow the following directions.
 
 #### KEEP THE WARNING LABELS CLEAN AND NOT DAMAGED AT ALL TIMES.

@@ -41,5 +41,4 @@ Do not drive with depressing the differential gear pedal.
 Prohibit anyone to get on the machine.
 
 - Prohibit anyone to get on the machine other than the designated place.
-
 - Even though there are some designated place, do not let people more than capacity get on the machine.

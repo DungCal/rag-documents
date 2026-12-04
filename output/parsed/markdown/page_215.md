@@ -1,6 +1,21 @@
 ### ▶ APPLICATION INFORMATION
 
-![](b97aaf765a680792c4649ef32ccca71326f3577360e2de8b6109c11b83ef8540.jpg)
+![](images/b97aaf765a680792c4649ef32ccca71326f3577360e2de8b6109c11b83ef8540.jpg)
+
+<details>
+<summary>text_image</summary>
+
+App Information
+App
+Version
+v1.0.56
+Update
+Dec. 30, 2022
+Copyright
+TYMICT
+Open Source Licenses View
+HOME STATUS MANAGE SHEET MENU
+</details>
 
 You can check detailed app information and open-source licenses in App Information menu.
 
@@ -18,6 +33,15 @@ When TBOX boots up, it automatically checks and updates to the latest version.
 
 ### ▶ SYSTEM SETTING
 
-![](1b47a4119ea5be417c91c23ddbf9fb61cd19a4cebaf7cd5154e10a21688623cd.jpg)
+![](images/1b47a4119ea5be417c91c23ddbf9fb61cd19a4cebaf7cd5154e10a21688623cd.jpg)
+
+<details>
+<summary>text_image</summary>
+
+System Setting
+Unit
+Time Zone
+HOME  STATUS  MANAGE  SHEET  MENU
+</details>
 
 In System Setting, You can change default Unit and Time Zone.

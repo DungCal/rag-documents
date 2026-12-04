@@ -2,7 +2,7 @@
 
 Usage (from repo root):
     python scripts\test_single_query.py
-    python scripts\test_single_query.py "DPF regeneration warning lamp" --index-type hybrid
+    python scripts\test_single_query.py "DPF regeneration warning lamp" --index-type hybrid --rerank
 """
 import argparse
 import json
@@ -22,27 +22,73 @@ DEFAULT_QUERY = "how do I adjust the seat belt"
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("query", nargs="?", default=DEFAULT_QUERY)
-    parser.add_argument("--index-type", choices=["hybrid", "dense"], default="dense")
+    parser.add_argument("--index-type", choices=["hybrid", "dense"], default="hybrid")
+    parser.add_argument("--index-name", type=str, default=None)
     parser.add_argument("--top-k", type=int, default=3)
+    parser.add_argument("--alpha", type=float, default=config.HYBRID_ALPHA)
+    parser.add_argument("--rerank", action=argparse.BooleanOptionalAction, default=config.RERANKER_ENABLED)
+    parser.add_argument("--fetch-k", type=int, default=config.RERANK_CANDIDATES)
     parser.add_argument("--no-merge", action="store_true")
     args = parser.parse_args()
 
     log_path = Path(config.QUERY_LOG_FILE)
+    merge = not args.no_merge
 
-    searcher = HybridSearcher() if args.index_type == "hybrid" else DenseSearcher()
+    if args.index_type == "hybrid":
+        searcher = HybridSearcher(index_name=args.index_name, alpha=args.alpha, use_rerank=args.rerank)
+    else:
+        searcher = DenseSearcher(index_name=args.index_name, use_rerank=args.rerank)
+
+    search_top_k = (
+        min(args.fetch_k, max(args.top_k * 2, args.top_k))
+        if (merge and args.rerank)
+        else args.top_k
+    )
+
     t0 = time.perf_counter()
-    results = searcher.search(args.query, top_k=args.top_k)
-    if not args.no_merge:
+    if args.index_type == "hybrid":
+        results = searcher.search(
+            args.query,
+            top_k=search_top_k,
+            alpha=args.alpha,
+            rerank=args.rerank,
+            fetch_k=args.fetch_k,
+        )
+    else:
+        results = searcher.search(
+            args.query,
+            top_k=search_top_k,
+            rerank=args.rerank,
+            fetch_k=args.fetch_k,
+        )
+    if merge:
         results = searcher.merge_by_parent(results, top_k=args.top_k)
     elapsed = time.perf_counter() - t0
 
-    print(f"query: {args.query!r} ({elapsed:.2f}s, {len(results)} hits)")
+    print(f"query: {args.query!r} ({elapsed:.2f}s, {len(results)} hits, rerank={args.rerank})")
     for rank, r in enumerate(results, 1):
         md = r["metadata"]
         tag = f"merged({r.get('num_merged', 1)})" if r.get("merged") else "single"
-        print(f"  #{rank} score={r['score']:.4f} [{tag}] {md.get('heading')}")
+        ret_sc = r.get("retrieval_score")
+        score_str = (
+            f"score={r['score']:.4f} (ret={ret_sc:.4f})"
+            if (args.rerank and ret_sc is not None)
+            else f"score={r['score']:.4f}"
+        )
+        print(f"  #{rank} {score_str} [{tag}] {md.get('heading')}")
 
-    log_query(args.query, args.index_type, not args.no_merge, args.top_k, elapsed, results)
+    log_query(
+        args.query,
+        args.index_type,
+        merge,
+        args.top_k,
+        elapsed,
+        results,
+        alpha=args.alpha,
+        rerank=args.rerank,
+        fetch_k=args.fetch_k,
+        index_name=searcher.index_name,
+    )
 
     if not log_path.exists():
         print(f"FAIL: log file not created at {log_path}")

@@ -18,5 +18,4 @@ This Federal Emission Control Warranty applies to the following engine power ran
 DEUTZ Corporation (DEUTZ) warrants to the initial owner and subsequent owner of a certified non-road diesel engine (powering non-road equipment), that such engine is:
 
 1. Designed, built and equipped so as to conform, at time of sale, with all applicable regulations adopted by the United States Environmental Protection Agency (EPA).
-
 2. Free from defects in materials and workmanship of specific emission-related components for the appropriate period of years or hours of operation (as specified in the following table) after date of delivery to the initial owner.

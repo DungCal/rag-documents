@@ -12,20 +12,23 @@ Safety Starter Switch for starting is provided on transmission main or sub shift
 
 The tractor can be started only if main or sub shift lever is in neutral position.
 
-![](2f62070f235eedc2e23655ab20390ea2fb42a94a9a356a35354b99e08c3bbf1a.jpg)
-
-#### CAUTION
-
-- Safety Starter Switch is to be replaced after every 2,000 hours/4 years, whichever is earlier.
+> **CAUTION**
+>
+> - Safety Starter Switch is to be replaced after every 2,000 hours/4 years, whichever is earlier.
 
 ### ▶ EMERGENCY EXITS
 
-![](f60208aad95c2b42da9bc4be3a4111fe9b9ba9d1271f5d9dd110135da2539e33.jpg)
+![](images/f60208aad95c2b42da9bc4be3a4111fe9b9ba9d1271f5d9dd110135da2539e33.jpg)
+
+<details>
+<summary>text_image</summary>
+
+Warning sign with pictogram, warning symbol, and book icon, likely for safety or educational purposes.
+</details>
 
 If exit from the cab side doors is blocked (following an accident or vehicle overturn) the alternative safety exits are indicated by decals.
 
 The possible safety exits are:
 
 • Rear window hatch (All tractors)
-
 - Front window (for versions with openable front window).

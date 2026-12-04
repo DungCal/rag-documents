@@ -4,23 +4,4 @@ If there is an error in the system, the status LED indicates this error by blink
 
 ●:ON ○:OFF
 
-| FAULTS CODE | 1 PHASE | 2 PHASE | 3 PHASE | 4 PHASE | DESCRIPTION |
-| --- | --- | --- | --- | --- | --- |
-| 2 SEC. | 1^{st} DIGIT | 1 SEC. | 2^{nd} DIGIT |  |  |
-| 11 | ○ | ● | ○ | ● | Indicates Circuit Fault of the Lift Arm solenoid for Raising |
-| 12 | ○ | ● | ○ | ●● | Indicates Circuit Fault of the Lift Arm solenoid for Lowering |
-| 13 | ○ | ● | ○ | ●●● | Indicates Short Fault of the Lift Solenoid for Raising/Lowering |
-| 14 | ○ | ● | ○ | ●●●● | Indicates Connecting Fault of Exterior (Raise and Lower) control button for Raising |
-| 15 | ○ | ● | ○ | ●●●●● | Indicates Connecting Fault of Exterior (Raise and Lower) control button for Lowering |
-| 16 | ○ | ● | ○ | ●●●●●● | Indicates power Supply Fault of the Lift Arm controller (In short Circuit to +10V) |
-| 17 | ○ | ● | ○ | ●●●●●●● | Indicates power Supply Fault of the Lift Arm controller (In short Circuit to +10V) |
-| 22 | ○ | ●● | ○ | ●● | Indicates Position Sensor Fault |
-| 23 | ○ | ●● | ○ | ●●● | Indicates Set point knob fault |
-| 24 | ○ | ●● | ○ | ●●●● | Indicates Upper limit knob fault |
-| 28 | ○ | ●● | ○ | ●●●●●●●● | Indicates Control Lever(Lift / stop / lowering) Switch fault |
-| 31 | ○ | ●●● | ○ | ● | Indicates Left Draft Sensor Fault |
-| 32 | ○ | ●●● | ○ | ●● | Indicates Left Draft Sensor Fault |
-| 33 | ○ | ●●● | ○ | ●●● | Indicates Low battery voltage fault (below+8v) |
-| 34 | ○ | ●●● | ○ | ●●●● | Indicates Lowering speed control knob fault |
-| 36 | ○ | ●●● | ○ | ●●●●● | Indicates Position / Draft sensitivity control knob fault |
-| 44 | ○ | ●●●● | ○ | ●●●● | Indicates Position Sensor needs calibration |
+<table><tr><td rowspan="2">FAULTS CODE</td><td>1 PHASE</td><td>2 PHASE</td><td>3 PHASE</td><td>4 PHASE</td><td rowspan="2">DESCRIPTION</td></tr><tr><td>2 SEC.</td><td><eq>1^{st}</eq> DIGIT</td><td>1 SEC.</td><td><eq>2^{nd}</eq> DIGIT</td></tr><tr><td>11</td><td>○</td><td>●</td><td>○</td><td>●</td><td>Indicates Circuit Fault of the Lift Arm solenoid for Raising</td></tr><tr><td>12</td><td>○</td><td>●</td><td>○</td><td>●●</td><td>Indicates Circuit Fault of the Lift Arm solenoid for Lowering</td></tr><tr><td>13</td><td>○</td><td>●</td><td>○</td><td>●●●</td><td>Indicates Short Fault of the Lift Solenoid for Raising/Lowering</td></tr><tr><td>14</td><td>○</td><td>●</td><td>○</td><td>●●●●</td><td>Indicates Connecting Fault of Exterior (Raise and Lower) control button for Raising</td></tr><tr><td>15</td><td>○</td><td>●</td><td>○</td><td>●●●●●</td><td>Indicates Connecting Fault of Exterior (Raise and Lower) control button for Lowering</td></tr><tr><td>16</td><td>○</td><td>●</td><td>○</td><td>●●●●●●</td><td>Indicates power Supply Fault of the Lift Arm controller (In short Circuit to +10V)</td></tr><tr><td>17</td><td>○</td><td>●</td><td>○</td><td>●●●●●●●</td><td>Indicates power Supply Fault of the Lift Arm controller (In short Circuit to +10V)</td></tr><tr><td>22</td><td>○</td><td>●●</td><td>○</td><td>●●</td><td>Indicates Position Sensor Fault</td></tr><tr><td>23</td><td>○</td><td>●●</td><td>○</td><td>●●●</td><td>Indicates Set point knob fault</td></tr><tr><td>24</td><td>○</td><td>●●</td><td>○</td><td>●●●●</td><td>Indicates Upper limit knob fault</td></tr><tr><td>28</td><td>○</td><td>●●</td><td>○</td><td>●●●●●●●●</td><td>Indicates Control Lever(Lift / stop / lowering) Switch fault</td></tr><tr><td>31</td><td>○</td><td>●●●</td><td>○</td><td>●</td><td>Indicates Left Draft Sensor Fault</td></tr><tr><td>32</td><td>○</td><td>●●●</td><td>○</td><td>●●</td><td>Indicates Left Draft Sensor Fault</td></tr><tr><td>33</td><td>○</td><td>●●●</td><td>○</td><td>●●●</td><td>Indicates Low battery voltage fault (below+8v)</td></tr><tr><td>34</td><td>○</td><td>●●●</td><td>○</td><td>●●●●</td><td>Indicates Lowering speed control knob fault</td></tr><tr><td>36</td><td>○</td><td>●●●</td><td>○</td><td>●●●●●</td><td>Indicates Position / Draft sensitivity control knob fault</td></tr><tr><td>44</td><td>○</td><td>●●●●</td><td>○</td><td>●●●●</td><td>Indicates Position Sensor needs calibration</td></tr></table>

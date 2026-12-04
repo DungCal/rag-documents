@@ -10,20 +10,50 @@ When the machine is not connected to the mobile, gray-colored ‘Disconnected’
 
 ### ▶ REMOTE ENGINE START
 
-![](ba121e68bd766a59b1d4a1082d8b80b7bd667ded66b7df02ce9c0142985ac8f6.jpg)
+![](images/ba121e68bd766a59b1d4a1082d8b80b7bd667ded66b7df02ce9c0142985ac8f6.jpg)
 
-While the engine is off, 'Engine Button'
+<details>
+<summary>text_image</summary>
 
-^{①}
+TYM
+Connected
+T130
+Engine START
+Machine Monitor
+More >
+14.6V
+74%
+OFF
+Machine Location
+Route >
+HOME
+STATUS
+MANAGE
+SHEET
+MENU
+</details>
 
-is displayed in black with the text 'ENGINE START'. Remote engine start can be executed with PIN code.
+While the engine is off, 'Engine Button' $^{①}$ is displayed in black with the text 'ENGINE START'. Remote engine start can be executed with PIN code.
 
 ### ▶ REMOTE ENGINE STOP
 
-![](023cc3a88f624879c619925dc046b2c44748281644433a656682fdf594529b2b.jpg)
+![](images/023cc3a88f624879c619925dc046b2c44748281644433a656682fdf594529b2b.jpg)
 
-While the engine is on, ‘Engine Button’
+<details>
+<summary>text_image</summary>
 
-^{①}
+TYM
+Connected
+T130
+Engine STOP
+Machine Monitor
+More >
+13.4V
+74%
+84°F
+Machine Location
+Route >
+HOME STATUS MANAGE SHEET MENU
+</details>
 
-is displayed in red with the text ‘ENGINE STOP’.
+While the engine is on, ‘Engine Button’ $^{①}$ is displayed in red with the text ‘ENGINE STOP’.

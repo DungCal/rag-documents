@@ -1,18 +1,29 @@
 ### ▶ PROTECT CHILDREN
 
-![](3217941f9313a2303b6e988b26554bfa29104c962e57bd266fc4a5c8f93f6032.jpg)
+![](images/3217941f9313a2303b6e988b26554bfa29104c962e57bd266fc4a5c8f93f6032.jpg)
+
+<details>
+<summary>natural_image</summary>
+
+Simple line drawing of a person operating a tractor on a wheeled platform (no text or symbols)
+</details>
 
 Keep children and others away from the tractor while operating.
 
 #### Before you reverse
 
 - Look behind tractor for children.
-
 - Do not let children to ride on tractor or any implement.
 
 ### ▶ USE OF ROPS AND SEAT BELT
 
-![](b5d48fd55e7c7ad15da6dc8d844e59b56da2bcd21d45c475a699e4db670fbd6c.jpg)
+![](images/b5d48fd55e7c7ad15da6dc8d844e59b56da2bcd21d45c475a699e4db670fbd6c.jpg)
+
+<details>
+<summary>natural_image</summary>
+
+Silhouette of a person pushing a large object with a box, no text or symbols present
+</details>
 
 The Roll Over Protective Structure(ROPS) has been certified to industry and / or government standard.
 

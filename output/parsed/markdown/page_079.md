@@ -3,7 +3,6 @@
 #### - POSITION CONTROL
 
 1. Turning the position/draft sensitivity control knob (5) clockwise increases the priority of the position control. Turning it clockwise to its end activates only the position control.
-
 2. Lower the implement with the lever (2) and adjust the lowering speed with the knob (4).
 When lowering or lifting an implement, use the lever (2) only to keep the settings.
 
@@ -11,6 +10,6 @@ When lowering or lifting an implement, use the lever (2) only to keep the settin
 
 Set the lever (2) between 0 ~ 1 and press lift arm lowering button (14). Floating mode will be activated.
 
-#### WARNING
-
-- When leaving from the tractor, lowering a implement and stop the engine to prevent from unexpected an accident.
+> **WARNING**
+>
+> - When leaving from the tractor, lowering a implement and stop the engine to prevent from unexpected an accident.

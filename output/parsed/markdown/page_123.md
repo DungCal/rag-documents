@@ -4,11 +4,14 @@ product, e.g. with regard to thermal load capacity. In principle, all engine oil
 
 The ambient temperature at the installation site or in the application area of the engine is decisive for choosing the right viscosity class. Too high a viscosity can lead to starting difficulties, too low a viscosity can endanger the lubrication effect and cause high lubricating oil consumption. The viscosity is classified according to SAE. Multipurpose lubricating oils should be used basically.
 
-![](7a6c0d793e9bfd9f2ea23998b984f9ace0b793e2162baf8dfdbd187385c90a35.jpg)
+> **IMPORTANT**
+>
+> - The prescribed lubricating oil quality must be observed when selecting the viscosity class.
 
-#### IMPORTANT
+![](images/b73b2c37deef4b4f0e0ccf52a8d32bf1b45c6fee09c40a2762ff12aece8aba26.jpg)
 
-- The prescribed lubricating oil quality must be observed when selecting the viscosity class.
+<details>
+<summary>bar</summary>
 
 | Category | Temperature Range \(({}^{\circ}C)\) |
 | --- | --- |
@@ -20,19 +23,12 @@ The ambient temperature at the installation site or in the application area of t
 | SAE 10W-40 | -15~40 |
 | SAE 15W-40 | -15~40 |
 | SAE 20W-50 | -5~41 |
-
-![](b73b2c37deef4b4f0e0ccf52a8d32bf1b45c6fee09c40a2762ff12aece8aba26.jpg)
+</details>
 
 1. Always use filtered diesel for the fuel system.
-
 2. At the end of the day's working, it is preferable to fill the diesel tank so that it may prevent condensation.
-
 3. Change the filter, if the system gets choked.
-
 Do not change both the filters at the same time.
-
 If the above directives are not adhered to, the fuel injection pump & injection nozzle will lose its life early.
-
 Also, it will lead to excessive black smoke & excessive diesel consumption.
-
 ※ Please refer to 「APPENDIX」 chapter for more details of diesel fuel.

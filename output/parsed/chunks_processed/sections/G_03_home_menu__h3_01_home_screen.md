@@ -1,0 +1,7 @@
+# G. TELEMETICS
+
+## 3. HOME MENU
+
+### ▶ HOME SCREEN
+
+![](images/10fc3e205a50508b1b3283008f0933dc81b68886e1857eef9aed30298e17ab88.jpg)

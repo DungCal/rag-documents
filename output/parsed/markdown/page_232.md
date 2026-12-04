@@ -1,7 +1,5 @@
 - Do not ride on the rotary.
-
 - When driving backward or turning quickly with the rotary raised up, make sure to check behind the machine.
-
 - Adjust the rear cover.
 
 ### ▶ OTHER PRECAUTIONS

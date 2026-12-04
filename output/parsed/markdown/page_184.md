@@ -1,27 +1,59 @@
-![](5b0bad28bd8a7c774f61c327285def1a302fdd6ebe18deb7c90c6a4fa772e6e9.jpg)
+![](images/5b0bad28bd8a7c774f61c327285def1a302fdd6ebe18deb7c90c6a4fa772e6e9.jpg)
 
-Tap the ‘Permissions’
+<details>
+<summary>text_image</summary>
 
-^{①}
+App info
+MYTYM
+Installed
+Privacy
+Notifications
+Allowed
+Permissions
+No permissions allowed
+App timer
+Remove permissions if app is unused
+Defaults
+Set as default
+In this app
+Usage
+Mobile data
+25.33 KB used since Dec 1
+Battery
+0% used since last fully charged
+Open	Uninstall	Force stop
+</details>
 
-to change the permission policy to access to device’s location.
+Tap the ‘Permissions’ $^{①}$ to change the permission policy to access to device’s location.
 
 ### ▶ SIGN UP
 
-![](8d6fefec5eccaa1992a1be5ad224d111780b02962521843ad3493c4f3f4e317a.jpg)
+![](images/8d6fefec5eccaa1992a1be5ad224d111780b02962521843ad3493c4f3f4e317a.jpg)
 
-To use the app, ‘Sign up’ is required. Click on the ‘Sign up’
+<details>
+<summary>text_image</summary>
 
-^{①}
+Terms of Use
+ID
+Password
+Login
+Auto Login PIN Login
+Find ID | Reset Password | Sign up
+</details>
 
-to proceed to registration.
+To use the app, ‘Sign up’ is required. Click on the ‘Sign up’ $^{①}$ to proceed to registration.
 
-![](ba4bfb4e71a4d702753b2e73870740a37fe834ff9cc627f769d49994811dd248.jpg)
+![](images/ba4bfb4e71a4d702753b2e73870740a37fe834ff9cc627f769d49994811dd248.jpg)
+
+<details>
+<summary>text_image</summary>
+
+Sign up
+agree to the below
+TERMS OF USE AND DATA PRIVACY
+OK
+</details>
 
 Read and agree to the Terms and Conditions.
 
-Check the agreement box
-
-^{①}
-
-to proceed.
+Check the agreement box $^{①}$ to proceed.

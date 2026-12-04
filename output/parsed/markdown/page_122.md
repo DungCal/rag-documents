@@ -1,18 +1,14 @@
 ### ▶ BRAKE TIP
 
 1. If the tractor has to be stopped for a long period, it is advisable to bring the transmission in neutral position.
-
 2. Do not override the brake pedals.
-
 3. While coming down from a slope, reduce the engine throttle & use low gear.
 Do not depend only on the brakes for stoppage.
 
 ### ▶ OIL SYSTEM TIP
 
 1. Always use recommended grade of oil.
-
 2. Every day before starting the engine, check the oil level with a dipstick & refill between the minimum & maximum level.
-
 3. Charge the engine oil.
 Replace filter & O-ring, as & when required.
 

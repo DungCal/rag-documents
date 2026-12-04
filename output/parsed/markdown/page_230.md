@@ -1,17 +1,13 @@
 When loading/unloading the machine
 
 - Choose a place with a leveled and safe ground.
-
 - Drive at low speed.
-
 • Use a ramp with anti-slippery.
 
 When entering paved road
 
 • Use a ramp to cross a ditch or a bank.
-
 - Make sure to use a ramp to enter/exit a high footpath. Be careful with fall and not to overturn.
-
 - Check the safety around the surrounding before starting to drive.
 
 When driving on a slope

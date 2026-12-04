@@ -2,7 +2,13 @@
 
 ### ▶ ENSURE SAFETY INFORMATION
 
-![](e1dc94f9878fd9ab10d9ee25653a117a8115440868539739404694a4c8190152.jpg)
+![](images/e1dc94f9878fd9ab10d9ee25653a117a8115440868539739404694a4c8190152.jpg)
+
+<details>
+<summary>natural_image</summary>
+
+Black triangular warning symbol with exclamation mark (no text or numbers)
+</details>
 
 This symbol means
 
@@ -14,15 +20,15 @@ Carefully read the message.
 
 ### ▶ SIGNAL SIGNS
 
-![](6e2a240cc2714c21c216b3a7962513555e40ae71f7818221686018a222e2b8a6.jpg)
+![](images/6e2a240cc2714c21c216b3a7962513555e40ae71f7818221686018a222e2b8a6.jpg)
 
 DANGER
 
-![](f3e29cd0b65dab1d608113118a65292e8294172ba6304769fb436f4e2af02072.jpg)
+![](images/f3e29cd0b65dab1d608113118a65292e8294172ba6304769fb436f4e2af02072.jpg)
 
 WARNING
 
-![](3ea0105faa7bbad80bcdb9cbcb4eecfc14fe91d31e318aa2262c8e6bcbdfa0f4.jpg)
+![](images/3ea0105faa7bbad80bcdb9cbcb4eecfc14fe91d31e318aa2262c8e6bcbdfa0f4.jpg)
 
 CAUTION
 
@@ -40,7 +46,13 @@ General precautions are listed on ‘CAUTION’ safety signs.
 
 ### ▶ READ SAFETY INSTRUCTION
 
-![](e0c9de869294dec96ff4693f1fc0c3f8218455424eacd63a4103bb8155e67047.jpg)
+![](images/e0c9de869294dec96ff4693f1fc0c3f8218455424eacd63a4103bb8155e67047.jpg)
+
+<details>
+<summary>natural_image</summary>
+
+Silhouette of a person holding an open book next to a large mechanical device (no text or symbols visible)
+</details>
 
 Carefully read all safety instructions given in this manual for your safety. Tempering with any of the safety devices can cause serious injuries or death.
 

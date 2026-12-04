@@ -13,19 +13,4 @@ Prioritize the interval of hour or year whichever it comes first.
 ★ : First time only
 (Replace/Clean/Check)
 
-| PART | ITEM | INTERVAL - HOUR | YEAR | REMARK |  |  |  |  |  |  |  |  |  |  |  |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| EVERY 50 | EVERY 100 | EVERY 150 | EVERY 200 | EVERY 250 | EVERY 300 | EVERY 350 | EVERY 400 | EVERY 450 | EVERY 500 | EVERY 2000 | EVERY 1 | EVERY 2 |  |  |  |
-| TRANSMISSION | TRANSMISSION OIL | ★ |  |  |  |  |  |  |  |  | ● |  |  |  | FIRST 50HR REPLACE |
-| SUCTION FILTER | ★ |  |  |  |  |  |  |  |  | ● |  |  |  |  |  |
-| LINE FILTER | ★ |  |  |  | ● |  |  |  |  |  |  |  |  |  |  |
-| HIGH PRESSURE FILTER | ★ |  |  |  | ● |  |  |  |  |  |  |  |  |  |  |
-| OTHERS | FRONT AXLE OIL | ★ |  |  |  |  |  |  |  |  | ● |  |  |  |  |
-| BOLTS & NUTS | CHECK BEFORE EVERY WORK |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| CLUTCH PEDAL FREE PLAY | CHECK BEFORE EVERY WORK | 20 ~ 30mm (0.78 ~ 1.18in.) |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| BRAKE PEDAL FREE PLAY | CHECK BEFORE EVERY WORK | 30 ~ 40mm (1.18 ~ 1.57in.) |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| FRONT REAR WHEEL | CHECK BEFORE EVERY WORK |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
-| GREASING EACH PART | ○ |  |  |  |  |  |  |  |  |  |  |  |  | GREASING WHEN EVERY WATERY WORK |  |
-| THROTTLE SYSTEM |  |  |  |  |  | ○ |  |  |  |  |  |  |  |  |  |
-| ELECTRIC WIRING | ○ |  |  |  |  |  |  |  |  |  |  |  |  | REPLACE WHEN IT IS DAMAGED |  |
-| TOE-IN |  |  |  |  |  | ○ |  |  |  |  |  |  |  | GET SERVICED AT WORKSHOP |  |
+<table><tr><td rowspan="2">PART</td><td rowspan="2">ITEM</td><td colspan="11">INTERVAL - HOUR</td><td colspan="2">YEAR</td><td rowspan="2">REMARK</td></tr><tr><td>EVERY 50</td><td>EVERY 100</td><td>EVERY 150</td><td>EVERY 200</td><td>EVERY 250</td><td>EVERY 300</td><td>EVERY 350</td><td>EVERY 400</td><td>EVERY 450</td><td>EVERY 500</td><td>EVERY 2000</td><td>EVERY 1</td><td>EVERY 2</td></tr><tr><td rowspan="4">TRANSMISSION</td><td>TRANSMISSION OIL</td><td>★</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>●</td><td></td><td></td><td></td><td rowspan="5">FIRST 50HR REPLACE</td></tr><tr><td>SUCTION FILTER</td><td>★</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>●</td><td></td><td></td><td></td></tr><tr><td>LINE FILTER</td><td>★</td><td></td><td></td><td></td><td>●</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>HIGH PRESSURE FILTER</td><td>★</td><td></td><td></td><td></td><td>●</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td rowspan="9">OTHERS</td><td>FRONT AXLE OIL</td><td>★</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>●</td><td></td><td></td><td></td></tr><tr><td>BOLTS &amp; NUTS</td><td colspan="13">CHECK BEFORE EVERY WORK</td><td></td></tr><tr><td>CLUTCH PEDAL FREE PLAY</td><td colspan="13">CHECK BEFORE EVERY WORK</td><td>20 ~ 30mm (0.78 ~ 1.18in.)</td></tr><tr><td>BRAKE PEDAL FREE PLAY</td><td colspan="13">CHECK BEFORE EVERY WORK</td><td>30 ~ 40mm (1.18 ~ 1.57in.)</td></tr><tr><td>FRONT REAR WHEEL</td><td colspan="13">CHECK BEFORE EVERY WORK</td><td></td></tr><tr><td>GREASING EACH PART</td><td>○</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>GREASING WHEN EVERY WATERY WORK</td></tr><tr><td>THROTTLE SYSTEM</td><td></td><td></td><td></td><td></td><td></td><td>○</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>ELECTRIC WIRING</td><td>○</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>REPLACE WHEN IT IS DAMAGED</td></tr><tr><td>TOE-IN</td><td></td><td></td><td></td><td></td><td></td><td>○</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td>GET SERVICED AT WORKSHOP</td></tr></table>

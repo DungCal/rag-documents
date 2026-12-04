@@ -6,13 +6,10 @@ Trailed loads with or without brakes that are too heavy for the tractor or that 
 
 Always take into consideration the total weight of the implements and their loads.
 
-![](601b2fca8a6fc1db59db598a58aea4adaa55a17366f36b228f8da98f7a83883a.jpg)
-
-#### CAUTION
-
-- Before you leave the driving seat when a trailers is hitched to the tractor, remember to put all the controls in neutral, apply the parking brake, switch off the engine, engage first gear (if the tractor has a mechanical transmission) and remove the key from the starter switch.
-
-If the tractor is not parked on level ground, always place chocks under the wheels of both the tractor and the trailer.
+> **CAUTION**
+>
+> - Before you leave the driving seat when a trailers is hitched to the tractor, remember to put all the controls in neutral, apply the parking brake, switch off the engine, engage first gear (if the tractor has a mechanical transmission) and remove the key from the starter switch.
+> If the tractor is not parked on level ground, always place chocks under the wheels of both the tractor and the trailer.
 
 ### ▶ TRANSPORT TRACTOR BY TRUCK
 

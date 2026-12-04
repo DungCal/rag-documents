@@ -2,7 +2,14 @@
 
 ### ▶ ROPS
 
-![](d339ea70267be26dd04742d7b7c7d278a264befbf8655ab692cdf14d3ced9a96.jpg)
+![](images/d339ea70267be26dd04742d7b7c7d278a264befbf8655ab692cdf14d3ced9a96.jpg)
+
+<details>
+<summary>text_image</summary>
+
+CABIN
+T230
+</details>
 
 TYM tractors are equipped with a frame for the protection of operators. In the case of cab tractors the frame is incorporated in the cab structure. The objective of the frame or cab structure is to protect the operator in the event of a roll over and they are designed to support the entire weight of the tractor in that event.
 
@@ -14,11 +21,9 @@ Take care when lowering the upper section of the ROPS frame and take extreme car
 
 Do not wear the seat belt with the ROPS lowered and please remember that the fold down facility is for special circumstances only and must not be lowered for general use.
 
-![](91ab3f50b1f26d724369e0652774b119710027dc2e945acfb9cd6b2201b8dddc.jpg)
-
-#### DANGER
-
-- For ROPS frames to be effective and protect the operator, the seat belt provided must be worn in order to keep operators within the ROPS protected area in the event of a roll over. Failure to use the seat belt can still cause serious injury or death.
+> **DANGER**
+>
+> - For ROPS frames to be effective and protect the operator, the seat belt provided must be worn in order to keep operators within the ROPS protected area in the event of a roll over. Failure to use the seat belt can still cause serious injury or death.
 
 ### ▶ USE OF TRACTOR WITH ROPS LOWERED CAN CAUSE FATAL INJURIES
 

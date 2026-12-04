@@ -22,4 +22,4 @@ The tractor serial number is punched on a plate attached to the left hand side o
 
 For easy reference, we suggest you to write the number in the space provided in the owner's personal data.
 
-![](20fc32a681972316dbcac55d3b455288b213df7db22b6e387680025c3346596a.jpg)
+![](images/20fc32a681972316dbcac55d3b455288b213df7db22b6e387680025c3346596a.jpg)

@@ -1,25 +1,3 @@
-1. SPECIFICATIONS
+## 1. SPECIFICATIONS
 
-| ITEM | SPEC |  |
-| --- | --- | --- |
-| DIMENSION | OVERALL LENGTH inch (mm) | 175.59 (4,460) ± 5% |
-| OVERALL WIDTH inch (mm) | 90.55 (2,300) ± 5% |  |
-| OVERALL HEIGHT inch (mm) | 116.53 (2,960) ± 5% |  |
-| MIN. GROUND CLEARANCE inch (mm) | 20.07 (510) ± 10% |  |
-| WEIGHT lb (kg) | 9,810 (4,450) ± 5% |  |
-| ENGINE | MANUFACTURER | Deutz |
-| MODEL | TCD3.6L4-CFXT95(U) |  |
-| DISPLACEMENT cc | 3,261 |  |
-| POWER/ROTATION SPEED kW(PS)/rpm | 95(129) / 2,200rpm |  |
-| TIRE | FRONT | 380 / 85R24 |
-| REAR | 460 / 85R38 |  |
-| DRIVE SYSTEM | CLUTCH (DAMPER) | WET |
-| BRAKING | HYDRAULIC |  |
-| TRANSMISSION TYPE | HYDRAULIC | POWER SHUTTLE, POWER SHIFT, POWER MAIN SHIFT, 4WD, PTO |
-| MECHENICAL | SUB SHIFT |  |
-| NUMBER OF SPEED | F36 / R36 |  |
-| TRAVEL SPEED (mph) | FORWARD | 0.14 ~ 21.92 |
-| REVERSE | 0.14 ~ 22.68 |  |
-| PTO | REVOLUTION rpm | 540 / 750 / 1,000 |
-| IMPLEMENT | CONTROL TYPE | ELECTRONICALLY CONTROLLED - POSITION/DRAFT |
-| DRAFT SYSTEM |  | SWING DRAWBAR |
+<table><tr><td colspan="3">ITEM</td><td>SPEC</td></tr><tr><td rowspan="5">DIMENSION</td><td colspan="2">OVERALL LENGTH inch (mm)</td><td>175.59 (4,460) ± 5%</td></tr><tr><td colspan="2">OVERALL WIDTH inch (mm)</td><td>90.55 (2,300) ± 5%</td></tr><tr><td colspan="2">OVERALL HEIGHT inch (mm)</td><td>116.53 (2,960) ± 5%</td></tr><tr><td colspan="2">MIN. GROUND CLEARANCE inch (mm)</td><td>20.07 (510) ± 10%</td></tr><tr><td colspan="2">WEIGHT lb (kg)</td><td>9,810 (4,450) ± 5%</td></tr><tr><td rowspan="4">ENGINE</td><td colspan="2">MANUFACTURER</td><td>Deutz</td></tr><tr><td colspan="2">MODEL</td><td>TCD3.6L4-CFXT95(U)</td></tr><tr><td colspan="2">DISPLACEMENT cc</td><td>3,261</td></tr><tr><td colspan="2">POWER/ROTATION SPEED kW(PS)/rpm</td><td>95(129) / 2,200rpm</td></tr><tr><td rowspan="2">TIRE</td><td colspan="2">FRONT</td><td>380 / 85R24</td></tr><tr><td colspan="2">REAR</td><td>460 / 85R38</td></tr><tr><td rowspan="7">DRIVE SYSTEM</td><td colspan="2">CLUTCH (DAMPER)</td><td>WET</td></tr><tr><td colspan="2">BRAKING</td><td>HYDRAULIC</td></tr><tr><td rowspan="2">TRANSMISSION TYPE</td><td>HYDRAULIC</td><td>POWER SHUTTLE, POWER SHIFT, POWER MAIN SHIFT, 4WD, PTO</td></tr><tr><td>MECHENICAL</td><td>SUB SHIFT</td></tr><tr><td colspan="2">NUMBER OF SPEED</td><td>F36 / R36</td></tr><tr><td rowspan="2">TRAVEL SPEED (mph)</td><td>FORWARD</td><td>0.14 ~ 21.92</td></tr><tr><td>REVERSE</td><td>0.14 ~ 22.68</td></tr><tr><td>PTO</td><td colspan="2">REVOLUTION rpm</td><td>540 / 750 / 1,000</td></tr><tr><td>IMPLEMENT</td><td colspan="2">CONTROL TYPE</td><td>ELECTRONICALLY CONTROLLED - POSITION/DRAFT</td></tr><tr><td>DRAFT SYSTEM</td><td colspan="2"></td><td>SWING DRAWBAR</td></tr></table>

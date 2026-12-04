@@ -37,11 +37,26 @@ NOISE_LINE_PATTERNS = [
     "|• |•",  # Table noise
 ]
 
-# Token limits for chunk splitting
+# Token limits for chunk splitting (measured with BGE_M3_MODEL tokenizer)
 MAX_CHUNK_TOKENS = int(os.getenv("MAX_CHUNK_TOKENS", "2048"))
-RECURSIVE_CHUNK_SIZE = int(os.getenv("RECURSIVE_CHUNK_SIZE", "1024"))
+RECURSIVE_CHUNK_SIZE = int(os.getenv("RECURSIVE_CHUNK_SIZE", "2000"))
 RECURSIVE_OVERLAP = int(os.getenv("RECURSIVE_OVERLAP", "100"))
 
 # Processed chunks output settings
 WRITE_PROCESSED_CHUNKS = os.getenv("WRITE_PROCESSED_CHUNKS", "true").lower() in ("1", "true", "yes")
 PROCESSED_CHUNKS_DIR = os.getenv("PROCESSED_CHUNKS_DIR", "output/parsed/chunks_processed")
+
+# Hybrid retrieval & SPLADE settings
+HYBRID_ALPHA = float(os.getenv("HYBRID_ALPHA", "0.6"))  # 0.0=sparse only, 1.0=dense only
+SPLADE_MODEL = os.getenv("SPLADE_MODEL", "naver/splade-cocondenser-ensembledistil")
+SPLADE_MAX_SEQ_LENGTH = int(os.getenv("SPLADE_MAX_SEQ_LENGTH", "512"))
+SPLADE_WINDOW_STRIDE = int(os.getenv("SPLADE_WINDOW_STRIDE", "64"))
+SPLADE_LOCAL_FILES_ONLY = os.getenv("SPLADE_LOCAL_FILES_ONLY", "true").lower() in ("1", "true", "yes")
+
+# Stage-2 reranker settings
+RERANKER_ENABLED = os.getenv("RERANKER_ENABLED", "true").lower() in ("1", "true", "yes")
+RERANKER_BACKEND = os.getenv("RERANKER_BACKEND", "pinecone")  # "pinecone" | "local"
+PINECONE_RERANK_MODEL = os.getenv("PINECONE_RERANK_MODEL", "bge-reranker-v2-m3")
+RERANK_CANDIDATES = int(os.getenv("RERANK_CANDIDATES", "25"))
+RERANK_WINDOW_TOKENS = int(os.getenv("RERANK_WINDOW_TOKENS", "900"))
+RERANK_WINDOW_OVERLAP = int(os.getenv("RERANK_WINDOW_OVERLAP", "100"))

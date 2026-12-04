@@ -1,0 +1,59 @@
+# A. GENERAL INFORMATION
+
+## 1. EXTERIOR VIEW
+
+### ▶ RIGHT SIDE OF THE TRACTOR
+
+![](images/77300ab459bd23cbb078cad1fc207f546cac400ea87bce4ff2e3ced5419dbdbc.jpg)
+
+<details>
+<summary>text_image</summary>
+
+WORKING LAMP
+WORKING LAMP
+REARVIEW MIRROR
+COMBINATION LAMP
+FENDER
+WORKING LAMP
+HEAD LAMP
+STEP
+FRONT WEIGHT
+</details>
+
+### ▶ LEFT SIDE OF THE TRACTOR
+
+![](images/f6742a856a8ca26f79822a5fbca2da1e0eb13c5f4d88379ab7eced90821d149f.jpg)
+
+<details>
+<summary>text_image</summary>
+
+WORKIGN LAMP
+REARVIEW MIRROR
+COMBINATION LAMP
+HOOD
+HEAD LAMP
+FRONT WEIGHT
+STEP
+</details>
+
+### ▶ BACK SIDE OF THE TRACTOR
+
+![](images/8e9e686cdadf8fefa2c7dac4ea0c989ee3227f70ce55b9ba23e68e7e3463de9b.jpg)
+
+<details>
+<summary>text_image</summary>
+
+WORKING LAMP
+REAR CAMERA
+WINDOW WIPER
+TOP LINK
+UP/DOWN SWITCH
+TURN SIGNAL LAMP
+STOP LAMP
+TOP LINK
+LIFT ROD
+PTO SHAFT
+CHECK LINK
+DRAWBAR
+LOWER LINK
+</details>
