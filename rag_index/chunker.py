@@ -30,7 +30,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from . import config
 from .logging_config import logger
 from .noise_filter import filter_noise
-from .table_transformer import replace_html_tables_in_text
+from .table_transformer import replace_html_tables_with_metadata
 from .token_counter import count_tokens, get_tokenizer_name
 
 HEADING4_RE = re.compile(r"^####\s+(.+)$")
@@ -106,20 +106,61 @@ def _strip_leading_hashes(heading: str) -> str:
 # ---------------------------------------------------------------------------
 
 
+def _dedupe_preserve_order(values: list[str]) -> list[str]:
+    seen: set[str] = set()
+    out: list[str] = []
+    for v in values:
+        v_clean = (v or "").strip()
+        if v_clean and v_clean not in seen:
+            seen.add(v_clean)
+            out.append(v_clean)
+    return out
+
+
+def _assign_table_metadata(chunk: dict, candidates: list[dict]) -> None:
+    """Assign leaf-level table metadata based on which replaced tables actually appear in the chunk."""
+    full_text = chunk.get("full_text") or ""
+    matched: list[dict] = []
+    for cand in candidates:
+        rendered = (cand.get("rendered_keypoints") or "").strip()
+        if not rendered:
+            continue
+        if rendered in full_text:
+            matched.append(cand)
+            continue
+        # Fallback if a very large table was recursively split across multiple leaf chunks
+        kp_lines = [ln.strip() for ln in rendered.splitlines() if ln.strip()]
+        if any(ln in full_text for ln in kp_lines):
+            matched.append(cand)
+
+    if matched:
+        chunk["has_table"] = True
+        chunk["table_schema_types"] = _dedupe_preserve_order([m.get("schema_type", "") for m in matched])
+        chunk["table_sidecars"] = _dedupe_preserve_order([m.get("sidecar_file", "") for m in matched])
+        chunk["table_titles"] = _dedupe_preserve_order([m.get("table_title", "") for m in matched])
+    else:
+        chunk["has_table"] = False
+        chunk["table_schema_types"] = None
+        chunk["table_sidecars"] = None
+        chunk["table_titles"] = None
+
+
 def prefilter_content(chunk: dict) -> dict:
     """Apply noise filter and HTML-table keypoints replacement in-place and return chunk."""
     if config.NOISE_FILTER_ENABLED:
         chunk["content"] = filter_noise(chunk["content"]).strip()
+    chunk["_matched_tables"] = []
     if config.TABLE_TRANSFORM_ENABLED and "<table" in chunk["content"].lower():
-        transformed, replaced = replace_html_tables_in_text(
+        transformed, matched = replace_html_tables_with_metadata(
             chunk["content"],
             tables_dir=config.TABLES_EXTRACTED_DIR,
         )
-        if replaced:
+        if matched:
             chunk["content"] = transformed.strip()
+            chunk["_matched_tables"] = matched
             logger.debug(
                 "Replaced %d HTML table(s) with keypoints in %s",
-                replaced,
+                len(matched),
                 chunk.get("chunk_file"),
             )
     return chunk
@@ -521,14 +562,17 @@ def build_all_chunks(write_output: bool | None = None) -> list[dict]:
         tokens = count_tokens(full_text)
         chunk["full_text"] = full_text
         chunk["token_count"] = tokens
+        candidates = chunk.pop("_matched_tables", None) or []
+        _assign_table_metadata(chunk, candidates)
         logger.info(
-            "Chunk %d/%d: %s (type=%s, level=%s, tokens=%d)",
+            "Chunk %d/%d: %s (type=%s, level=%s, tokens=%d, has_table=%s)",
             i,
             total,
             chunk.get("chunk_file"),
             chunk.get("chunk_type"),
             chunk.get("heading_level"),
             tokens,
+            chunk["has_table"],
         )
 
     over_limit = sum(1 for c in chunks if c["token_count"] > config.MAX_CHUNK_TOKENS)
@@ -581,32 +625,39 @@ def write_processed_chunks(chunks: list[dict], base_dir: Path | None = None) -> 
         if token_count is None:
             token_count = count_tokens(content)
 
-        index_records.append(
-            {
-                "chunk_file": rel_path,
-                "chunk_type": chunk.get("chunk_type"),
-                "chapter_code": chunk.get("chapter_code"),
-                "chapter_title": chunk.get("chapter_title"),
-                "chapter": chunk.get("chapter"),
-                "section_number": chunk.get("section_number"),
-                "section_title": chunk.get("section_title"),
-                "hierarchy": chunk.get("hierarchy", []),
-                "heading": chunk.get("heading"),
-                "heading_level": chunk.get("heading_level"),
-                "parent_heading": chunk.get("parent_heading"),
-                "parent_chunk_file": chunk.get("parent_chunk_file"),
-                "split_from": chunk.get("split_from"),
-                "pages": chunk.get("pages", []),
-                "pdf_pages": chunk.get("pdf_pages", []),
-                "manual_pages": chunk.get("manual_pages", []),
-                "headers": chunk.get("headers", []),
-                "footers": chunk.get("footers", []),
-                "page_numbers": chunk.get("page_numbers", []),
-                "sources": chunk.get("sources", []),
-                "page_sizes": chunk.get("page_sizes", []),
-                "token_count": token_count,
-            }
-        )
+        rec: dict = {
+            "chunk_file": rel_path,
+            "chunk_type": chunk.get("chunk_type"),
+            "chapter_code": chunk.get("chapter_code"),
+            "chapter_title": chunk.get("chapter_title"),
+            "chapter": chunk.get("chapter"),
+            "section_number": chunk.get("section_number"),
+            "section_title": chunk.get("section_title"),
+            "hierarchy": chunk.get("hierarchy", []),
+            "heading": chunk.get("heading"),
+            "heading_level": chunk.get("heading_level"),
+            "parent_heading": chunk.get("parent_heading"),
+            "parent_chunk_file": chunk.get("parent_chunk_file"),
+            "split_from": chunk.get("split_from"),
+            "pages": chunk.get("pages", []),
+            "pdf_pages": chunk.get("pdf_pages", []),
+            "manual_pages": chunk.get("manual_pages", []),
+            "headers": chunk.get("headers", []),
+            "footers": chunk.get("footers", []),
+            "page_numbers": chunk.get("page_numbers", []),
+            "sources": chunk.get("sources", []),
+            "page_sizes": chunk.get("page_sizes", []),
+            "token_count": token_count,
+            "has_table": bool(chunk.get("has_table", False)),
+        }
+        if rec["has_table"]:
+            if chunk.get("table_schema_types"):
+                rec["table_schema_types"] = list(chunk["table_schema_types"])
+            if chunk.get("table_sidecars"):
+                rec["table_sidecars"] = list(chunk["table_sidecars"])
+            if chunk.get("table_titles"):
+                rec["table_titles"] = list(chunk["table_titles"])
+        index_records.append(rec)
 
     index_jsonl_path = base_dir / "index.jsonl"
     with open(index_jsonl_path, "w", encoding="utf-8") as f:
@@ -624,6 +675,7 @@ def write_processed_chunks(chunks: list[dict], base_dir: Path | None = None) -> 
             "tokenizer": get_tokenizer_name(),
             "max_chunk_tokens": config.MAX_CHUNK_TOKENS,
             "total_chunks": len(index_records),
+            "chunks_with_tables": sum(1 for r in index_records if r.get("has_table")),
             "by_heading_level": level_counts,
             "token_stats": {
                 "min": min(token_counts) if token_counts else 0,

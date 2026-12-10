@@ -66,11 +66,30 @@ def main() -> int:
     )
     check(len(set(manifest_files)) == len(manifest_files), "Duplicate chunk_file paths detected")
 
-    # 2. Verify every processed chunk is within 2048 BGE-M3 tokens and matches recorded token_count
+    # 2. Verify every processed chunk is within 2048 BGE-M3 tokens, matches recorded token_count,
+    #    and carries accurate per-leaf table metadata
     max_tok = 0
+    seen_sidecars: set[str] = set()
+    table_chunk_count = 0
     for rec in jsonl_records:
         cf = rec["chunk_file"]
         check(".md_" not in cf and ".md__" not in cf, f"Malformed double-.md filename: {cf}")
+        check(isinstance(rec.get("has_table"), bool), f"{cf} missing boolean has_table metadata")
+        if rec.get("has_table"):
+            table_chunk_count += 1
+            for tkey in ("table_schema_types", "table_sidecars", "table_titles"):
+                vals = rec.get(tkey)
+                check(
+                    isinstance(vals, list) and len(vals) > 0 and all(isinstance(v, str) and v for v in vals),
+                    f"{cf} has_table=True but invalid {tkey}: {vals!r}",
+                )
+            seen_sidecars.update(rec.get("table_sidecars") or [])
+        else:
+            for tkey in ("table_schema_types", "table_sidecars", "table_titles"):
+                check(
+                    tkey not in rec,
+                    f"{cf} has_table=False but unexpectedly includes {tkey}: {rec.get(tkey)!r}",
+                )
         fpath = PROC_DIR / cf
         check(fpath.exists(), f"Missing file {fpath}")
         if not fpath.exists():
@@ -169,6 +188,40 @@ def main() -> int:
     # 4c. No duplicated ## heading on unsplit chunks
     a01_txt = (PROC_DIR / "sections/A_01_exterior_view.md").read_text(encoding="utf-8")
     check(a01_txt.count("## 1. EXTERIOR VIEW") == 1, "A_01_exterior_view.md duplicated its ## heading")
+
+    # 4d. Per-leaf table metadata checks (sidecar coverage + sibling isolation)
+    if config.TABLE_TRANSFORM_ENABLED:
+        expected_sidecars = {p.name for p in (REPO_ROOT / config.TABLES_EXTRACTED_DIR).glob("*.json")}
+        check(
+            seen_sidecars == expected_sidecars,
+            f"Manifest table_sidecars mismatch: missing={sorted(expected_sidecars - seen_sidecars)}, "
+            f"extra={sorted(seen_sidecars - expected_sidecars)}",
+        )
+        check(
+            manifest.get("chunking_metadata", {}).get("chunks_with_tables") == table_chunk_count,
+            f"Manifest chunks_with_tables mismatch: {manifest.get('chunking_metadata', {}).get('chunks_with_tables')} != {table_chunk_count}",
+        )
+        by_file = {r["chunk_file"]: r for r in jsonl_records}
+        c02_tbl = by_file.get("sections/C_02_cluster_gauges__h3_01_figure_of_cluster.md", {})
+        c02_sib = by_file.get("sections/C_02_cluster_gauges__h3_02_tacho_meter.md", {})
+        check(c02_tbl.get("has_table") is True, "C_02__h3_01_figure_of_cluster should have has_table=True")
+        check(
+            c02_tbl.get("table_schema_types") == ["cluster_gauges_and_warning_lamps"],
+            f"Unexpected C_02__h3_01 table_schema_types: {c02_tbl.get('table_schema_types')}",
+        )
+        check(c02_sib.get("has_table") is False, "C_02__h3_02_tacho_meter sibling must have has_table=False")
+        check("table_sidecars" not in c02_sib, "C_02__h3_02_tacho_meter sibling must omit table_sidecars")
+
+        e01_rec = by_file.get("sections/E_01_maintenance_schedule.md", {})
+        check(e01_rec.get("has_table") is True, "E_01_maintenance_schedule should have has_table=True")
+        check(
+            e01_rec.get("table_schema_types") == ["periodic_schedule"],
+            f"E_01 should deduplicate table_schema_types to ['periodic_schedule'], got {e01_rec.get('table_schema_types')}",
+        )
+        check(
+            len(e01_rec.get("table_sidecars") or []) == 2,
+            f"E_01 should reference both schedule sidecars, got {e01_rec.get('table_sidecars')}",
+        )
 
     if errors:
         print(f"FAILED ({len(errors)} error(s)):")

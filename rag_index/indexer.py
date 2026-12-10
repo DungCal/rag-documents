@@ -61,6 +61,10 @@ def _build_chunk_metadata(chunk: dict, full_text: str) -> dict:
             "pdf_pages": chunk.get("pdf_pages"),
             "page_numbers": chunk.get("page_numbers"),
             "sources": chunk.get("sources"),
+            "has_table": bool(chunk.get("has_table", False)),
+            "table_schema_types": chunk.get("table_schema_types") or None,
+            "table_sidecars": chunk.get("table_sidecars") or None,
+            "table_titles": chunk.get("table_titles") or None,
         }
     )
 

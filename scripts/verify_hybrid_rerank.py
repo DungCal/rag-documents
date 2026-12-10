@@ -17,7 +17,7 @@ from types import SimpleNamespace
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from rag_index.embedder import _l2_normalize  # noqa: E402
-from rag_index.indexer import PineconeIndexer  # noqa: E402
+from rag_index.indexer import PineconeIndexer, _build_chunk_metadata  # noqa: E402
 from rag_index.reranker import BGEReranker, _split_into_windows  # noqa: E402
 from rag_index.searcher import merge_by_parent, scale_hybrid  # noqa: E402
 from rag_index.sparse import LongTextSpladeEncoder  # noqa: E402
@@ -234,6 +234,10 @@ def test_merge_by_parent_scores() -> None:
                 "page_numbers": ["C-10"],
                 "sources": ["manual.pdf"],
                 "content": "Part 1 DPF content.",
+                "has_table": True,
+                "table_schema_types": ["dpf_lamp_status"],
+                "table_sidecars": ["D_04_operation_of_dpf.json"],
+                "table_titles": ["Abnormal Operation During DPF Regeneration Process"],
             },
         },
         {
@@ -253,6 +257,7 @@ def test_merge_by_parent_scores() -> None:
                 "page_numbers": ["C-11"],
                 "sources": ["manual.pdf"],
                 "content": "Part 2 Lamp content.",
+                "has_table": False,
             },
         },
     ]
@@ -265,6 +270,32 @@ def test_merge_by_parent_scores() -> None:
     assert abs(m["retrieval_score"] - 0.71) < 1e-6
     assert m["metadata"]["chapter"] == "C. CONTROLS AND INSTRUMENTS"
     assert m["metadata"]["manual_pages"] == ["C-10", "C-11"]
+    assert m["metadata"]["has_table"] is True
+    assert m["metadata"]["table_schema_types"] == ["dpf_lamp_status"]
+    assert m["metadata"]["table_sidecars"] == ["D_04_operation_of_dpf.json"]
+    assert m["metadata"]["table_titles"] == ["Abnormal Operation During DPF Regeneration Process"]
+
+    # Also verify _build_chunk_metadata omits table_* keys on non-table chunks and keeps them on table chunks
+    non_tbl_md = _build_chunk_metadata({"chunk_file": "sections/A_01.md", "has_table": False}, "full")
+    assert non_tbl_md["has_table"] is False
+    assert "table_schema_types" not in non_tbl_md
+    assert "table_sidecars" not in non_tbl_md
+    assert "table_titles" not in non_tbl_md
+
+    tbl_md = _build_chunk_metadata(
+        {
+            "chunk_file": "sections/J_01.md",
+            "has_table": True,
+            "table_schema_types": ["specs_table"],
+            "table_sidecars": ["J_01_specifications.json"],
+            "table_titles": ["Tractor Technical Specifications"],
+        },
+        "full",
+    )
+    assert tbl_md["has_table"] is True
+    assert tbl_md["table_schema_types"] == ["specs_table"]
+    assert tbl_md["table_sidecars"] == ["J_01_specifications.json"]
+    assert tbl_md["table_titles"] == ["Tractor Technical Specifications"]
     print("      OK")
 
 

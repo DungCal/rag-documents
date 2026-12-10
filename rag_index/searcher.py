@@ -66,6 +66,10 @@ def merge_by_parent(results: list[dict], top_k: int = 10) -> list[dict]:
                     "hierarchy": md.get("hierarchy"),
                     "chunk_type": md.get("chunk_type"),
                     "heading_level": md.get("heading_level"),
+                    "has_table": False,
+                    "table_schema_types": [],
+                    "table_sidecars": [],
+                    "table_titles": [],
                 },
             )
             g["scores"].append(r["score"])
@@ -78,6 +82,12 @@ def merge_by_parent(results: list[dict], top_k: int = 10) -> list[dict]:
             g["manual_pages"].update(md.get("manual_pages") or [])
             g["pdf_pages"].update(md.get("pdf_pages") or [])
             g["sources"].update(md.get("sources") or [])
+            if md.get("has_table"):
+                g["has_table"] = True
+            for tkey in ("table_schema_types", "table_sidecars", "table_titles"):
+                for val in md.get(tkey) or []:
+                    if val and val not in g[tkey]:
+                        g[tkey].append(val)
         else:
             singles.append(r)
 
@@ -94,7 +104,11 @@ def merge_by_parent(results: list[dict], top_k: int = 10) -> list[dict]:
             "manual_pages": sorted(g["manual_pages"]),
             "pdf_pages": sorted(g["pdf_pages"]),
             "sources": sorted(g["sources"]),
+            "has_table": g["has_table"],
         }
+        for tkey in ("table_schema_types", "table_sidecars", "table_titles"):
+            if g[tkey]:
+                merged_md[tkey] = g[tkey]
         for key in ("chapter_code", "chapter_title", "chapter", "section_number", "section_title", "hierarchy"):
             if g.get(key) is not None:
                 merged_md[key] = g[key]
@@ -153,6 +167,7 @@ class HybridSearcher:
         alpha: float | None = None,
         rerank: bool | None = None,
         fetch_k: int | None = None,
+        metadata_filter: dict | None = None,
     ) -> list[dict]:
         eff_alpha = self.alpha if alpha is None else float(alpha)
         eff_rerank = self.use_rerank if rerank is None else bool(rerank)
@@ -178,6 +193,8 @@ class HybridSearcher:
         }
         if scaled_sparse is not None:
             query_kwargs["sparse_vector"] = scaled_sparse
+        if metadata_filter:
+            query_kwargs["filter"] = metadata_filter
 
         res = self.idx.query(**query_kwargs)
         hits = [
@@ -231,6 +248,7 @@ class DenseSearcher:
         namespace: str = "",
         rerank: bool | None = None,
         fetch_k: int | None = None,
+        metadata_filter: dict | None = None,
     ) -> list[dict]:
         eff_rerank = self.use_rerank if rerank is None else bool(rerank)
         candidate_k = (
@@ -240,12 +258,16 @@ class DenseSearcher:
         )
         dense = self.embedder.embed(query)
 
-        res = self.idx.query(
-            vector=dense,
-            top_k=candidate_k,
-            namespace=namespace,
-            include_metadata=True,
-        )
+        query_kwargs: dict = {
+            "vector": dense,
+            "top_k": candidate_k,
+            "namespace": namespace,
+            "include_metadata": True,
+        }
+        if metadata_filter:
+            query_kwargs["filter"] = metadata_filter
+
+        res = self.idx.query(**query_kwargs)
         hits = [
             {
                 "id": hit["id"],

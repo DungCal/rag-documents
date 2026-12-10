@@ -84,7 +84,11 @@ def load_extracted_tables(
             sha = entry.get("table_sha256")
             if not sha or not isinstance(sha, str):
                 raise ValueError(f"Sidecar {json_path} has table entry missing 'table_sha256'")
-            enriched = {**entry, "_sidecar_file": json_path.name}
+            enriched = {
+                **entry,
+                "_sidecar_file": json_path.name,
+                "_schema_type": data.get("schema_type"),
+            }
             if sha in table_map:
                 logger.warning(
                     "Duplicate table_sha256 %s in %s (already loaded from %s)",
@@ -111,6 +115,59 @@ def render_keypoints(table_entry: dict) -> str:
     return "\n".join(f"- {kp}" for kp in keypoints)
 
 
+def replace_html_tables_with_metadata(
+    text: str,
+    table_map: dict[str, dict] | None = None,
+    *,
+    tables_dir: str | Path | None = None,
+    strict: bool = False,
+) -> tuple[str, list[dict]]:
+    """Replace every matched ``<table>...</table>`` block in ``text`` with rendered keypoints
+    and return metadata records for every matched table.
+
+    Args:
+        text: Input Markdown chunk text.
+        table_map: Optional pre-loaded ``{sha256: table_entry}`` mapping.
+        tables_dir: Directory to load sidecar JSONs from if ``table_map`` is None.
+        strict: If True, raise ``KeyError`` when an HTML table has no matching sidecar.
+
+    Returns:
+        Tuple of ``(transformed_text, matched_tables)`` where each item in
+        ``matched_tables`` has ``table_sha256``, ``table_title``, ``schema_type``,
+        ``sidecar_file``, and ``rendered_keypoints``.
+    """
+    if "<table" not in text.lower():
+        return text, []
+
+    mapping = table_map if table_map is not None else load_extracted_tables(tables_dir)
+    matched: list[dict] = []
+
+    def _sub(match: re.Match[str]) -> str:
+        raw_html = match.group(0)
+        sha = table_html_sha256(raw_html)
+        entry = mapping.get(sha)
+        if entry is None:
+            msg = f"No extracted table sidecar found for table_sha256={sha}"
+            if strict:
+                raise KeyError(msg)
+            logger.warning("%s; leaving raw HTML table unchanged", msg)
+            return raw_html
+        rendered = render_keypoints(entry)
+        matched.append(
+            {
+                "table_sha256": sha,
+                "table_title": str(entry.get("table_title") or "").strip(),
+                "schema_type": str(entry.get("_schema_type") or "").strip(),
+                "sidecar_file": str(entry.get("_sidecar_file") or "").strip(),
+                "rendered_keypoints": rendered,
+            }
+        )
+        return rendered
+
+    transformed = HTML_TABLE_RE.sub(_sub, text)
+    return transformed, matched
+
+
 def replace_html_tables_in_text(
     text: str,
     table_map: dict[str, dict] | None = None,
@@ -129,25 +186,10 @@ def replace_html_tables_in_text(
     Returns:
         Tuple of ``(transformed_text, replaced_count)``.
     """
-    if "<table" not in text.lower():
-        return text, 0
-
-    mapping = table_map if table_map is not None else load_extracted_tables(tables_dir)
-    replaced = 0
-
-    def _sub(match: re.Match[str]) -> str:
-        nonlocal replaced
-        raw_html = match.group(0)
-        sha = table_html_sha256(raw_html)
-        entry = mapping.get(sha)
-        if entry is None:
-            msg = f"No extracted table sidecar found for table_sha256={sha}"
-            if strict:
-                raise KeyError(msg)
-            logger.warning("%s; leaving raw HTML table unchanged", msg)
-            return raw_html
-        replaced += 1
-        return render_keypoints(entry)
-
-    transformed = HTML_TABLE_RE.sub(_sub, text)
-    return transformed, replaced
+    transformed, matched = replace_html_tables_with_metadata(
+        text,
+        table_map=table_map,
+        tables_dir=tables_dir,
+        strict=strict,
+    )
+    return transformed, len(matched)

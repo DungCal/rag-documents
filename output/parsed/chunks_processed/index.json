@@ -2,18 +2,19 @@
   "chunking_metadata": {
     "tokenizer": "BAAI/bge-m3",
     "max_chunk_tokens": 2048,
-    "total_chunks": 277,
+    "total_chunks": 276,
+    "chunks_with_tables": 15,
     "by_heading_level": {
       "1": 3,
-      "2": 42,
-      "3": 224,
+      "2": 43,
+      "3": 222,
       "4": 8
     },
     "token_stats": {
       "min": 28,
       "max": 1981,
-      "avg": 384.6,
-      "total": 106521,
+      "avg": 359.9,
+      "total": 99332,
       "over_limit": 0
     }
   },
@@ -55,7 +56,8 @@
           436
         ]
       ],
-      "token_count": 277
+      "token_count": 277,
+      "has_table": false
     },
     {
       "chunk_file": "special/warning_signs.md",
@@ -94,7 +96,8 @@
           436
         ]
       ],
-      "token_count": 419
+      "token_count": 419,
+      "has_table": false
     },
     {
       "chunk_file": "special/table_of_contents.md",
@@ -139,7 +142,8 @@
           436
         ]
       ],
-      "token_count": 878
+      "token_count": 878,
+      "has_table": false
     },
     {
       "chunk_file": "sections/A_01_exterior_view.md",
@@ -193,7 +197,8 @@
           436
         ]
       ],
-      "token_count": 382
+      "token_count": 382,
+      "has_table": false
     },
     {
       "chunk_file": "sections/A_02_tractor_identification.md",
@@ -237,7 +242,8 @@
           436
         ]
       ],
-      "token_count": 239
+      "token_count": 239,
+      "has_table": false
     },
     {
       "chunk_file": "sections/A_03_about_this_manual.md",
@@ -281,7 +287,8 @@
           436
         ]
       ],
-      "token_count": 308
+      "token_count": 308,
+      "has_table": false
     },
     {
       "chunk_file": "sections/A_04_introduction_description.md",
@@ -335,7 +342,8 @@
           436
         ]
       ],
-      "token_count": 1072
+      "token_count": 1072,
+      "has_table": false
     },
     {
       "chunk_file": "sections/A_05_owner_assistance.md",
@@ -379,7 +387,8 @@
           436
         ]
       ],
-      "token_count": 229
+      "token_count": 229,
+      "has_table": false
     },
     {
       "chunk_file": "sections/A_06_rops_roll_over_protective_structure.md",
@@ -429,7 +438,8 @@
           436
         ]
       ],
-      "token_count": 954
+      "token_count": 954,
+      "has_table": false
     },
     {
       "chunk_file": "sections/A_07_seat_adjustment.md",
@@ -475,7 +485,8 @@
           436
         ]
       ],
-      "token_count": 510
+      "token_count": 510,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_01_ensure_safety_information.md",
@@ -570,7 +581,8 @@
           436
         ]
       ],
-      "token_count": 149
+      "token_count": 149,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_02_signal_signs.md",
@@ -665,7 +677,8 @@
           436
         ]
       ],
-      "token_count": 256
+      "token_count": 256,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_03_read_safety_instruction.md",
@@ -760,7 +773,8 @@
           436
         ]
       ],
-      "token_count": 214
+      "token_count": 214,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_04_protect_children.md",
@@ -855,7 +869,8 @@
           436
         ]
       ],
-      "token_count": 160
+      "token_count": 160,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_05_use_of_rops_and_seat_belt.md",
@@ -950,7 +965,8 @@
           436
         ]
       ],
-      "token_count": 311
+      "token_count": 311,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_06_precaution_to_avoid_tipping.md",
@@ -1045,7 +1061,8 @@
           436
         ]
       ],
-      "token_count": 199
+      "token_count": 199,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_07_park_tractor_safely.md",
@@ -1140,7 +1157,8 @@
           436
         ]
       ],
-      "token_count": 161
+      "token_count": 161,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_08_keep_riders_off_tractor.md",
@@ -1235,7 +1253,8 @@
           436
         ]
       ],
-      "token_count": 168
+      "token_count": 168,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_09_handle_fuel_safely_to_avoid_fire.md",
@@ -1330,7 +1349,8 @@
           436
         ]
       ],
-      "token_count": 197
+      "token_count": 197,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_10_stay_clear_of_rotating_shafts.md",
@@ -1425,7 +1445,8 @@
           436
         ]
       ],
-      "token_count": 183
+      "token_count": 183,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_11_always_use_safety_lights_and_devices.md",
@@ -1520,7 +1541,8 @@
           436
         ]
       ],
-      "token_count": 188
+      "token_count": 188,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_12_practice_safe_maintenance.md",
@@ -1615,7 +1637,8 @@
           436
         ]
       ],
-      "token_count": 285
+      "token_count": 285,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_13_avoid_high_pressure_fluids.md",
@@ -1710,7 +1733,8 @@
           436
         ]
       ],
-      "token_count": 154
+      "token_count": 154,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_14_prevent_battery_explosion.md",
@@ -1805,7 +1829,8 @@
           436
         ]
       ],
-      "token_count": 163
+      "token_count": 163,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_15_prevent_acid_burns.md",
@@ -1900,7 +1925,8 @@
           436
         ]
       ],
-      "token_count": 260
+      "token_count": 260,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_16_battery_disconnection.md",
@@ -1995,7 +2021,8 @@
           436
         ]
       ],
-      "token_count": 171
+      "token_count": 171,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_17_service_tractor_safely.md",
@@ -2090,7 +2117,8 @@
           436
         ]
       ],
-      "token_count": 172
+      "token_count": 172,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_18_work_in_ventilated_area.md",
@@ -2185,7 +2213,8 @@
           436
         ]
       ],
-      "token_count": 175
+      "token_count": 175,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_19_tractor_runaway.md",
@@ -2280,7 +2309,8 @@
           436
         ]
       ],
-      "token_count": 117
+      "token_count": 117,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_20_safety_start.md",
@@ -2375,7 +2405,8 @@
           436
         ]
       ],
-      "token_count": 98
+      "token_count": 98,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_21_emergency_exits.md",
@@ -2470,7 +2501,8 @@
           436
         ]
       ],
-      "token_count": 189
+      "token_count": 189,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_22_safety_precautions_when_using_loader.md",
@@ -2565,7 +2597,8 @@
           436
         ]
       ],
-      "token_count": 880
+      "token_count": 880,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_23_towing_safely.md",
@@ -2660,7 +2693,8 @@
           436
         ]
       ],
-      "token_count": 224
+      "token_count": 224,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_24_transport_tractor_by_truck.md",
@@ -2755,7 +2789,8 @@
           436
         ]
       ],
-      "token_count": 130
+      "token_count": 130,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_25_falling_object_protective_structure_fops.md",
@@ -2850,7 +2885,8 @@
           436
         ]
       ],
-      "token_count": 110
+      "token_count": 110,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_26_operator_protective_structure_ops.md",
@@ -2945,7 +2981,8 @@
           436
         ]
       ],
-      "token_count": 139
+      "token_count": 139,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_01_safety_instructions__h3_27_use_of_hazardous_substances.md",
@@ -3040,7 +3077,8 @@
           436
         ]
       ],
-      "token_count": 635
+      "token_count": 635,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_02_safe_operation_of_your_tractor__h3_00_preamble.md",
@@ -3110,7 +3148,8 @@
           436
         ]
       ],
-      "token_count": 330
+      "token_count": 330,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_02_safe_operation_of_your_tractor__h3_01_safety_tips_during_maintenance.md",
@@ -3181,7 +3220,8 @@
           436
         ]
       ],
-      "token_count": 430
+      "token_count": 430,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_02_safe_operation_of_your_tractor__h3_02_mounting_and_demounting_implements__h4_00_preamble.md",
@@ -3252,7 +3292,8 @@
           436
         ]
       ],
-      "token_count": 604
+      "token_count": 604,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_02_safe_operation_of_your_tractor__h3_02_mounting_and_demounting_implements__h4_01_the_following_precautions_are_suggested_to_h.md",
@@ -3324,7 +3365,8 @@
           436
         ]
       ],
-      "token_count": 125
+      "token_count": 125,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_02_safe_operation_of_your_tractor__h3_02_mounting_and_demounting_implements__h4_02_the_tractor.md",
@@ -3396,7 +3438,8 @@
           436
         ]
       ],
-      "token_count": 212
+      "token_count": 212,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_02_safe_operation_of_your_tractor__h3_02_mounting_and_demounting_implements__h4_03_servicing_the_tractor.md",
@@ -3468,7 +3511,8 @@
           436
         ]
       ],
-      "token_count": 278
+      "token_count": 278,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_02_safe_operation_of_your_tractor__h3_02_mounting_and_demounting_implements__h4_04_operating_the_tractor.md",
@@ -3540,7 +3584,8 @@
           436
         ]
       ],
-      "token_count": 645
+      "token_count": 645,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_02_safe_operation_of_your_tractor__h3_02_mounting_and_demounting_implements__h4_05_driving_the_tractor.md",
@@ -3612,7 +3657,8 @@
           436
         ]
       ],
-      "token_count": 248
+      "token_count": 248,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_02_safe_operation_of_your_tractor__h3_02_mounting_and_demounting_implements__h4_06_operating_the_pto.md",
@@ -3684,7 +3730,8 @@
           436
         ]
       ],
-      "token_count": 203
+      "token_count": 203,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_02_safe_operation_of_your_tractor__h3_02_mounting_and_demounting_implements__h4_07_diesel_fuel.md",
@@ -3756,7 +3803,8 @@
           436
         ]
       ],
-      "token_count": 325
+      "token_count": 325,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_03_dos_don_ts.md",
@@ -3806,7 +3854,8 @@
           436
         ]
       ],
-      "token_count": 644
+      "token_count": 644,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_04_safety_decals.md",
@@ -3868,7 +3917,8 @@
           436
         ]
       ],
-      "token_count": 1907
+      "token_count": 1907,
+      "has_table": false
     },
     {
       "chunk_file": "sections/B_05_universal_symbols.md",
@@ -3914,7 +3964,8 @@
           436
         ]
       ],
-      "token_count": 1436
+      "token_count": 1436,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_01_switches__h3_01_figure_of_dashboard.md",
@@ -3982,7 +4033,8 @@
           436
         ]
       ],
-      "token_count": 150
+      "token_count": 150,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_01_switches__h3_02_start_switch.md",
@@ -4050,7 +4102,8 @@
           436
         ]
       ],
-      "token_count": 198
+      "token_count": 198,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_01_switches__h3_03_remote_key.md",
@@ -4118,7 +4171,8 @@
           436
         ]
       ],
-      "token_count": 535
+      "token_count": 535,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_01_switches__h3_04_dpf_regeneration_switch.md",
@@ -4186,7 +4240,8 @@
           436
         ]
       ],
-      "token_count": 187
+      "token_count": 187,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_01_switches__h3_05_hazard_warning_switch.md",
@@ -4254,7 +4309,8 @@
           436
         ]
       ],
-      "token_count": 215
+      "token_count": 215,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_01_switches__h3_06_rear_windshield_heater_switch.md",
@@ -4322,7 +4378,8 @@
           436
         ]
       ],
-      "token_count": 156
+      "token_count": 156,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_01_switches__h3_07_shuttle_lever.md",
@@ -4390,7 +4447,8 @@
           436
         ]
       ],
-      "token_count": 245
+      "token_count": 245,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_01_switches__h3_08_combination_switch.md",
@@ -4458,7 +4516,8 @@
           436
         ]
       ],
-      "token_count": 941
+      "token_count": 941,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_01_figure_of_cluster.md",
@@ -4546,7 +4605,17 @@
           436
         ]
       ],
-      "token_count": 785
+      "token_count": 596,
+      "has_table": true,
+      "table_schema_types": [
+        "cluster_gauges_and_warning_lamps"
+      ],
+      "table_sidecars": [
+        "C_02_cluster_gauges__h3_01_figure_of_cluster.json"
+      ],
+      "table_titles": [
+        "Figure of Cluster — Instrument Panel Gauges and Warning Lamps Legend"
+      ]
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_02_tacho_meter.md",
@@ -4634,7 +4703,8 @@
           436
         ]
       ],
-      "token_count": 180
+      "token_count": 180,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_03_hour_meter.md",
@@ -4722,7 +4792,8 @@
           436
         ]
       ],
-      "token_count": 176
+      "token_count": 176,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_04_speedo_meter.md",
@@ -4810,7 +4881,8 @@
           436
         ]
       ],
-      "token_count": 127
+      "token_count": 127,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_05_error_display.md",
@@ -4898,7 +4970,8 @@
           436
         ]
       ],
-      "token_count": 131
+      "token_count": 131,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_06_fuel_gauge.md",
@@ -4986,7 +5059,8 @@
           436
         ]
       ],
-      "token_count": 173
+      "token_count": 173,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_07_coolant_temperature_gauge.md",
@@ -5074,7 +5148,8 @@
           436
         ]
       ],
-      "token_count": 189
+      "token_count": 189,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_08_turn_signal_lamp.md",
@@ -5162,7 +5237,8 @@
           436
         ]
       ],
-      "token_count": 152
+      "token_count": 152,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_09_main_shift_position_number.md",
@@ -5250,7 +5326,8 @@
           436
         ]
       ],
-      "token_count": 224
+      "token_count": 224,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_10_aps_auto_power_shift_lamp_pre_heat_lamp.md",
@@ -5338,7 +5415,8 @@
           436
         ]
       ],
-      "token_count": 166
+      "token_count": 166,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_11_high_beam_lamp_fuel_warning_lamp.md",
@@ -5426,7 +5504,8 @@
           436
         ]
       ],
-      "token_count": 209
+      "token_count": 209,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_12_engine_warning_lamp_charge_warning_lamp.md",
@@ -5514,7 +5593,8 @@
           436
         ]
       ],
-      "token_count": 266
+      "token_count": 266,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_13_parking_brake_lamp_one_side_brake_lamp.md",
@@ -5602,7 +5682,8 @@
           436
         ]
       ],
-      "token_count": 201
+      "token_count": 201,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_14_4wd_lamp_quick_turn_lamp.md",
@@ -5690,7 +5771,8 @@
           436
         ]
       ],
-      "token_count": 194
+      "token_count": 194,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_15_differential_lock_lamp.md",
@@ -5778,7 +5860,8 @@
           436
         ]
       ],
-      "token_count": 154
+      "token_count": 154,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_16_back_up_lamp_turn_up_lamp.md",
@@ -5866,7 +5949,8 @@
           436
         ]
       ],
-      "token_count": 194
+      "token_count": 194,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_17_pto_lamp_pto_cruise_lamp.md",
@@ -5954,7 +6038,8 @@
           436
         ]
       ],
-      "token_count": 426
+      "token_count": 426,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_18_engine_oil_pressure_warning_lamp.md",
@@ -6042,7 +6127,8 @@
           436
         ]
       ],
-      "token_count": 246
+      "token_count": 246,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_19_air_cleaner_warning_lamp.md",
@@ -6130,7 +6216,8 @@
           436
         ]
       ],
-      "token_count": 181
+      "token_count": 181,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_20_water_in_fuel_warning_lamp.md",
@@ -6218,7 +6305,8 @@
           436
         ]
       ],
-      "token_count": 364
+      "token_count": 364,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_21_forward_lamp_reverse_lamp.md",
@@ -6306,7 +6394,8 @@
           436
         ]
       ],
-      "token_count": 36
+      "token_count": 36,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_22_urea_warning_lamp.md",
@@ -6394,7 +6483,8 @@
           436
         ]
       ],
-      "token_count": 130
+      "token_count": 130,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_23_urea_level_lamps.md",
@@ -6482,7 +6572,8 @@
           436
         ]
       ],
-      "token_count": 232
+      "token_count": 232,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_24_dpf_warning_lamp_dpf_regen_lamp.md",
@@ -6570,7 +6661,8 @@
           436
         ]
       ],
-      "token_count": 196
+      "token_count": 196,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_25_scr_warning_lamp_dpf_malfunctioning_lamp.md",
@@ -6658,7 +6750,8 @@
           436
         ]
       ],
-      "token_count": 191
+      "token_count": 191,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_02_cluster_gauges__h3_26_problem_related_to_urea_injection_system_and.md",
@@ -6746,7 +6839,8 @@
           436
         ]
       ],
-      "token_count": 429
+      "token_count": 429,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_01_figure_of_controls.md",
@@ -6871,7 +6965,8 @@
           436
         ]
       ],
-      "token_count": 301
+      "token_count": 301,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_02_clutch_pedal.md",
@@ -6996,7 +7091,8 @@
           436
         ]
       ],
-      "token_count": 162
+      "token_count": 162,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_03_brake_pedals.md",
@@ -7121,7 +7217,8 @@
           436
         ]
       ],
-      "token_count": 236
+      "token_count": 236,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_04_brake_interlock.md",
@@ -7246,7 +7343,8 @@
           436
         ]
       ],
-      "token_count": 253
+      "token_count": 253,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_05_throttle_pedal.md",
@@ -7371,7 +7469,8 @@
           436
         ]
       ],
-      "token_count": 149
+      "token_count": 149,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_06_parking_brake_lever.md",
@@ -7496,7 +7595,8 @@
           436
         ]
       ],
-      "token_count": 240
+      "token_count": 240,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_07_throttle_dial.md",
@@ -7621,7 +7721,8 @@
           436
         ]
       ],
-      "token_count": 272
+      "token_count": 272,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_08_main_shift_controller.md",
@@ -7746,7 +7847,8 @@
           436
         ]
       ],
-      "token_count": 174
+      "token_count": 174,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_09_aps_switch.md",
@@ -7871,7 +7973,8 @@
           436
         ]
       ],
-      "token_count": 188
+      "token_count": 188,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_10_drive_mode_set_dial.md",
@@ -7996,7 +8099,8 @@
           436
         ]
       ],
-      "token_count": 170
+      "token_count": 170,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_11_sub_shift_lever.md",
@@ -8121,7 +8225,8 @@
           436
         ]
       ],
-      "token_count": 225
+      "token_count": 225,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_12_creep_shift_lever.md",
@@ -8246,7 +8351,8 @@
           436
         ]
       ],
-      "token_count": 372
+      "token_count": 372,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_13_joystick_lever.md",
@@ -8371,7 +8477,8 @@
           436
         ]
       ],
-      "token_count": 769
+      "token_count": 769,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_14_front_loader_valves.md",
@@ -8496,7 +8603,8 @@
           436
         ]
       ],
-      "token_count": 234
+      "token_count": 234,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_15_pto_switch.md",
@@ -8621,7 +8729,8 @@
           436
         ]
       ],
-      "token_count": 159
+      "token_count": 159,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_16_pto_lever.md",
@@ -8746,7 +8855,8 @@
           436
         ]
       ],
-      "token_count": 159
+      "token_count": 159,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_17_pto_cruise_switch.md",
@@ -8871,7 +8981,8 @@
           436
         ]
       ],
-      "token_count": 202
+      "token_count": 202,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_18_shuttle_response_set_dial.md",
@@ -8996,7 +9107,8 @@
           436
         ]
       ],
-      "token_count": 198
+      "token_count": 198,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_19_remote_control_levers.md",
@@ -9121,7 +9233,8 @@
           436
         ]
       ],
-      "token_count": 568
+      "token_count": 568,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_20_remote_control_valves.md",
@@ -9246,7 +9359,8 @@
           436
         ]
       ],
-      "token_count": 353
+      "token_count": 353,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_21_electric_lift_system_control_panel.md",
@@ -9371,7 +9485,8 @@
           436
         ]
       ],
-      "token_count": 1389
+      "token_count": 1389,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_22_switch_panel.md",
@@ -9496,7 +9611,8 @@
           436
         ]
       ],
-      "token_count": 235
+      "token_count": 235,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_23_top_link_extraction_switch.md",
@@ -9621,7 +9737,8 @@
           436
         ]
       ],
-      "token_count": 135
+      "token_count": 135,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_24_top_link_retraction_switch.md",
@@ -9746,7 +9863,8 @@
           436
         ]
       ],
-      "token_count": 134
+      "token_count": 134,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_25_4wd_auto_switch.md",
@@ -9871,7 +9989,8 @@
           436
         ]
       ],
-      "token_count": 180
+      "token_count": 180,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_26_4wd_switch.md",
@@ -9996,7 +10115,8 @@
           436
         ]
       ],
-      "token_count": 340
+      "token_count": 340,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_27_back_up_switch.md",
@@ -10121,7 +10241,8 @@
           436
         ]
       ],
-      "token_count": 170
+      "token_count": 170,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_28_turn_up_switch.md",
@@ -10246,7 +10367,8 @@
           436
         ]
       ],
-      "token_count": 266
+      "token_count": 266,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_29_pto_auto_switch.md",
@@ -10371,7 +10493,8 @@
           436
         ]
       ],
-      "token_count": 226
+      "token_count": 226,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_30_diff_lock_switch.md",
@@ -10496,7 +10619,8 @@
           436
         ]
       ],
-      "token_count": 494
+      "token_count": 494,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_31_pto_auto_stop_height_set_switch.md",
@@ -10621,7 +10745,8 @@
           436
         ]
       ],
-      "token_count": 164
+      "token_count": 164,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_32_main_shift_shifting_sensitivity_control_swit.md",
@@ -10746,7 +10871,8 @@
           436
         ]
       ],
-      "token_count": 185
+      "token_count": 185,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_33_external_top_link.md",
@@ -10871,7 +10997,8 @@
           436
         ]
       ],
-      "token_count": 169
+      "token_count": 169,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_03_control_instruments__h3_34_external_3p_up_down_switch.md",
@@ -10996,7 +11123,8 @@
           436
         ]
       ],
-      "token_count": 161
+      "token_count": 161,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_04_three_point_linkage.md",
@@ -11059,7 +11187,8 @@
           436
         ]
       ],
-      "token_count": 1900
+      "token_count": 1900,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_05_cabin__h3_01_inside_of_the_cabin.md",
@@ -11140,7 +11269,8 @@
           436
         ]
       ],
-      "token_count": 147
+      "token_count": 147,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_05_cabin__h3_02_door_lever.md",
@@ -11221,7 +11351,8 @@
           436
         ]
       ],
-      "token_count": 120
+      "token_count": 120,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_05_cabin__h3_03_rear_window_lever.md",
@@ -11302,7 +11433,8 @@
           436
         ]
       ],
-      "token_count": 127
+      "token_count": 127,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_05_cabin__h3_04_side_window_lever.md",
@@ -11383,7 +11515,8 @@
           436
         ]
       ],
-      "token_count": 400
+      "token_count": 400,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_05_cabin__h3_05_working_lamp.md",
@@ -11464,7 +11597,8 @@
           436
         ]
       ],
-      "token_count": 305
+      "token_count": 305,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_05_cabin__h3_06_rearview_mirror.md",
@@ -11545,7 +11679,8 @@
           436
         ]
       ],
-      "token_count": 118
+      "token_count": 118,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_05_cabin__h3_07_wiper_window_washer_working_lamp_switches.md",
@@ -11626,7 +11761,8 @@
           436
         ]
       ],
-      "token_count": 316
+      "token_count": 316,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_05_cabin__h3_08_hanger_usb_charger.md",
@@ -11707,7 +11843,8 @@
           436
         ]
       ],
-      "token_count": 249
+      "token_count": 249,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_05_cabin__h3_09_sun_visor.md",
@@ -11788,7 +11925,8 @@
           436
         ]
       ],
-      "token_count": 173
+      "token_count": 173,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_05_cabin__h3_10_roof_sun_visor.md",
@@ -11869,7 +12007,8 @@
           436
         ]
       ],
-      "token_count": 160
+      "token_count": 160,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_05_cabin__h3_11_a_c_heater_control_panel.md",
@@ -11950,7 +12089,8 @@
           436
         ]
       ],
-      "token_count": 791
+      "token_count": 791,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_05_cabin__h3_12_fresh_air_suction_filter.md",
@@ -12031,7 +12171,8 @@
           436
         ]
       ],
-      "token_count": 392
+      "token_count": 392,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_05_cabin__h3_13_wireless_charger_electric_thermal_cup_holder.md",
@@ -12112,7 +12253,8 @@
           436
         ]
       ],
-      "token_count": 160
+      "token_count": 160,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_05_cabin__h3_14_seat_adjustment.md",
@@ -12193,7 +12335,8 @@
           436
         ]
       ],
-      "token_count": 576
+      "token_count": 576,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_05_cabin__h3_15_tilt_lever.md",
@@ -12274,7 +12417,8 @@
           436
         ]
       ],
-      "token_count": 211
+      "token_count": 211,
+      "has_table": false
     },
     {
       "chunk_file": "sections/C_05_cabin__h3_16_passenger_seat.md",
@@ -12355,7 +12499,8 @@
           436
         ]
       ],
-      "token_count": 195
+      "token_count": 195,
+      "has_table": false
     },
     {
       "chunk_file": "sections/D_01_start_stop_of_engine.md",
@@ -12405,7 +12550,8 @@
           436
         ]
       ],
-      "token_count": 1074
+      "token_count": 1074,
+      "has_table": false
     },
     {
       "chunk_file": "sections/D_02_operating_tractor.md",
@@ -12459,7 +12605,8 @@
           436
         ]
       ],
-      "token_count": 1277
+      "token_count": 1277,
+      "has_table": false
     },
     {
       "chunk_file": "sections/D_03_operation_of_pto.md",
@@ -12509,7 +12656,17 @@
           436
         ]
       ],
-      "token_count": 1352
+      "token_count": 1241,
+      "has_table": true,
+      "table_schema_types": [
+        "operation_logic_table"
+      ],
+      "table_sidecars": [
+        "D_03_operation_of_pto.json"
+      ],
+      "table_titles": [
+        "PTO Rotation Table"
+      ]
     },
     {
       "chunk_file": "sections/D_04_operation_of_dpf.md",
@@ -12559,7 +12716,18 @@
           436
         ]
       ],
-      "token_count": 1937
+      "token_count": 909,
+      "has_table": true,
+      "table_schema_types": [
+        "dpf_lamp_status"
+      ],
+      "table_sidecars": [
+        "D_04_operation_of_dpf.json"
+      ],
+      "table_titles": [
+        "Abnormal Operation During DPF Regeneration Process",
+        "Engine and DPF Malfunction"
+      ]
     },
     {
       "chunk_file": "sections/D_05_implements.md",
@@ -12603,7 +12771,8 @@
           436
         ]
       ],
-      "token_count": 591
+      "token_count": 591,
+      "has_table": false
     },
     {
       "chunk_file": "sections/D_06_towing_the_tractor.md",
@@ -12653,7 +12822,8 @@
           436
         ]
       ],
-      "token_count": 878
+      "token_count": 878,
+      "has_table": false
     },
     {
       "chunk_file": "sections/D_07_checks_during_driving.md",
@@ -12703,7 +12873,8 @@
           436
         ]
       ],
-      "token_count": 919
+      "token_count": 919,
+      "has_table": false
     },
     {
       "chunk_file": "sections/D_08_work_procedures__h3_01_precautions_for_handling_implements.md",
@@ -12770,7 +12941,8 @@
           436
         ]
       ],
-      "token_count": 241
+      "token_count": 241,
+      "has_table": false
     },
     {
       "chunk_file": "sections/D_08_work_procedures__h3_02_general_implement.md",
@@ -12837,7 +13009,8 @@
           436
         ]
       ],
-      "token_count": 1201
+      "token_count": 1201,
+      "has_table": false
     },
     {
       "chunk_file": "sections/D_08_work_procedures__h3_03_front_loader_valve.md",
@@ -12904,7 +13077,8 @@
           436
         ]
       ],
-      "token_count": 962
+      "token_count": 962,
+      "has_table": false
     },
     {
       "chunk_file": "sections/D_09_operation_tips.md",
@@ -12962,10 +13136,11 @@
           436
         ]
       ],
-      "token_count": 1455
+      "token_count": 1455,
+      "has_table": false
     },
     {
-      "chunk_file": "sections/E_01_maintenance_schedule__h3_01_periodical_check_and_service_schedule_table__part00.md",
+      "chunk_file": "sections/E_01_maintenance_schedule.md",
       "chunk_type": "section",
       "chapter_code": "E",
       "chapter_title": "MAINTENANCE",
@@ -12974,14 +13149,13 @@
       "section_title": "MAINTENANCE SCHEDULE",
       "hierarchy": [
         "E. MAINTENANCE",
-        "1. MAINTENANCE SCHEDULE",
-        "▶ PERIODICAL CHECK AND SERVICE SCHEDULE TABLE"
+        "1. MAINTENANCE SCHEDULE"
       ],
-      "heading": "### ▶ PERIODICAL CHECK AND SERVICE SCHEDULE TABLE",
-      "heading_level": 3,
-      "parent_heading": "## 1. MAINTENANCE SCHEDULE",
-      "parent_chunk_file": "sections/E_01_maintenance_schedule.md",
-      "split_from": "sections/E_01_maintenance_schedule__h3_01_periodical_check_and_service_schedule_table.md",
+      "heading": "## 1. MAINTENANCE SCHEDULE",
+      "heading_level": 2,
+      "parent_heading": null,
+      "parent_chunk_file": null,
+      "split_from": null,
       "pages": [
         127,
         128
@@ -13014,59 +13188,19 @@
           436
         ]
       ],
-      "token_count": 1890
-    },
-    {
-      "chunk_file": "sections/E_01_maintenance_schedule__h3_01_periodical_check_and_service_schedule_table__part01.md",
-      "chunk_type": "section",
-      "chapter_code": "E",
-      "chapter_title": "MAINTENANCE",
-      "chapter": "E. MAINTENANCE",
-      "section_number": "1",
-      "section_title": "MAINTENANCE SCHEDULE",
-      "hierarchy": [
-        "E. MAINTENANCE",
-        "1. MAINTENANCE SCHEDULE",
-        "▶ PERIODICAL CHECK AND SERVICE SCHEDULE TABLE"
+      "token_count": 856,
+      "has_table": true,
+      "table_schema_types": [
+        "periodic_schedule"
       ],
-      "heading": "### ▶ PERIODICAL CHECK AND SERVICE SCHEDULE TABLE",
-      "heading_level": 3,
-      "parent_heading": "## 1. MAINTENANCE SCHEDULE",
-      "parent_chunk_file": "sections/E_01_maintenance_schedule.md",
-      "split_from": "sections/E_01_maintenance_schedule__h3_01_periodical_check_and_service_schedule_table.md",
-      "pages": [
-        127,
-        128
+      "table_sidecars": [
+        "E_01_maintenance_schedule__h3_01_periodical_check_and_service_schedule_table__part00.json",
+        "E_01_maintenance_schedule__h3_01_periodical_check_and_service_schedule_table__part01.json"
       ],
-      "pdf_pages": [
-        128,
-        129
-      ],
-      "manual_pages": [
-        "E-2",
-        "E-3"
-      ],
-      "headers": [
-        "MAINTENANCE"
-      ],
-      "footers": [
-        "E",
-        "E | 3"
-      ],
-      "page_numbers": [
-        "2",
-        "E"
-      ],
-      "sources": [
-        "t130sp_na_operator_manual_middle"
-      ],
-      "page_sizes": [
-        [
-          612,
-          436
-        ]
-      ],
-      "token_count": 1434
+      "table_titles": [
+        "Periodical Check and Service Schedule Table (Engine, Hoses & Bands)",
+        "Periodical Check and Service Schedule Table (Transmission & Others)"
+      ]
     },
     {
       "chunk_file": "sections/E_02_opening_covers.md",
@@ -13112,7 +13246,8 @@
           436
         ]
       ],
-      "token_count": 258
+      "token_count": 258,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_01_inspecting_items.md",
@@ -13236,7 +13371,8 @@
           436
         ]
       ],
-      "token_count": 305
+      "token_count": 305,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_02_checking_and_change_coolant.md",
@@ -13360,7 +13496,8 @@
           436
         ]
       ],
-      "token_count": 466
+      "token_count": 466,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_03_cleaning_radiator_grille.md",
@@ -13484,7 +13621,8 @@
           436
         ]
       ],
-      "token_count": 199
+      "token_count": 199,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_04_cleaning_condenser_and_oil_cooler_grille.md",
@@ -13608,7 +13746,8 @@
           436
         ]
       ],
-      "token_count": 142
+      "token_count": 142,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_05_checking_and_changing_engine_oil.md",
@@ -13732,7 +13871,8 @@
           436
         ]
       ],
-      "token_count": 573
+      "token_count": 573,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_06_checking_and_changing_transmission_oil.md",
@@ -13856,7 +13996,8 @@
           436
         ]
       ],
-      "token_count": 450
+      "token_count": 450,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_07_checking_and_changing_front_axle_oil.md",
@@ -13980,7 +14121,8 @@
           436
         ]
       ],
-      "token_count": 587
+      "token_count": 587,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_08_replacing_engine_oil_filter.md",
@@ -14104,7 +14246,8 @@
           436
         ]
       ],
-      "token_count": 244
+      "token_count": 244,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_09_replacing_transmission_oil_suction_filter.md",
@@ -14228,7 +14371,8 @@
           436
         ]
       ],
-      "token_count": 226
+      "token_count": 226,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_10_replacing_high_pressure_filter.md",
@@ -14352,7 +14496,8 @@
           436
         ]
       ],
-      "token_count": 225
+      "token_count": 225,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_11_fuel_tank.md",
@@ -14476,7 +14621,8 @@
           436
         ]
       ],
-      "token_count": 172
+      "token_count": 172,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_12_cleaning_water_separator_of_pre_fuel_filter.md",
@@ -14600,7 +14746,8 @@
           436
         ]
       ],
-      "token_count": 322
+      "token_count": 322,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_13_empty_water_tank.md",
@@ -14724,7 +14871,8 @@
           436
         ]
       ],
-      "token_count": 107
+      "token_count": 107,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_14_change_fuel_pre_filter_insert.md",
@@ -14848,7 +14996,8 @@
           436
         ]
       ],
-      "token_count": 202
+      "token_count": 202,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_15_vent_the_fuel_system.md",
@@ -14972,7 +15121,8 @@
           436
         ]
       ],
-      "token_count": 153
+      "token_count": 153,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_16_replacing_fuel_filter.md",
@@ -15096,7 +15246,8 @@
           436
         ]
       ],
-      "token_count": 399
+      "token_count": 399,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_17_urea_tank.md",
@@ -15220,7 +15371,17 @@
           436
         ]
       ],
-      "token_count": 1735
+      "token_count": 1107,
+      "has_table": true,
+      "table_schema_types": [
+        "specs_table"
+      ],
+      "table_sidecars": [
+        "E_03_check_servicing_for_each_part__h3_17_urea_tank.json"
+      ],
+      "table_titles": [
+        "Recommended Urea (DEF / AUS 32) Chemical Specifications (ISO 22241)"
+      ]
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_18_air_cleaner_servicing.md",
@@ -15344,7 +15505,8 @@
           436
         ]
       ],
-      "token_count": 343
+      "token_count": 343,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_19_adjusting_tread.md",
@@ -15468,7 +15630,8 @@
           436
         ]
       ],
-      "token_count": 276
+      "token_count": 276,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_20_checking_hoses.md",
@@ -15592,7 +15755,8 @@
           436
         ]
       ],
-      "token_count": 84
+      "token_count": 84,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_21_checking_and_charging_battery.md",
@@ -15716,7 +15880,8 @@
           436
         ]
       ],
-      "token_count": 556
+      "token_count": 556,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_22_jump_start.md",
@@ -15840,7 +16005,8 @@
           436
         ]
       ],
-      "token_count": 282
+      "token_count": 282,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_23_checking_electric_wiring.md",
@@ -15964,7 +16130,8 @@
           436
         ]
       ],
-      "token_count": 138
+      "token_count": 138,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_24_disconnecting_battery.md",
@@ -16088,7 +16255,8 @@
           436
         ]
       ],
-      "token_count": 485
+      "token_count": 485,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_25_checking_and_replacing_fuse.md",
@@ -16212,7 +16380,8 @@
           436
         ]
       ],
-      "token_count": 484
+      "token_count": 484,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_26_engine_fuse_box.md",
@@ -16336,7 +16505,8 @@
           436
         ]
       ],
-      "token_count": 177
+      "token_count": 177,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_27_twin_relay_fuse_box.md",
@@ -16460,7 +16630,8 @@
           436
         ]
       ],
-      "token_count": 156
+      "token_count": 156,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_28_cabin_relay_box.md",
@@ -16584,7 +16755,8 @@
           436
         ]
       ],
-      "token_count": 178
+      "token_count": 178,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_29_checking_belt_drive.md",
@@ -16708,7 +16880,8 @@
           436
         ]
       ],
-      "token_count": 157
+      "token_count": 157,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_30_replacing_fan_belt.md",
@@ -16832,7 +17005,8 @@
           436
         ]
       ],
-      "token_count": 247
+      "token_count": 247,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_31_checking_a_c_belt.md",
@@ -16956,7 +17130,8 @@
           436
         ]
       ],
-      "token_count": 192
+      "token_count": 192,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_03_check_servicing_for_each_part__h3_32_tire_pressure.md",
@@ -17080,7 +17255,8 @@
           436
         ]
       ],
-      "token_count": 196
+      "token_count": 196,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_04_greasing_each_part.md",
@@ -17126,7 +17302,8 @@
           436
         ]
       ],
-      "token_count": 270
+      "token_count": 270,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_05_inspecting_electro_hydraulic_system__h3_00_preamble.md",
@@ -17189,7 +17366,8 @@
           436
         ]
       ],
-      "token_count": 187
+      "token_count": 187,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_05_inspecting_electro_hydraulic_system__h3_01_calibration_for_replacement_of_sensor_attach.md",
@@ -17253,7 +17431,8 @@
           436
         ]
       ],
-      "token_count": 205
+      "token_count": 205,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_05_inspecting_electro_hydraulic_system__h3_02_error_code_display_for_hydraulic_system.md",
@@ -17317,7 +17496,8 @@
           436
         ]
       ],
-      "token_count": 403
+      "token_count": 403,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_05_inspecting_electro_hydraulic_system__h3_03_led_blinking_by_error_code.md",
@@ -17381,7 +17561,17 @@
           436
         ]
       ],
-      "token_count": 1389
+      "token_count": 844,
+      "has_table": true,
+      "table_schema_types": [
+        "error_codes_and_led_blinks"
+      ],
+      "table_sidecars": [
+        "E_05_inspecting_electro_hydraulic_system__h3_03_led_blinking_by_error_code.json"
+      ],
+      "table_titles": [
+        "Electro-Hydraulic System LED Blinking by Error Code"
+      ]
     },
     {
       "chunk_file": "sections/E_05_inspecting_electro_hydraulic_system__h3_04_error_code_is_displayed_through_the_indicato.md",
@@ -17445,7 +17635,8 @@
           436
         ]
       ],
-      "token_count": 625
+      "token_count": 625,
+      "has_table": false
     },
     {
       "chunk_file": "sections/E_06_storing_the_tractor.md",
@@ -17495,7 +17686,8 @@
           436
         ]
       ],
-      "token_count": 787
+      "token_count": 787,
+      "has_table": false
     },
     {
       "chunk_file": "sections/F_01_before_using_the_product.md",
@@ -17549,7 +17741,8 @@
           436
         ]
       ],
-      "token_count": 922
+      "token_count": 922,
+      "has_table": false
     },
     {
       "chunk_file": "sections/F_02_utilization_of_app.md",
@@ -17608,7 +17801,8 @@
           436
         ]
       ],
-      "token_count": 1796
+      "token_count": 1796,
+      "has_table": false
     },
     {
       "chunk_file": "sections/F_03_phone_call_functions.md",
@@ -17667,7 +17861,8 @@
           436
         ]
       ],
-      "token_count": 1569
+      "token_count": 1569,
+      "has_table": false
     },
     {
       "chunk_file": "sections/F_04_status_of_the_tractor__h3_01_tractor_info_screen.md",
@@ -17730,7 +17925,8 @@
           436
         ]
       ],
-      "token_count": 308
+      "token_count": 308,
+      "has_table": false
     },
     {
       "chunk_file": "sections/F_04_status_of_the_tractor__h3_02_engine.md",
@@ -17793,7 +17989,8 @@
           436
         ]
       ],
-      "token_count": 282
+      "token_count": 282,
+      "has_table": false
     },
     {
       "chunk_file": "sections/F_04_status_of_the_tractor__h3_03_transmission.md",
@@ -17856,7 +18053,8 @@
           436
         ]
       ],
-      "token_count": 791
+      "token_count": 791,
+      "has_table": false
     },
     {
       "chunk_file": "sections/F_04_status_of_the_tractor__h3_04_sensitivity_of_shuttle_response_setting.md",
@@ -17919,7 +18117,8 @@
           436
         ]
       ],
-      "token_count": 915
+      "token_count": 915,
+      "has_table": false
     },
     {
       "chunk_file": "sections/F_05_system_setting.md",
@@ -17981,7 +18180,8 @@
           436
         ]
       ],
-      "token_count": 1525
+      "token_count": 1525,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_01_introduction.md",
@@ -18027,7 +18227,8 @@
           436
         ]
       ],
-      "token_count": 158
+      "token_count": 158,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_00_preamble.md",
@@ -18097,7 +18298,8 @@
           436
         ]
       ],
-      "token_count": 339
+      "token_count": 339,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_01_launch_the_app.md",
@@ -18168,7 +18370,8 @@
           436
         ]
       ],
-      "token_count": 124
+      "token_count": 124,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_02_location_permission.md",
@@ -18239,7 +18442,8 @@
           436
         ]
       ],
-      "token_count": 161
+      "token_count": 161,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_03_while_using_the_app.md",
@@ -18310,7 +18514,8 @@
           436
         ]
       ],
-      "token_count": 49
+      "token_count": 49,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_04_only_this_time.md",
@@ -18381,7 +18586,8 @@
           436
         ]
       ],
-      "token_count": 45
+      "token_count": 45,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_05_don_t_allow.md",
@@ -18452,7 +18658,8 @@
           436
         ]
       ],
-      "token_count": 44
+      "token_count": 44,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_06_set_location_permission.md",
@@ -18523,7 +18730,8 @@
           436
         ]
       ],
-      "token_count": 340
+      "token_count": 340,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_07_sign_up.md",
@@ -18594,7 +18802,8 @@
           436
         ]
       ],
-      "token_count": 344
+      "token_count": 344,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_08_id.md",
@@ -18665,7 +18874,8 @@
           436
         ]
       ],
-      "token_count": 38
+      "token_count": 38,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_09_password.md",
@@ -18736,7 +18946,8 @@
           436
         ]
       ],
-      "token_count": 65
+      "token_count": 65,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_10_required_field.md",
@@ -18807,7 +19018,8 @@
           436
         ]
       ],
-      "token_count": 54
+      "token_count": 54,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_11_optional_field.md",
@@ -18878,7 +19090,8 @@
           436
         ]
       ],
-      "token_count": 36
+      "token_count": 36,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_12_login.md",
@@ -18949,7 +19162,8 @@
           436
         ]
       ],
-      "token_count": 137
+      "token_count": 137,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_13_register_your_machine.md",
@@ -19020,7 +19234,8 @@
           436
         ]
       ],
-      "token_count": 169
+      "token_count": 169,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_14_set_pin_code.md",
@@ -19091,7 +19306,8 @@
           436
         ]
       ],
-      "token_count": 244
+      "token_count": 244,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_15_login_with_pin_code.md",
@@ -19162,7 +19378,8 @@
           436
         ]
       ],
-      "token_count": 128
+      "token_count": 128,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_16_find_id.md",
@@ -19233,7 +19450,8 @@
           436
         ]
       ],
-      "token_count": 123
+      "token_count": 123,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_02_sign_up_login__h3_17_reset_password.md",
@@ -19304,7 +19522,8 @@
           436
         ]
       ],
-      "token_count": 299
+      "token_count": 299,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_03_home_menu__h3_01_home_screen.md",
@@ -19380,7 +19599,8 @@
           436
         ]
       ],
-      "token_count": 68
+      "token_count": 68,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_03_home_menu__h3_02_description.md",
@@ -19456,7 +19676,8 @@
           436
         ]
       ],
-      "token_count": 51
+      "token_count": 51,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_03_home_menu__h3_03_use_other_machine.md",
@@ -19532,7 +19753,8 @@
           436
         ]
       ],
-      "token_count": 508
+      "token_count": 508,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_03_home_menu__h3_04_emergency_notification.md",
@@ -19608,7 +19830,8 @@
           436
         ]
       ],
-      "token_count": 28
+      "token_count": 28,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_03_home_menu__h3_05_general_notification.md",
@@ -19684,7 +19907,8 @@
           436
         ]
       ],
-      "token_count": 167
+      "token_count": 167,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_03_home_menu__h3_06_notification_detail.md",
@@ -19760,7 +19984,8 @@
           436
         ]
       ],
-      "token_count": 138
+      "token_count": 138,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_03_home_menu__h3_07_push_message_setting.md",
@@ -19836,7 +20061,8 @@
           436
         ]
       ],
-      "token_count": 160
+      "token_count": 160,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_03_home_menu__h3_08_machine_appearance.md",
@@ -19912,7 +20138,8 @@
           436
         ]
       ],
-      "token_count": 138
+      "token_count": 138,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_03_home_menu__h3_09_status_of_connection.md",
@@ -19988,7 +20215,8 @@
           436
         ]
       ],
-      "token_count": 208
+      "token_count": 208,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_03_home_menu__h3_10_remote_engine_start.md",
@@ -20064,7 +20292,8 @@
           436
         ]
       ],
-      "token_count": 167
+      "token_count": 167,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_03_home_menu__h3_11_remote_engine_stop.md",
@@ -20140,7 +20369,8 @@
           436
         ]
       ],
-      "token_count": 159
+      "token_count": 159,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_03_home_menu__h3_12_machine_monitor.md",
@@ -20216,7 +20446,8 @@
           436
         ]
       ],
-      "token_count": 152
+      "token_count": 152,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_03_home_menu__h3_13_machine_monitor_setting.md",
@@ -20292,7 +20523,8 @@
           436
         ]
       ],
-      "token_count": 162
+      "token_count": 162,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_03_home_menu__h3_14_machine_monitor_more.md",
@@ -20368,7 +20600,8 @@
           436
         ]
       ],
-      "token_count": 311
+      "token_count": 311,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_03_home_menu__h3_15_machine_location.md",
@@ -20444,7 +20677,8 @@
           436
         ]
       ],
-      "token_count": 346
+      "token_count": 346,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_04_status_of_machine.md",
@@ -20502,7 +20736,8 @@
           436
         ]
       ],
-      "token_count": 1577
+      "token_count": 1577,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_05_machine_management.md",
@@ -20556,7 +20791,8 @@
           436
         ]
       ],
-      "token_count": 1107
+      "token_count": 1107,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_06_work_sheet.md",
@@ -20614,7 +20850,8 @@
           436
         ]
       ],
-      "token_count": 1981
+      "token_count": 1981,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_01_menu_more.md",
@@ -20697,7 +20934,8 @@
           436
         ]
       ],
-      "token_count": 166
+      "token_count": 166,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_02_user_profile.md",
@@ -20780,7 +21018,8 @@
           436
         ]
       ],
-      "token_count": 280
+      "token_count": 280,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_03_delete_account.md",
@@ -20863,7 +21102,8 @@
           436
         ]
       ],
-      "token_count": 224
+      "token_count": 224,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_04_login_setting.md",
@@ -20946,7 +21186,8 @@
           436
         ]
       ],
-      "token_count": 117
+      "token_count": 117,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_05_change_password.md",
@@ -21029,7 +21270,8 @@
           436
         ]
       ],
-      "token_count": 29
+      "token_count": 29,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_06_reset_pin.md",
@@ -21112,7 +21354,8 @@
           436
         ]
       ],
-      "token_count": 37
+      "token_count": 37,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_07_change_pin.md",
@@ -21195,7 +21438,8 @@
           436
         ]
       ],
-      "token_count": 30
+      "token_count": 30,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_08_auto_login.md",
@@ -21278,7 +21522,8 @@
           436
         ]
       ],
-      "token_count": 152
+      "token_count": 152,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_09_notice_detail.md",
@@ -21361,7 +21606,8 @@
           436
         ]
       ],
-      "token_count": 172
+      "token_count": 172,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_10_implement_setting.md",
@@ -21444,7 +21690,8 @@
           436
         ]
       ],
-      "token_count": 188
+      "token_count": 188,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_11_geofence.md",
@@ -21527,7 +21774,8 @@
           436
         ]
       ],
-      "token_count": 174
+      "token_count": 174,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_12_register_geofence.md",
@@ -21610,7 +21858,8 @@
           436
         ]
       ],
-      "token_count": 209
+      "token_count": 209,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_13_identify_geofence.md",
@@ -21693,7 +21942,8 @@
           436
         ]
       ],
-      "token_count": 202
+      "token_count": 202,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_14_emergency_contact.md",
@@ -21776,7 +22026,8 @@
           436
         ]
       ],
-      "token_count": 179
+      "token_count": 179,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_15_register_emergency_contact.md",
@@ -21859,7 +22110,8 @@
           436
         ]
       ],
-      "token_count": 149
+      "token_count": 149,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_16_automatic_engine_off.md",
@@ -21942,7 +22194,8 @@
           436
         ]
       ],
-      "token_count": 201
+      "token_count": 201,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_17_customer_service.md",
@@ -22025,7 +22278,8 @@
           436
         ]
       ],
-      "token_count": 146
+      "token_count": 146,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_18_application_information.md",
@@ -22108,7 +22362,8 @@
           436
         ]
       ],
-      "token_count": 140
+      "token_count": 140,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_19_how_to_update_the_app.md",
@@ -22191,7 +22446,8 @@
           436
         ]
       ],
-      "token_count": 61
+      "token_count": 61,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_20_how_to_update_tbox.md",
@@ -22274,7 +22530,8 @@
           436
         ]
       ],
-      "token_count": 60
+      "token_count": 60,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_21_system_setting.md",
@@ -22357,7 +22614,8 @@
           436
         ]
       ],
-      "token_count": 269
+      "token_count": 269,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_22_items_affected_by_unit_change.md",
@@ -22440,7 +22698,8 @@
           436
         ]
       ],
-      "token_count": 308
+      "token_count": 308,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_23_items_updated_according_to_time_zone_change.md",
@@ -22523,7 +22782,8 @@
           436
         ]
       ],
-      "token_count": 41
+      "token_count": 41,
+      "has_table": false
     },
     {
       "chunk_file": "sections/G_07_menu_more__h3_24_logout.md",
@@ -22606,7 +22866,8 @@
           436
         ]
       ],
-      "token_count": 118
+      "token_count": 118,
+      "has_table": false
     },
     {
       "chunk_file": "sections/H_01_engine_troubleshooting.md",
@@ -22662,7 +22923,17 @@
           436
         ]
       ],
-      "token_count": 1336
+      "token_count": 864,
+      "has_table": true,
+      "table_schema_types": [
+        "symptom_fault_matrix"
+      ],
+      "table_sidecars": [
+        "H_01_engine_troubleshooting.json"
+      ],
+      "table_titles": [
+        "Engine Troubleshooting Matrix"
+      ]
     },
     {
       "chunk_file": "sections/H_02_brake_troubleshooting.md",
@@ -22708,7 +22979,17 @@
           436
         ]
       ],
-      "token_count": 228
+      "token_count": 123,
+      "has_table": true,
+      "table_schema_types": [
+        "symptom_fault_matrix"
+      ],
+      "table_sidecars": [
+        "H_02_brake_troubleshooting.json"
+      ],
+      "table_titles": [
+        "Brake Troubleshooting Matrix"
+      ]
     },
     {
       "chunk_file": "sections/H_03_clutch_troubleshooting.md",
@@ -22754,7 +23035,17 @@
           436
         ]
       ],
-      "token_count": 204
+      "token_count": 122,
+      "has_table": true,
+      "table_schema_types": [
+        "symptom_fault_matrix"
+      ],
+      "table_sidecars": [
+        "H_03_clutch_troubleshooting.json"
+      ],
+      "table_titles": [
+        "Clutch Troubleshooting Matrix"
+      ]
     },
     {
       "chunk_file": "sections/H_04_steering_wheel_troubleshooting.md",
@@ -22800,7 +23091,17 @@
           436
         ]
       ],
-      "token_count": 236
+      "token_count": 126,
+      "has_table": true,
+      "table_schema_types": [
+        "symptom_fault_matrix"
+      ],
+      "table_sidecars": [
+        "H_04_steering_wheel_troubleshooting.json"
+      ],
+      "table_titles": [
+        "Steering Wheel Troubleshooting Matrix"
+      ]
     },
     {
       "chunk_file": "sections/H_05_hydraulic_system_troubleshooting.md",
@@ -22846,7 +23147,17 @@
           436
         ]
       ],
-      "token_count": 367
+      "token_count": 223,
+      "has_table": true,
+      "table_schema_types": [
+        "symptom_fault_matrix"
+      ],
+      "table_sidecars": [
+        "H_05_hydraulic_system_troubleshooting.json"
+      ],
+      "table_titles": [
+        "Hydraulic System Troubleshooting Matrix"
+      ]
     },
     {
       "chunk_file": "sections/H_06_electric_system_troubleshooting.md",
@@ -22890,7 +23201,17 @@
           436
         ]
       ],
-      "token_count": 492
+      "token_count": 316,
+      "has_table": true,
+      "table_schema_types": [
+        "symptom_fault_matrix"
+      ],
+      "table_sidecars": [
+        "H_06_electric_system_troubleshooting.json"
+      ],
+      "table_titles": [
+        "Electric System Troubleshooting Matrix"
+      ]
     },
     {
       "chunk_file": "sections/H_07_air_conditioner_troubleshooting.md",
@@ -22936,7 +23257,17 @@
           436
         ]
       ],
-      "token_count": 709
+      "token_count": 468,
+      "has_table": true,
+      "table_schema_types": [
+        "symptom_fault_matrix"
+      ],
+      "table_sidecars": [
+        "H_07_air_conditioner_troubleshooting.json"
+      ],
+      "table_titles": [
+        "Air Conditioner Troubleshooting Matrix"
+      ]
     },
     {
       "chunk_file": "sections/I_01_standard_for_farmwork__h3_00_preamble.md",
@@ -23002,7 +23333,8 @@
           436
         ]
       ],
-      "token_count": 168
+      "token_count": 168,
+      "has_table": false
     },
     {
       "chunk_file": "sections/I_01_standard_for_farmwork__h3_01_instruction_before_use.md",
@@ -23069,7 +23401,8 @@
           436
         ]
       ],
-      "token_count": 491
+      "token_count": 491,
+      "has_table": false
     },
     {
       "chunk_file": "sections/I_01_standard_for_farmwork__h3_02_checkup_list_for_operation.md",
@@ -23136,7 +23469,8 @@
           436
         ]
       ],
-      "token_count": 159
+      "token_count": 159,
+      "has_table": false
     },
     {
       "chunk_file": "sections/I_01_standard_for_farmwork__h3_03_cautions_during_the_work.md",
@@ -23203,7 +23537,8 @@
           436
         ]
       ],
-      "token_count": 397
+      "token_count": 397,
+      "has_table": false
     },
     {
       "chunk_file": "sections/I_01_standard_for_farmwork__h3_04_cautions_when_driving_on_farm_road.md",
@@ -23270,7 +23605,8 @@
           436
         ]
       ],
-      "token_count": 326
+      "token_count": 326,
+      "has_table": false
     },
     {
       "chunk_file": "sections/I_01_standard_for_farmwork__h3_05_instruction_after_use.md",
@@ -23337,7 +23673,8 @@
           436
         ]
       ],
-      "token_count": 171
+      "token_count": 171,
+      "has_table": false
     },
     {
       "chunk_file": "sections/I_01_standard_for_farmwork__h3_06_cautions_for_inspection_maintenance.md",
@@ -23404,7 +23741,8 @@
           436
         ]
       ],
-      "token_count": 585
+      "token_count": 585,
+      "has_table": false
     },
     {
       "chunk_file": "sections/I_01_standard_for_farmwork__h3_07_other_precautions.md",
@@ -23471,7 +23809,8 @@
           436
         ]
       ],
-      "token_count": 87
+      "token_count": 87,
+      "has_table": false
     },
     {
       "chunk_file": "sections/J_01_specifications.md",
@@ -23521,7 +23860,18 @@
           436
         ]
       ],
-      "token_count": 1796
+      "token_count": 754,
+      "has_table": true,
+      "table_schema_types": [
+        "specs_table"
+      ],
+      "table_sidecars": [
+        "J_01_specifications.json"
+      ],
+      "table_titles": [
+        "Tractor Technical Specifications",
+        "Coolant, Oils, and Refrigerant Capacities and Specifications"
+      ]
     },
     {
       "chunk_file": "sections/J_02_travelling_speed_table.md",
@@ -23567,7 +23917,17 @@
           436
         ]
       ],
-      "token_count": 1036
+      "token_count": 1188,
+      "has_table": true,
+      "table_schema_types": [
+        "specs_table"
+      ],
+      "table_sidecars": [
+        "J_02_travelling_speed_table.json"
+      ],
+      "table_titles": [
+        "Travelling Speed Table (mph at 2,200 RPM)"
+      ]
     },
     {
       "chunk_file": "sections/J_03_major_consumables.md",
@@ -23611,7 +23971,8 @@
           436
         ]
       ],
-      "token_count": 828
+      "token_count": 828,
+      "has_table": false
     },
     {
       "chunk_file": "sections/J_04_emission_system_warranty.md",
@@ -23665,7 +24026,8 @@
           436
         ]
       ],
-      "token_count": 1285
+      "token_count": 1285,
+      "has_table": false
     },
     {
       "chunk_file": "sections/J_05_statements.md",
@@ -23715,7 +24077,8 @@
           436
         ]
       ],
-      "token_count": 448
+      "token_count": 448,
+      "has_table": false
     }
   ]
 }

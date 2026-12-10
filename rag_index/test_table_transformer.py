@@ -117,6 +117,35 @@ class TestTableTransformerCore(unittest.TestCase):
             loaded = tt.load_extracted_tables(tmp, use_cache=False)
             self.assertIn(sha, loaded)
             self.assertEqual(loaded[sha]["_sidecar_file"], "sample.json")
+            self.assertEqual(loaded[sha]["_schema_type"], "specs_table")
+
+    def test_replace_html_tables_with_metadata_returns_sidecar_info(self):
+        tbl1 = "<table><tr><td>A</td><td>1</td></tr></table>"
+        tbl2 = "<table><tr><td>B</td><td>2</td></tr></table>"
+        doc = f"Intro\n\n{tbl1}\n\nMid\n\n{tbl2}"
+        table_map = {
+            tt.table_html_sha256(tbl1): {
+                "table_title": "Table One",
+                "_schema_type": "specs_table",
+                "_sidecar_file": "one.json",
+                "keypoints": ["A is 1."],
+            },
+            tt.table_html_sha256(tbl2): {
+                "table_title": "Table Two",
+                "_schema_type": "periodic_schedule",
+                "_sidecar_file": "two.json",
+                "keypoints": ["B is 2."],
+            },
+        }
+        out, matched = tt.replace_html_tables_with_metadata(doc, table_map=table_map, strict=True)
+        self.assertEqual(len(matched), 2)
+        self.assertEqual(matched[0]["schema_type"], "specs_table")
+        self.assertEqual(matched[0]["sidecar_file"], "one.json")
+        self.assertEqual(matched[0]["table_title"], "Table One")
+        self.assertIn(matched[0]["rendered_keypoints"], out)
+        self.assertEqual(matched[1]["schema_type"], "periodic_schedule")
+        self.assertEqual(matched[1]["sidecar_file"], "two.json")
+        self.assertIn(matched[1]["rendered_keypoints"], out)
 
 
 class TestCorpusExtractionIntegrity(unittest.TestCase):
