@@ -1,0 +1,35 @@
+{
+  "source_chunk_file": "sections/H_02_brake_troubleshooting.md",
+  "source_section_file": "sections/H_02_brake_troubleshooting.md",
+  "schema_type": "symptom_fault_matrix",
+  "tables": [
+    {
+      "table_index": 0,
+      "table_title": "Brake Troubleshooting Matrix",
+      "table_sha256": "c3834318b6187faf48aedd43dfa17fd40d5ab96696b8c3260e696b55d27a0df2",
+      "symptom_fault_matrix": [
+        {
+          "subsystem": "BRAKE",
+          "symptom": "Brake does not operate or brake on one side operates only",
+          "cause_remedy_pairs": [
+            {"cause": "Excessive brake pedal free play", "remedy": "Adjust the free play"},
+            {"cause": "Worn or seized liner", "remedy": "Have it repaired by workshop"},
+            {"cause": "Different play of left and right pedals", "remedy": "Set the left and right free play to the same"}
+          ]
+        },
+        {
+          "subsystem": "BRAKE",
+          "symptom": "The brake pedal does not return to its original position properly",
+          "cause_remedy_pairs": [
+            {"cause": "Damaged brake return spring", "remedy": "Replace the spring"},
+            {"cause": "No grease on sliding part", "remedy": "Remove rust and apply grease"}
+          ]
+        }
+      ],
+      "keypoints": [
+        "Brake troubleshooting — If the brake does not operate or only one side operates: adjust excessive brake pedal free play, set left and right pedal free play to be equal, or have a worn/seized brake liner repaired by a workshop.",
+        "Brake troubleshooting — If the brake pedal does not return to its original position properly: replace a damaged brake return spring, or remove rust and apply grease to dry sliding parts."
+      ]
+    }
+  ]
+}

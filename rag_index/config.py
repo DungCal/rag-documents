@@ -46,6 +46,10 @@ RECURSIVE_OVERLAP = int(os.getenv("RECURSIVE_OVERLAP", "100"))
 WRITE_PROCESSED_CHUNKS = os.getenv("WRITE_PROCESSED_CHUNKS", "true").lower() in ("1", "true", "yes")
 PROCESSED_CHUNKS_DIR = os.getenv("PROCESSED_CHUNKS_DIR", "output/parsed/chunks_processed")
 
+# HTML table extraction / keypoints replacement settings
+TABLE_TRANSFORM_ENABLED = os.getenv("TABLE_TRANSFORM_ENABLED", "true").lower() in ("1", "true", "yes")
+TABLES_EXTRACTED_DIR = os.getenv("TABLES_EXTRACTED_DIR", "output/parsed/tables_extracted")
+
 # Hybrid retrieval & SPLADE settings
 HYBRID_ALPHA = float(os.getenv("HYBRID_ALPHA", "0.6"))  # 0.0=sparse only, 1.0=dense only
 SPLADE_MODEL = os.getenv("SPLADE_MODEL", "naver/splade-cocondenser-ensembledistil")

@@ -1,0 +1,12 @@
+Extract all technical specifications from the text below into this JSON structure:
+{
+  "specs_table": [
+    {"category": "...", "parameter": "...", "value_with_units": "..."}
+  ],
+  "keypoints": [
+    "Write 1 short, self-contained factual sentence per spec so a search engine can find it."
+  ]
+}
+
+RAW CHUNK:
+{raw_chunk}

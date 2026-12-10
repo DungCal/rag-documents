@@ -1,0 +1,118 @@
+{
+  "source_chunk_file": "sections/D_04_operation_of_dpf.md",
+  "source_section_file": "sections/D_04_operation_of_dpf.md",
+  "schema_type": "dpf_lamp_status",
+  "tables": [
+    {
+      "table_index": 0,
+      "table_title": "Abnormal Operation During DPF Regeneration Process",
+      "table_sha256": "600e087985888e45fb8d093b292aae676bd75a1fbece15db45aba7729c1bb166",
+      "dpf_abnormal_operations": [
+        {
+          "category": "COOLANT TEMPERATURE",
+          "issue": "COOLANT TEMPERATURE OVER 105°C DURING DPF REGENERATION PROCESS",
+          "lamp_images": [
+            "images/bf8791406732eea5395e7b78b75d657f988bd076511681e0b82d90d9d05c7f19.jpg",
+            "images/107759dfdb2389fc59739e7e7f749663d42eef6047615eeca8e0ade01731409e.jpg"
+          ],
+          "lamp_status": "[ON] + [ON]"
+        },
+        {
+          "category": "RELEASE MODE",
+          "issue": "REGENERATION FAILED",
+          "lamp_images": [
+            "images/152a9db8a76e21ca8b856356016f85fc9b6a1db8dd073ea2390890b3efa00b79.jpg",
+            "images/9f5df210cc80dffe3eb754b2cc7bd1fb41a85b63aebcc168cef81e752c787cfc.jpg"
+          ],
+          "lamp_status": "[BLINK]"
+        },
+        {
+          "category": "RELEASE MODE",
+          "issue": "RELEASE MODE",
+          "lamp_images": [
+            "images/494f03f4e58a21a895de1cd6345f54819e9a5670816a164ae66ba13e7c85ca64.jpg",
+            "images/290f764f097583a14191520ee3affa5111cefcf0196f64c8e8425cf3131ec894.jpg"
+          ],
+          "lamp_status": "[BLINK]"
+        },
+        {
+          "category": "RELEASE MODE",
+          "issue": "FORCE RELEASE",
+          "lamp_images": [
+            "images/fdfd3b5c29f307d8ef27a990d72a00e8f87b7f342ad38979d17f26f865deac08.jpg",
+            "images/f5e45472b14c3a61cbe7659a9f6c7e0e00ff9cde671ebc22889f22735092174b.jpg"
+          ],
+          "lamp_status": "[BLINK] + [BLINK]"
+        }
+      ],
+      "keypoints": [
+        "During DPF regeneration, if coolant temperature exceeds 105°C, two indicator lamps turn ON simultaneously (lamp status: [ON] + [ON]).",
+        "During DPF regeneration in Release Mode, if regeneration fails, the warning lamp blinks (lamp status: [BLINK]).",
+        "During DPF regeneration in Release Mode (normal release mode), the warning lamp blinks (lamp status: [BLINK]).",
+        "During DPF regeneration in Release Mode under Force Release, both indicator lamps blink simultaneously (lamp status: [BLINK] + [BLINK])."
+      ]
+    },
+    {
+      "table_index": 1,
+      "table_title": "Engine and DPF Malfunction",
+      "table_sha256": "86eb90b85795221f9da6eedb9e905fec9e8b1cbb466f18a2006ad4494dfdb054",
+      "dpf_malfunctions": [
+        {
+          "category": "ENGINE SENSOR FAULT",
+          "issue": "RPM",
+          "lamp_images": [
+            "images/5202d4ff3bdc99a28fe531660167fd31c605288e7241c282a212f448efc8c360.jpg"
+          ],
+          "lamp_notes": "+ RPM OFF",
+          "lamp_status": "[ON]"
+        },
+        {
+          "category": "ENGINE SENSOR FAULT",
+          "issue": "COOLANT TEMPERATURE",
+          "lamp_images": [
+            "images/ddb4c9f56bd9c278c7d4d973aae5fecd064926c93561dfeb584cb9d0dd5f2ec1.jpg"
+          ],
+          "lamp_notes": "+ COOLANT TEMP OFF",
+          "lamp_status": "[ON]"
+        },
+        {
+          "category": "ELECTRONIC EXHAUST VALVE FAULT",
+          "issue": "ELECTRONIC EXHAUST VALVE FAULT",
+          "lamp_images": [
+            "images/08de0d715ba2f4292a05892c9b013c9f751d4aa17bed87dc44b908077c058eb2.jpg",
+            "images/a54611c8cc48e066f2528a65e7bb91c094edb5184272c8bafbaccfd597a20ef5.jpg"
+          ],
+          "lamp_notes": null,
+          "lamp_status": "[BLINK] + [BLINK]"
+        },
+        {
+          "category": "DPF FAIL",
+          "issue": "DPF DAMAGE",
+          "lamp_images": [
+            "images/a039e3b2b09131bcc37fd29f8c40a0682a68cd2e857668d230cd42bb6e20301f.jpg",
+            "images/6f9e18724b7523e765be1a9a5bc6ba144625910b3ccc3d53b44169317e2d1e2a.jpg"
+          ],
+          "lamp_notes": null,
+          "lamp_status": "[ON] + [ON]"
+        },
+        {
+          "category": "DPF FAIL",
+          "issue": "DPF REMOVAL",
+          "lamp_images": [
+            "images/c4f698f83d720ab7ad6acf6277b6b1556788059cb23dcf39709e55af4747b345.jpg",
+            "images/e3b84e369f110d84f7ff7846d7fe771cbc726a54e573db24d800132ea9a5755a.jpg"
+          ],
+          "lamp_notes": null,
+          "lamp_status": "[ON] + [ON]"
+        }
+      ],
+      "keypoints": [
+        "An Engine Sensor Fault for RPM turns the engine/DPF warning lamp ON while the RPM display is OFF (lamp status: [ON], + RPM OFF).",
+        "An Engine Sensor Fault for Coolant Temperature turns the engine/DPF warning lamp ON while the Coolant Temperature display is OFF (lamp status: [ON], + COOLANT TEMP OFF).",
+        "An Electronic Exhaust Valve Fault causes both DPF/engine warning lamps to blink simultaneously (lamp status: [BLINK] + [BLINK]).",
+        "A DPF Fail caused by DPF Damage turns both DPF/engine warning lamps ON simultaneously (lamp status: [ON] + [ON]).",
+        "A DPF Fail caused by DPF Removal turns both DPF/engine warning lamps ON simultaneously (lamp status: [ON] + [ON])."
+      ]
+    }
+  ]
+}

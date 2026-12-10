@@ -30,6 +30,7 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 from . import config
 from .logging_config import logger
 from .noise_filter import filter_noise
+from .table_transformer import replace_html_tables_in_text
 from .token_counter import count_tokens, get_tokenizer_name
 
 HEADING4_RE = re.compile(r"^####\s+(.+)$")
@@ -106,9 +107,21 @@ def _strip_leading_hashes(heading: str) -> str:
 
 
 def prefilter_content(chunk: dict) -> dict:
-    """Apply noise filter to chunk content in-place and return it."""
+    """Apply noise filter and HTML-table keypoints replacement in-place and return chunk."""
     if config.NOISE_FILTER_ENABLED:
         chunk["content"] = filter_noise(chunk["content"]).strip()
+    if config.TABLE_TRANSFORM_ENABLED and "<table" in chunk["content"].lower():
+        transformed, replaced = replace_html_tables_in_text(
+            chunk["content"],
+            tables_dir=config.TABLES_EXTRACTED_DIR,
+        )
+        if replaced:
+            chunk["content"] = transformed.strip()
+            logger.debug(
+                "Replaced %d HTML table(s) with keypoints in %s",
+                replaced,
+                chunk.get("chunk_file"),
+            )
     return chunk
 
 

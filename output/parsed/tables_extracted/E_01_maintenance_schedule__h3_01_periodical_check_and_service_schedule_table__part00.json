@@ -1,0 +1,152 @@
+{
+  "source_chunk_file": "sections/E_01_maintenance_schedule__h3_01_periodical_check_and_service_schedule_table__part00.md",
+  "source_section_file": "sections/E_01_maintenance_schedule.md",
+  "schema_type": "periodic_schedule",
+  "tables": [
+    {
+      "table_index": 0,
+      "table_title": "Periodical Check and Service Schedule Table (Engine, Hoses & Bands)",
+      "table_sha256": "a2b949fb064282f8725d6a5868cc26a3d38d0ac26bf79e489961692009722d95",
+      "symbol_legend": {
+        "○": "Adjust / Check",
+        "●": "Replace",
+        "△": "Clean",
+        "★": "First time only (Replace/Clean/Check)"
+      },
+      "periodic_schedule": [
+        {
+          "category": "ENGINE",
+          "service_item": "COOLANT LEVEL",
+          "intervals": [{"interval_hours_or_time": "BEFORE EVERY WORK", "action": "check", "symbol": null}],
+          "remark": null
+        },
+        {
+          "category": "ENGINE",
+          "service_item": "COOLANT",
+          "intervals": [{"interval_hours_or_time": "EVERY 2 YEARS", "action": "replace", "symbol": "●"}],
+          "remark": null
+        },
+        {
+          "category": "ENGINE",
+          "service_item": "ENGINE OIL LEVEL",
+          "intervals": [{"interval_hours_or_time": "BEFORE EVERY WORK", "action": "check", "symbol": null}],
+          "remark": null
+        },
+        {
+          "category": "ENGINE",
+          "service_item": "ENGINE OIL & FILTER",
+          "intervals": [
+            {"interval_hours_or_time": "FIRST 50 HOURS", "action": "replace (first time only)", "symbol": "★"},
+            {"interval_hours_or_time": "EVERY 500 HOURS", "action": "replace", "symbol": "●"},
+            {"interval_hours_or_time": "EVERY 1 YEAR", "action": "replace", "symbol": "●"}
+          ],
+          "remark": "FIRST 50HR REPLACE"
+        },
+        {
+          "category": "ENGINE",
+          "service_item": "FUEL FILTER",
+          "intervals": [{"interval_hours_or_time": "EVERY 500 HOURS", "action": "replace", "symbol": "●"}],
+          "remark": null
+        },
+        {
+          "category": "ENGINE",
+          "service_item": "AIR CLEANER ELEMENT",
+          "intervals": [
+            {"interval_hours_or_time": "EVERY 100 HOURS", "action": "clean", "symbol": "△"},
+            {"interval_hours_or_time": "EVERY 500 HOURS", "action": "replace", "symbol": "●"}
+          ],
+          "remark": "REPLACE WHEN IT IS DAMAGED"
+        },
+        {
+          "category": "ENGINE",
+          "service_item": "RADIATOR & NET",
+          "intervals": [{"interval_hours_or_time": "BEFORE EVERY WORK", "action": "clean", "symbol": null}],
+          "remark": null
+        },
+        {
+          "category": "ENGINE",
+          "service_item": "FAN BELT & AIR CONDITIONER BELT",
+          "intervals": [{"interval_hours_or_time": "EVERY 250 HOURS", "action": "adjust / check", "symbol": "○"}],
+          "remark": "REPLACE WHEN IT IS NEEDED"
+        },
+        {
+          "category": "ENGINE",
+          "service_item": "BATTERY",
+          "intervals": [{"interval_hours_or_time": "EVERY 100 HOURS", "action": "adjust / check", "symbol": "○"}],
+          "remark": "REPLACE/CHARGE WHEN IT IS NEEDED"
+        },
+        {
+          "category": "ENGINE",
+          "service_item": "UREA PUMP ELEMENT & FILTER",
+          "intervals": [
+            {"interval_hours_or_time": "EVERY 2000 HOURS", "action": "replace", "symbol": "●"},
+            {"interval_hours_or_time": "EVERY 2 YEARS", "action": "replace", "symbol": "●"}
+          ],
+          "remark": null
+        },
+        {
+          "category": "HOSES & BANDS",
+          "service_item": "FUEL HOSE & BAND",
+          "intervals": [
+            {"interval_hours_or_time": "EVERY 500 HOURS", "action": "adjust / check", "symbol": "○"},
+            {"interval_hours_or_time": "EVERY 2 YEARS", "action": "replace", "symbol": "●"}
+          ],
+          "remark": "REPLACE WHEN IT IS DAMAGED"
+        },
+        {
+          "category": "HOSES & BANDS",
+          "service_item": "AIR CLEANER HOSE & BAND",
+          "intervals": [
+            {"interval_hours_or_time": "EVERY 500 HOURS", "action": "adjust / check", "symbol": "○"},
+            {"interval_hours_or_time": "EVERY 2 YEARS", "action": "replace", "symbol": "●"}
+          ],
+          "remark": "REPLACE WHEN IT IS DAMAGED"
+        },
+        {
+          "category": "HOSES & BANDS",
+          "service_item": "INLET HOSE & BAND",
+          "intervals": [
+            {"interval_hours_or_time": "EVERY 500 HOURS", "action": "adjust / check", "symbol": "○"},
+            {"interval_hours_or_time": "EVERY 2 YEARS", "action": "replace", "symbol": "●"}
+          ],
+          "remark": "REPLACE WHEN IT IS DAMAGED"
+        },
+        {
+          "category": "HOSES & BANDS",
+          "service_item": "RADIATOR HOSE & BAND",
+          "intervals": [
+            {"interval_hours_or_time": "EVERY 500 HOURS", "action": "adjust / check", "symbol": "○"},
+            {"interval_hours_or_time": "EVERY 2 YEARS", "action": "replace", "symbol": "●"}
+          ],
+          "remark": "REPLACE WHEN IT IS DAMAGED"
+        },
+        {
+          "category": "HOSES & BANDS",
+          "service_item": "UREA PART HOSE & BAND",
+          "intervals": [
+            {"interval_hours_or_time": "EVERY 500 HOURS", "action": "adjust / check", "symbol": "○"},
+            {"interval_hours_or_time": "EVERY 2 YEARS", "action": "replace", "symbol": "●"}
+          ],
+          "remark": "REPLACE WHEN IT IS DAMAGED"
+        }
+      ],
+      "keypoints": [
+        "Engine coolant level must be checked before every work.",
+        "Engine coolant must be replaced every 2 years.",
+        "Engine oil level must be checked before every work.",
+        "Engine oil and filter must be replaced for the first time at 50 hours, and thereafter replaced every 500 hours or every 1 year (whichever comes first).",
+        "Fuel filter must be replaced every 500 hours.",
+        "Air cleaner element must be cleaned every 100 hours, replaced every 500 hours, and replaced whenever it is damaged.",
+        "Radiator and net must be cleaned before every work.",
+        "Fan belt and air conditioner belt must be checked and adjusted every 250 hours, and replaced when needed.",
+        "Battery must be checked every 100 hours, and replaced or charged when needed.",
+        "Urea pump element and filter must be replaced every 2,000 hours or every 2 years (whichever comes first).",
+        "Fuel hose and band must be checked and adjusted every 500 hours, replaced every 2 years, and replaced when damaged.",
+        "Air cleaner hose and band must be checked and adjusted every 500 hours, replaced every 2 years, and replaced when damaged.",
+        "Inlet hose and band must be checked and adjusted every 500 hours, replaced every 2 years, and replaced when damaged.",
+        "Radiator hose and band must be checked and adjusted every 500 hours, replaced every 2 years, and replaced when damaged.",
+        "Urea part hose and band must be checked and adjusted every 500 hours, replaced every 2 years, and replaced when damaged."
+      ]
+    }
+  ]
+}

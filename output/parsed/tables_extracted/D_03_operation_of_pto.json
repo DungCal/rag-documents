@@ -1,0 +1,70 @@
+{
+  "source_chunk_file": "sections/D_03_operation_of_pto.md",
+  "source_section_file": "sections/D_03_operation_of_pto.md",
+  "schema_type": "operation_logic_table",
+  "tables": [
+    {
+      "table_index": 0,
+      "table_title": "PTO Rotation Table",
+      "table_sha256": "8cd6fdd7e1090b09d21ae3ddedf17b237553a43949032dabfc66662197585bb8",
+      "pto_rotation_states": [
+        {
+          "pto_switch": "OFF",
+          "pto_auto_switch": "N/A",
+          "pto_lever": "N/A",
+          "implement_position": "N/A",
+          "pto_lamp": "OFF",
+          "pto_shaft_rotating": "OFF"
+        },
+        {
+          "pto_switch": "N/A",
+          "pto_auto_switch": "OFF",
+          "pto_lever": "N/A",
+          "implement_position": "N/A",
+          "pto_lamp": "OFF",
+          "pto_shaft_rotating": "OFF"
+        },
+        {
+          "pto_switch": "N/A",
+          "pto_auto_switch": "N/A",
+          "pto_lever": "OFF",
+          "implement_position": "N/A",
+          "pto_lamp": "OFF",
+          "pto_shaft_rotating": "OFF"
+        },
+        {
+          "pto_switch": "ON",
+          "pto_auto_switch": "ON",
+          "pto_lever": "ON",
+          "implement_position": "RAISED",
+          "pto_lamp": "BLINK",
+          "pto_shaft_rotating": "OFF"
+        },
+        {
+          "pto_switch": "ON",
+          "pto_auto_switch": "ON",
+          "pto_lever": "ON",
+          "implement_position": "LOWERED",
+          "pto_lamp": "ON",
+          "pto_shaft_rotating": "ON"
+        },
+        {
+          "pto_switch": "ON",
+          "pto_auto_switch": "OFF",
+          "pto_lever": "ON",
+          "implement_position": "N/A",
+          "pto_lamp": "ON",
+          "pto_shaft_rotating": "ON"
+        }
+      ],
+      "keypoints": [
+        "When the PTO switch is OFF (regardless of PTO auto switch, PTO lever, or implement position), the PTO lamp is OFF and the PTO shaft does not rotate.",
+        "When the PTO auto switch is OFF and PTO switch/lever/implement conditions are not engaged (N/A), the PTO lamp is OFF and the PTO shaft does not rotate.",
+        "When the PTO lever is OFF (regardless of PTO switch, PTO auto switch, or implement position), the PTO lamp is OFF and the PTO shaft does not rotate.",
+        "When the PTO switch is ON, PTO auto switch is ON, PTO lever is ON, and the implement is RAISED, the PTO lamp BLINKS and the PTO shaft is temporarily OFF (not rotating).",
+        "When the PTO switch is ON, PTO auto switch is ON, PTO lever is ON, and the implement is LOWERED, the PTO lamp is ON and the PTO shaft is rotating (ON).",
+        "When the PTO switch is ON, PTO auto switch is OFF (manual mode), and PTO lever is ON (regardless of implement position), the PTO lamp is ON and the PTO shaft is rotating (ON)."
+      ]
+    }
+  ]
+}

@@ -2,8 +2,35 @@
 
 ## 1. SPECIFICATIONS
 
-<table><tr><td colspan="3">ITEM</td><td>SPEC</td></tr><tr><td rowspan="5">DIMENSION</td><td colspan="2">OVERALL LENGTH inch (mm)</td><td>175.59 (4,460) ± 5%</td></tr><tr><td colspan="2">OVERALL WIDTH inch (mm)</td><td>90.55 (2,300) ± 5%</td></tr><tr><td colspan="2">OVERALL HEIGHT inch (mm)</td><td>116.53 (2,960) ± 5%</td></tr><tr><td colspan="2">MIN. GROUND CLEARANCE inch (mm)</td><td>20.07 (510) ± 10%</td></tr><tr><td colspan="2">WEIGHT lb (kg)</td><td>9,810 (4,450) ± 5%</td></tr><tr><td rowspan="4">ENGINE</td><td colspan="2">MANUFACTURER</td><td>Deutz</td></tr><tr><td colspan="2">MODEL</td><td>TCD3.6L4-CFXT95(U)</td></tr><tr><td colspan="2">DISPLACEMENT cc</td><td>3,261</td></tr><tr><td colspan="2">POWER/ROTATION SPEED kW(PS)/rpm</td><td>95(129) / 2,200rpm</td></tr><tr><td rowspan="2">TIRE</td><td colspan="2">FRONT</td><td>380 / 85R24</td></tr><tr><td colspan="2">REAR</td><td>460 / 85R38</td></tr><tr><td rowspan="7">DRIVE SYSTEM</td><td colspan="2">CLUTCH (DAMPER)</td><td>WET</td></tr><tr><td colspan="2">BRAKING</td><td>HYDRAULIC</td></tr><tr><td rowspan="2">TRANSMISSION TYPE</td><td>HYDRAULIC</td><td>POWER SHUTTLE, POWER SHIFT, POWER MAIN SHIFT, 4WD, PTO</td></tr><tr><td>MECHENICAL</td><td>SUB SHIFT</td></tr><tr><td colspan="2">NUMBER OF SPEED</td><td>F36 / R36</td></tr><tr><td rowspan="2">TRAVEL SPEED (mph)</td><td>FORWARD</td><td>0.14 ~ 21.92</td></tr><tr><td>REVERSE</td><td>0.14 ~ 22.68</td></tr><tr><td>PTO</td><td colspan="2">REVOLUTION rpm</td><td>540 / 750 / 1,000</td></tr><tr><td>IMPLEMENT</td><td colspan="2">CONTROL TYPE</td><td>ELECTRONICALLY CONTROLLED - POSITION/DRAFT</td></tr><tr><td>DRAFT SYSTEM</td><td colspan="2"></td><td>SWING DRAWBAR</td></tr></table>
+- The tractor overall length is 175.59 inch (4,460 mm) ± 5%.
+- The tractor overall width is 90.55 inch (2,300 mm) ± 5%.
+- The tractor overall height is 116.53 inch (2,960 mm) ± 5%.
+- The tractor minimum ground clearance is 20.07 inch (510 mm) ± 10%.
+- The tractor weight is 9,810 lb (4,450 kg) ± 5%.
+- The tractor engine manufacturer is Deutz.
+- The tractor engine model is TCD3.6L4-CFXT95(U).
+- The tractor engine displacement is 3,261 cc.
+- The tractor engine rated power and rotation speed is 95 kW (129 PS) at 2,200 rpm.
+- The front tire size is 380 / 85R24.
+- The rear tire size is 460 / 85R38.
+- The drive system clutch (damper) type is wet.
+- The tractor braking system type is hydraulic.
+- The hydraulic transmission type includes Power Shuttle, Power Shift, Power Main Shift, 4WD, and PTO.
+- The mechanical transmission type is Sub Shift.
+- The tractor has 36 forward and 36 reverse speeds (F36 / R36).
+- The tractor forward travel speed range is 0.14 to 21.92 mph.
+- The tractor reverse travel speed range is 0.14 to 22.68 mph.
+- The PTO revolution speeds are 540 / 750 / 1,000 rpm.
+- The implement control type is electronically controlled position/draft.
+- The draft system uses a swing drawbar.
 
 ### ▶ COOLANT, OILS, REFRIGERANT
 
-<table><tr><td colspan="2">ITEM</td><td>CAPACITY</td><td colspan="3">SPECIFICATION</td></tr><tr><td>FUEL</td><td>US Gal. (l)</td><td>50.19 (190)</td><td colspan="3">DIESEL (ULTRA LOW SULFUR)</td></tr><tr><td rowspan="5">COOLANT</td><td rowspan="5">US Gal. (l)</td><td rowspan="5">4.75 (18)</td><td rowspan="5">RECOMMENDED MIX RATIO OF CLEAN WATER AND ANTI-FREEZE (RATIO = ANTI-FREEZE : WATER)*MIX RATIO MAY VARY DEPENDING ON THE PRODUCT AND AMBIENT TEMPERATURE.</td><td>LOWEST TEMPERATURE</td><td>RATIO</td></tr><tr><td>ABOVE 5°F(-15°C)</td><td>3.5 : 6.5</td></tr><tr><td>5°F(-15°C) ~ -13°F(-25°C)</td><td>4 : 6</td></tr><tr><td>-13°F(-25°C) ~ -31°F(-35°C)</td><td>5 : 5</td></tr><tr><td>BELOW -31°F(-35°C)</td><td>6 : 4</td></tr><tr><td>ENGINE OIL</td><td>US Gal. (l)</td><td>2.11 (8)</td><td colspan="3">TRACTOR ENGINE OIL EQUIVALENT TO API CJ-4 GRADE SAE 15W-40 OR HIGHER</td></tr><tr><td rowspan="2">TRANSMISSION OIL</td><td rowspan="2">US Gal. (l)</td><td rowspan="2">26.94 (102)</td><td rowspan="2">TRACTOR TRANSMISSION AND HYDRAULIC OIL EQUIVALENT TO API GL-4 GRADE</td><td colspan="2">ABOVE -4°F(-20°C): ISO VG 46</td></tr><tr><td colspan="2">BELOW -4°F(-20°C): ISO VG 32</td></tr><tr><td rowspan="2">FRONT AXLE OIL</td><td rowspan="2">US Gal. (l)</td><td rowspan="2">1.90 (7.2)</td><td rowspan="2">GEAR OIL EQUIVALENT TO API GL-4 GRADE SAE 80W/90</td><td colspan="2">MIDDLE POINT: 1.58 US Gal. (6l)</td></tr><tr><td colspan="2">EACH SIDE OF LEFT/RIGHT WHEEL: 0.158 US Gal. (0.6l)</td></tr><tr><td>DEF (UREA)</td><td>US Gal. (l)</td><td>5.28 (20)</td><td colspan="3">EQUIVALENT TO AdBlue®</td></tr><tr><td>REFRIGERANT</td><td>lb (kg)</td><td>1.32 (0.60)</td><td colspan="3">R134a</td></tr></table>
+- Fuel tank capacity is 50.19 US Gal. (190 liters) of Ultra Low Sulfur Diesel.
+- Coolant capacity is 4.75 US Gal. (18 liters) of clean water and anti-freeze mixture.
+- Recommended coolant mix ratios (Anti-Freeze : Water, varying by product and ambient temperature) are: above 5°F (-15°C) = 3.5 : 6.5; 5°F (-15°C) to -13°F (-25°C) = 4 : 6; -13°F (-25°C) to -31°F (-35°C) = 5 : 5; below -31°F (-35°C) = 6 : 4.
+- Engine oil capacity is 2.11 US Gal. (8 liters) of tractor engine oil equivalent to API CJ-4 grade SAE 15W-40 or higher.
+- Transmission oil capacity is 26.94 US Gal. (102 liters) of tractor transmission and hydraulic oil equivalent to API GL-4 grade (ISO VG 46 above -4°F / -20°C; ISO VG 32 below -4°F / -20°C).
+- Front axle oil total capacity is 1.90 US Gal. (7.2 liters) of gear oil equivalent to API GL-4 grade SAE 80W/90, distributed as 1.58 US Gal. (6 liters) in the middle point and 0.158 US Gal. (0.6 liters) in each side of the left and right wheels.
+- DEF (Urea) tank capacity is 5.28 US Gal. (20 liters) of fluid equivalent to AdBlue®.
+- Air conditioner refrigerant capacity is 1.32 lb (0.60 kg) of R134a.

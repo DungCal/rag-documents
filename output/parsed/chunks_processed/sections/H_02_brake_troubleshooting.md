@@ -2,4 +2,5 @@
 
 ## 2. BRAKE TROUBLESHOOTING
 
-<table><tr><td></td><td>ISSUE</td><td>CAUSE</td><td>ACTION</td></tr><tr><td rowspan="2">BRAKE</td><td>Brake does not operate or brake on one side operates only</td><td>Excessive brake pedal free playWorn or seized linerDifferent play of left and right pedals</td><td>Adjust the free playHave it repaired by workshopSet the left and right free play to the same</td></tr><tr><td>The brake pedal does not return to is original position properly</td><td>Damaged brake return springNo grease on sliding part</td><td>Replace the springRemove rust and apply grease</td></tr></table>
+- Brake troubleshooting — If the brake does not operate or only one side operates: adjust excessive brake pedal free play, set left and right pedal free play to be equal, or have a worn/seized brake liner repaired by a workshop.
+- Brake troubleshooting — If the brake pedal does not return to its original position properly: replace a damaged brake return spring, or remove rust and apply grease to dry sliding parts.

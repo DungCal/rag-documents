@@ -32,7 +32,17 @@ When the urea amount in the tank is below 25%, the urea level warning lamp comes
 > - If using poor-quality urea or fluid other than the recommended, it can damage the after-treatment system and other parts in the vehicle.
 > - If using poor-quality fuel, foreign materials are collected in the SCR catalyst, leading to piling up and breaking of the catalyst.
 
-<table><tr><td rowspan="2">INGREDIENT</td><td rowspan="2">UNIT</td><td colspan="2">ITEM</td><td rowspan="2">TEST METHOD</td></tr><tr><td>MIN.</td><td>MAX.</td></tr><tr><td>Urea concentrationa</td><td>%(m/m)b</td><td>31.8</td><td>33.2</td><td>ISO 22241-2 Annex BcISO 22241-2 Annex Cc</td></tr><tr><td>Density (at 20°Cd)</td><td>kg/m3</td><td>1,087</td><td>1,093</td><td>ISO 3675 or ISO 12185</td></tr><tr><td>Refractive index (at 20°Ce)</td><td>-</td><td>1.3814</td><td>1.3843</td><td>ISO 22241 2 Annex C</td></tr><tr><td>Ammonia alkalinity</td><td>%(m/m)b</td><td>-</td><td>0.2</td><td>ISO 22241 2 Annex D</td></tr><tr><td>Biuret</td><td>%(m/m)b</td><td>-</td><td>0.3</td><td>ISO 22241 2 Annex E</td></tr><tr><td>Aldehyde</td><td>mg/kg</td><td>-</td><td>5</td><td>ISO 22241 2 Annex F</td></tr><tr><td>Insoluble matter</td><td>mg/kg</td><td>-</td><td>20</td><td>ISO 22241 2 Annex G</td></tr><tr><td>Phosphate (PO4)</td><td>mg/kg</td><td>-</td><td>0.5</td><td>ISO 22241 2 Annex H</td></tr><tr><td>Calcium</td><td>mg/kg</td><td>-</td><td>0.5</td><td rowspan="10">ISO 22241 2 Annex I</td></tr><tr><td>Iron</td><td>mg/kg</td><td>-</td><td>0.5</td></tr><tr><td>Copper</td><td>mg/kg</td><td>-</td><td>0.2</td></tr><tr><td>Zinc</td><td>mg/kg</td><td>-</td><td>0.2</td></tr><tr><td>Chromium</td><td>mg/kg</td><td>-</td><td>0.2</td></tr><tr><td>Nickel</td><td>mg/kg</td><td>-</td><td>0.2</td></tr><tr><td>Aluminum</td><td>mg/kg</td><td>-</td><td>0.5</td></tr><tr><td>Magnesium</td><td>mg/kg</td><td>-</td><td>0.5</td></tr><tr><td>Sodium</td><td>mg/kg</td><td>-</td><td>0.5</td></tr><tr><td>Potassium</td><td>mg/kg</td><td>-</td><td>0.5</td></tr><tr><td>Identical equation</td><td>-</td><td colspan="2">Identical</td><td>ISO 22241 2 Annex J</td></tr></table>
+- Urea (DEF) concentration specification is 31.8 to 33.2 %(m/m) (standard 32.5 %(m/m), test method ISO 22241-2 Annex B and Annex C).
+- Urea (DEF) density at 20°C must be 1,087 to 1,093 kg/m3 (standard 1,090 kg/m3, test method ISO 3675 or ISO 12185).
+- Urea (DEF) refractive index at 20°C must be 1.3814 to 1.3843 (standard 1.3829, test method ISO 22241-2 Annex C).
+- Urea (DEF) maximum allowed ammonia alkalinity is 0.2 %(m/m) (ISO 22241-2 Annex D).
+- Urea (DEF) maximum allowed biuret is 0.3 %(m/m) (ISO 22241-2 Annex E).
+- Urea (DEF) maximum allowed aldehyde is 5 mg/kg (ISO 22241-2 Annex F).
+- Urea (DEF) maximum allowed insoluble matter is 20 mg/kg (ISO 22241-2 Annex G).
+- Urea (DEF) maximum allowed phosphate (PO4) is 0.5 mg/kg (ISO 22241-2 Annex H).
+- Under ISO 22241-2 Annex I, maximum allowed trace metals in Urea (DEF) are: Calcium 0.5 mg/kg, Iron 0.5 mg/kg, Aluminum 0.5 mg/kg, Magnesium 0.5 mg/kg, Sodium 0.5 mg/kg, and Potassium 0.5 mg/kg.
+- Under ISO 22241-2 Annex I, maximum allowed heavy trace metals in Urea (DEF) are: Copper 0.2 mg/kg, Zinc 0.2 mg/kg, Chromium 0.2 mg/kg, and Nickel 0.2 mg/kg.
+- Urea (DEF) identity specification (identical equation) must be Identical per ISO 22241-2 Annex J.
 
 a. Standard: 32.5%(m/m).
 er according to the international standard.

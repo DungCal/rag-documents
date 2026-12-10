@@ -1,0 +1,116 @@
+{
+  "tractor_manual_schema": {
+    "1_identification_and_overview": {
+      "model_and_serial_locations": ["string"],
+      "exterior_components": ["string"],
+      "protective_structures": {
+        "rops_fops_ops_rules": ["string"],
+        "seat_and_ergonomics": ["string"]
+      }
+    },
+    "2_safety_and_compliance": {
+      "signal_words_and_decals": {
+        "symbol_or_decal": "string",
+        "meaning": "string",
+        "location": "string"
+      },
+      "hazard_precautions": [
+        {
+          "category": "tipping | pto_shaft | high_pressure_fluid | battery_acid | fire_fuel | loader | towing | hazardous_substances",
+          "rule_type": "do | dont | mandatory_action",
+          "condition": "string",
+          "precaution": "string"
+        }
+      ],
+      "farmwork_standard_checklist": {
+        "before_use": ["string"],
+        "during_work_and_road_driving": ["string"],
+        "after_use": ["string"]
+      }
+    },
+    "3_controls_gauges_and_cabin": {
+      "switches_and_levers": [
+        {
+          "control_name": "string",
+          "location": "dashboard | console | cabin | external",
+          "function": "string",
+          "operating_mode_or_positions": ["string"]
+        }
+      ],
+      "cluster_gauges_and_warning_lamps": [
+        {
+          "indicator_name": "string",
+          "normal_state": "string",
+          "warning_trigger_condition": "string",
+          "required_operator_action": "string"
+        }
+      ]
+    },
+    "4_operation_procedures": [
+      {
+        "task_name": "engine_start_stop | driving | pto | dpf_regen | implement_mounting | towing | front_loader",
+        "prerequisites": ["string"],
+        "ordered_steps": ["string"],
+        "operating_limits_or_tips": ["string"]
+      }
+    ],
+    "5_maintenance_and_servicing": {
+      "periodic_schedule": [
+        {
+          "service_item": "string",
+          "interval_hours_or_time": "string",
+          "action": "inspect | clean | grease | replace | adjust"
+        }
+      ],
+      "service_procedures": [
+        {
+          "component": "coolant | engine_oil | transmission_oil | front_axle | fuel_filter | urea_def | air_cleaner | battery | fuse | belt | tire",
+          "steps": ["string"],
+          "consumable_spec_and_capacity": "string"
+        }
+      ],
+      "storage_procedure": ["string"]
+    },
+    "6_diagnostics_and_troubleshooting": {
+      "symptom_fault_matrix": [
+        {
+          "subsystem": "engine | brake | clutch | steering | hydraulic | electric | air_conditioner",
+          "symptom": "string",
+          "probable_causes": ["string"],
+          "remedy": ["string"]
+        }
+      ],
+      "error_codes_and_led_blinks": [
+        {
+          "code_or_blink_pattern": "string",
+          "system": "electro_hydraulic | urea_scr | dpf",
+          "meaning": "string",
+          "calibration_or_fix": "string"
+        }
+      ]
+    },
+    "7_display_and_telematics_app": {
+      "in_cabin_display": {
+        "feature": "tractor_status | shuttle_sensitivity | phone_call | system_settings",
+        "menu_path_and_actions": ["string"]
+      },
+      "mobile_app_and_tbox": {
+        "feature": "auth_login | remote_start_stop | geofence | machine_monitor | work_sheet | emergency_contact | updates",
+        "permissions_or_prerequisites": ["string"],
+        "steps": ["string"]
+      }
+    },
+    "8_technical_specifications_and_warranty": {
+      "specs_table": [
+        {
+          "category": "dimension | engine | tire | drive_system | pto | implement | fluids_capacities | travel_speed",
+          "parameter": "string",
+          "value_with_units": "string",
+          "conditions_or_tolerance": "string"
+        }
+      ],
+      "major_consumables": ["string"],
+      "emission_warranty_and_legal_statements": ["string"]
+    }
+  }
+}

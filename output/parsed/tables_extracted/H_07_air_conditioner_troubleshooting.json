@@ -1,0 +1,125 @@
+{
+  "source_chunk_file": "sections/H_07_air_conditioner_troubleshooting.md",
+  "source_section_file": "sections/H_07_air_conditioner_troubleshooting.md",
+  "schema_type": "symptom_fault_matrix",
+  "tables": [
+    {
+      "table_index": 0,
+      "table_title": "Air Conditioner Troubleshooting Matrix",
+      "table_sha256": "60d52d660cff4a12d6388f1ec737ea688e50d6f547900771023c7da1578bad4a",
+      "symptom_fault_matrix": [
+        {
+          "subsystem": "AIR CONDITIONER",
+          "component": "COMPRESSOR",
+          "symptom": "Abnormal sound",
+          "condition": "Inlet / Outlet sound",
+          "cause_remedy_pairs": [
+            {"cause": "Insufficient lubrication", "remedy": "Replenish"},
+            {"cause": "Belt tension release", "remedy": "Adjust"},
+            {"cause": "Release the bracket (loose bracket)", "remedy": "Tighten the bolts"}
+          ]
+        },
+        {
+          "subsystem": "AIR CONDITIONER",
+          "component": "COMPRESSOR",
+          "symptom": "Abnormal revolution",
+          "condition": "Inlet cause / Outlet cause",
+          "cause_remedy_pairs": [
+            {"cause": "Damaged parts", "remedy": "Check, replace"},
+            {"cause": "Insufficient lubrication", "remedy": "Replenish"},
+            {"cause": "Belt tension released", "remedy": "Adjust"}
+          ]
+        },
+        {
+          "subsystem": "AIR CONDITIONER",
+          "component": "COMPRESSOR",
+          "symptom": "Refrigerant or oil leakage",
+          "condition": "Refrigerant or oil leakage",
+          "cause_remedy_pairs": [
+            {"cause": "Sealing washer damaged", "remedy": "Replace"},
+            {"cause": "Head bolt released", "remedy": "Tighten the bolts"},
+            {"cause": "O-ring / D-ring damaged", "remedy": "Replace"}
+          ]
+        },
+        {
+          "subsystem": "AIR CONDITIONER",
+          "component": "COMPRESSOR",
+          "symptom": "Excessive pressure",
+          "condition": "Low, high pressure",
+          "cause_remedy_pairs": [
+            {"cause": "Insufficient refrigerant", "remedy": "Adjust"},
+            {"cause": "Compressor", "remedy": "Replace"}
+          ]
+        },
+        {
+          "subsystem": "AIR CONDITIONER",
+          "component": "MOTOR",
+          "symptom": "Weak air pressure or does not work",
+          "condition": "Motor is normal / Motor is abnormal / Air leakage",
+          "cause_remedy_pairs": [
+            {"cause": "Air inlet clogged (motor normal)", "remedy": "Remove obstruction"},
+            {"cause": "Evaporator freezing (motor normal)", "remedy": "Controlling minimum pressure"},
+            {"cause": "Ventilator switch damaged (motor abnormal)", "remedy": "Replace the switch"},
+            {"cause": "Compressor (motor abnormal)", "remedy": "Replace"},
+            {"cause": "Motor failure (motor abnormal)", "remedy": "Replace"},
+            {"cause": "Wire cut (motor abnormal)", "remedy": "Check, tighten"},
+            {"cause": "Duct leakage (air leakage)", "remedy": "Check, tighten"}
+          ]
+        },
+        {
+          "subsystem": "AIR CONDITIONER",
+          "component": "MOTOR",
+          "symptom": "Unable to control the fan",
+          "condition": "Motor",
+          "cause_remedy_pairs": [
+            {"cause": "Air volume control switch failure", "remedy": "Check, tighten"},
+            {"cause": "Motor failure", "remedy": "Replace"}
+          ]
+        },
+        {
+          "subsystem": "AIR CONDITIONER",
+          "component": "CLUTCH",
+          "symptom": "Noise",
+          "condition": "Regular or irregular noise",
+          "cause_remedy_pairs": [
+            {"cause": "Interference with pulley", "remedy": "Control compressor direction"}
+          ]
+        },
+        {
+          "subsystem": "AIR CONDITIONER",
+          "component": "CLUTCH",
+          "symptom": "Disengage",
+          "condition": "Engaged sometimes / Engaged to push with hand / No defect wire",
+          "cause_remedy_pairs": [
+            {"cause": "Wire defect", "remedy": "Check wire"},
+            {"cause": "Clutch gap large", "remedy": "Adjust"},
+            {"cause": "Low voltage", "remedy": "Check battery"},
+            {"cause": "Malfunction", "remedy": "Replace"}
+          ]
+        },
+        {
+          "subsystem": "AIR CONDITIONER",
+          "component": "CLUTCH",
+          "symptom": "Slip",
+          "condition": "Slip during rotation",
+          "cause_remedy_pairs": [
+            {"cause": "Low voltage", "remedy": "Check battery"},
+            {"cause": "Oil stick at clutch", "remedy": "Clean"},
+            {"cause": "Malfunction", "remedy": "Replace"}
+          ]
+        }
+      ],
+      "keypoints": [
+        "Air conditioner compressor troubleshooting — For abnormal inlet/outlet sound: replenish insufficient lubrication, adjust loose belt tension, or tighten loose bracket bolts.",
+        "Air conditioner compressor troubleshooting — For abnormal revolution (inlet/outlet cause): check and replace damaged parts, replenish insufficient lubrication, or adjust released belt tension.",
+        "Air conditioner compressor troubleshooting — For refrigerant or oil leakage: replace a damaged sealing washer or damaged O-ring/D-ring, or tighten released head bolts.",
+        "Air conditioner compressor troubleshooting — For excessive (low/high) pressure: adjust insufficient refrigerant or replace the compressor.",
+        "Air conditioner motor troubleshooting — For weak air pressure or non-working blower: if motor is normal, remove clogged air inlet obstructions or control minimum pressure for evaporator freezing; if motor is abnormal, replace a damaged ventilator switch, compressor, or failed motor, or check/tighten cut wires; for air leakage, check and tighten duct leaks.",
+        "Air conditioner motor troubleshooting — If unable to control the fan: check and tighten for air volume control switch failure, or replace for motor failure.",
+        "Air conditioner clutch troubleshooting — For regular or irregular clutch noise caused by interference with the pulley: adjust/control compressor direction.",
+        "Air conditioner clutch troubleshooting — If the clutch disengages (engages intermittently or only when pushed by hand): check wire for wire defect, adjust an overly large clutch gap, check battery for low voltage, or replace for malfunction.",
+        "Air conditioner clutch troubleshooting — If the clutch slips during rotation: check battery for low voltage, clean oil stuck on the clutch, or replace for malfunction."
+      ]
+    }
+  ]
+}

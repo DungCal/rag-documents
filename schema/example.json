@@ -1,0 +1,13 @@
+{
+  "specs_table": [
+    {"category": "ENGINE", "parameter": "MANUFACTURER", "value_with_units": "Deutz"},
+    {"category": "ENGINE", "parameter": "MODEL", "value_with_units": "TCD3.6L4-CFXT95(U)"},
+    {"category": "ENGINE", "parameter": "POWER/ROTATION SPEED", "value_with_units": "95 kW (129 PS) / 2,200 rpm"}
+  ],
+  "keypoints": [
+    "The tractor engine manufacturer is Deutz.",
+    "The tractor engine model is TCD3.6L4-CFXT95(U).",
+    "The tractor engine displacement is 3,261 cc.",
+    "The tractor engine rated power and rotation speed is 95 kW (129 PS) at 2,200 rpm."
+  ]
+}

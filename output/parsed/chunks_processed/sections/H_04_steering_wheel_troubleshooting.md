@@ -2,4 +2,5 @@
 
 ## 4. STEERING WHEEL TROUBLESHOOTING
 
-<table><tr><td></td><td>ISSUE</td><td>CAUSE</td><td>ACTION</td></tr><tr><td rowspan="2">STEERING</td><td>The steering wheel feels heavy or The steering wheel vibrates</td><td>Improper toe-inIncorrect tire inflation pressureVibration from each connection</td><td>Adjust toe-inSet left and right tires to same specified pressureTighten or replace connection</td></tr><tr><td>The free movement of steering wheel is excessive</td><td>Worn steering wheel shaftWorn metal partsFree play from each connection</td><td>Have it repaired by workshopHave it repaired by workshopTighten free play of each connection</td></tr></table>
+- Steering troubleshooting — If the steering wheel feels heavy or vibrates: adjust improper toe-in, set left and right tires to the same specified inflation pressure, or tighten/replace vibrating steering connections.
+- Steering troubleshooting — If steering wheel free movement is excessive: tighten free play at each connection, or have a worn steering wheel shaft or worn metal parts repaired by a workshop.

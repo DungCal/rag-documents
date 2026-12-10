@@ -1,0 +1,50 @@
+{
+  "source_chunk_file": "sections/H_05_hydraulic_system_troubleshooting.md",
+  "source_section_file": "sections/H_05_hydraulic_system_troubleshooting.md",
+  "schema_type": "symptom_fault_matrix",
+  "tables": [
+    {
+      "table_index": 0,
+      "table_title": "Hydraulic System Troubleshooting Matrix",
+      "table_sha256": "4ce603bcb712c36fd1f7c77c6f8a376bfe18c4232e68e2b2143b4ab2d0434a13",
+      "symptom_fault_matrix": [
+        {
+          "subsystem": "HYDRAULIC SYSTEM",
+          "symptom": "Oil leaks from the pipe or hose",
+          "cause_remedy_pairs": [
+            {"cause": "Loose clamps", "remedy": "Tighten clamps"},
+            {"cause": "Cracked pipes", "remedy": "Have it replaced by workshop"}
+          ]
+        },
+        {
+          "subsystem": "HYDRAULIC SYSTEM",
+          "symptom": "Hydraulic pressure won't be decreased",
+          "cause_remedy_pairs": [
+            {"cause": "Lowering speed control lever fixed", "remedy": "Set it to the lowering position"},
+            {"cause": "Defective valve", "remedy": "Have it repaired by workshop"},
+            {"cause": "Damaged cylinder", "remedy": "Have it repaired by workshop"},
+            {"cause": "Damaged and seized lift shaft rotating part", "remedy": "Have it repaired by workshop"}
+          ]
+        },
+        {
+          "subsystem": "HYDRAULIC SYSTEM",
+          "symptom": "The hydraulic pressure won't be increased",
+          "cause_remedy_pairs": [
+            {"cause": "Insufficient engine RPM", "remedy": "Set the speed to 1,000 to 1,500 RPM (manual prints '1,000 to 1,5000 RPM')"},
+            {"cause": "Insufficient transmission fluid", "remedy": "Add to the specified level"},
+            {"cause": "Air sucked into suction pipe", "remedy": "Tighten the connection; if any pipe or hose is cracked or O-ring is damaged, replace them"},
+            {"cause": "Clogged oil filter", "remedy": "Replace or service oil filter (workshop)"},
+            {"cause": "Defective hydraulic pump", "remedy": "Have it repaired by workshop"},
+            {"cause": "Defective valve", "remedy": "Have it repaired by workshop"},
+            {"cause": "Damaged cylinder", "remedy": "Have it repaired by workshop"}
+          ]
+        }
+      ],
+      "keypoints": [
+        "Hydraulic system troubleshooting — If oil leaks from a pipe or hose: tighten loose clamps, or have cracked pipes replaced by a workshop.",
+        "Hydraulic system troubleshooting — If hydraulic pressure will not decrease: set a fixed lowering speed control lever to the lowering position, or have a defective valve, damaged cylinder, or damaged/seized lift shaft rotating part repaired by a workshop.",
+        "Hydraulic system troubleshooting — If hydraulic pressure will not increase: raise engine speed to 1,000–1,500 RPM, add transmission fluid to the specified level, tighten suction pipe connections and replace any cracked pipe/hose or damaged O-ring if air is sucked in, or have a clogged oil filter, defective hydraulic pump, defective valve, or damaged cylinder serviced by a workshop."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "source_chunk_file": "sections/H_03_clutch_troubleshooting.md",
+  "source_section_file": "sections/H_03_clutch_troubleshooting.md",
+  "schema_type": "symptom_fault_matrix",
+  "tables": [
+    {
+      "table_index": 0,
+      "table_title": "Clutch Troubleshooting Matrix",
+      "table_sha256": "132ff460889a17739d15b40da24aae61787429d958b85620cb3c69c06e0e019f",
+      "symptom_fault_matrix": [
+        {
+          "subsystem": "CLUTCH",
+          "symptom": "The clutch slips",
+          "cause_remedy_pairs": [
+            {"cause": "Poorly adjusted pedal", "remedy": "Adjust the pedal free play"},
+            {"cause": "Worn or seized clutch lining", "remedy": "Have it repaired or replaced by workshop"}
+          ]
+        },
+        {
+          "subsystem": "CLUTCH",
+          "symptom": "The clutch cannot be disengaged",
+          "cause_remedy_pairs": [
+            {"cause": "Corroded clutch lining", "remedy": "Have it repaired by workshop"},
+            {"cause": "Poorly adjusted pedal", "remedy": "Adjust pedal free play"}
+          ]
+        }
+      ],
+      "keypoints": [
+        "Clutch troubleshooting — If the clutch slips: adjust clutch pedal free play if poorly adjusted, or have a worn or seized clutch lining repaired or replaced by a workshop.",
+        "Clutch troubleshooting — If the clutch cannot be disengaged: adjust clutch pedal free play if poorly adjusted, or have a corroded clutch lining repaired by a workshop."
+      ]
+    }
+  ]
+}

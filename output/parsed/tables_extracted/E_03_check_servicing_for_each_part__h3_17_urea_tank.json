@@ -1,0 +1,217 @@
+{
+  "source_chunk_file": "sections/E_03_check_servicing_for_each_part__h3_17_urea_tank.md",
+  "source_section_file": "sections/E_03_check_servicing_for_each_part.md",
+  "schema_type": "specs_table",
+  "tables": [
+    {
+      "table_index": 0,
+      "table_title": "Recommended Urea (DEF / AUS 32) Chemical Specifications (ISO 22241)",
+      "table_sha256": "b4cf005ce22f6b863c293b98a277c79eefa756a506d7abcafe94eedcda0a39c3",
+      "specs_table": [
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Urea concentration",
+          "unit": "%(m/m)",
+          "min_value": "31.8",
+          "max_value": "33.2",
+          "value_with_units": "31.8 to 33.2 %(m/m) (standard: 32.5 %(m/m))",
+          "test_method": "ISO 22241-2 Annex B; ISO 22241-2 Annex C",
+          "conditions_or_tolerance": "Mass fraction of matter; calculated without excluding ammonia nitrogen"
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Density (at 20°C)",
+          "unit": "kg/m3",
+          "min_value": "1,087",
+          "max_value": "1,093",
+          "value_with_units": "1,087 to 1,093 kg/m3 (standard: 1,090 kg/m3)",
+          "test_method": "ISO 3675 or ISO 12185",
+          "conditions_or_tolerance": "Measured at 20°C"
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Refractive index (at 20°C)",
+          "unit": "-",
+          "min_value": "1.3814",
+          "max_value": "1.3843",
+          "value_with_units": "1.3814 to 1.3843 (standard: 1.3829)",
+          "test_method": "ISO 22241-2 Annex C",
+          "conditions_or_tolerance": "Measured at 20°C"
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Ammonia alkalinity",
+          "unit": "%(m/m)",
+          "min_value": null,
+          "max_value": "0.2",
+          "value_with_units": "Max 0.2 %(m/m)",
+          "test_method": "ISO 22241-2 Annex D",
+          "conditions_or_tolerance": null
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Biuret",
+          "unit": "%(m/m)",
+          "min_value": null,
+          "max_value": "0.3",
+          "value_with_units": "Max 0.3 %(m/m)",
+          "test_method": "ISO 22241-2 Annex E",
+          "conditions_or_tolerance": null
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Aldehyde",
+          "unit": "mg/kg",
+          "min_value": null,
+          "max_value": "5",
+          "value_with_units": "Max 5 mg/kg",
+          "test_method": "ISO 22241-2 Annex F",
+          "conditions_or_tolerance": null
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Insoluble matter",
+          "unit": "mg/kg",
+          "min_value": null,
+          "max_value": "20",
+          "value_with_units": "Max 20 mg/kg",
+          "test_method": "ISO 22241-2 Annex G",
+          "conditions_or_tolerance": null
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Phosphate (PO4)",
+          "unit": "mg/kg",
+          "min_value": null,
+          "max_value": "0.5",
+          "value_with_units": "Max 0.5 mg/kg",
+          "test_method": "ISO 22241-2 Annex H",
+          "conditions_or_tolerance": null
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Calcium",
+          "unit": "mg/kg",
+          "min_value": null,
+          "max_value": "0.5",
+          "value_with_units": "Max 0.5 mg/kg",
+          "test_method": "ISO 22241-2 Annex I",
+          "conditions_or_tolerance": null
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Iron",
+          "unit": "mg/kg",
+          "min_value": null,
+          "max_value": "0.5",
+          "value_with_units": "Max 0.5 mg/kg",
+          "test_method": "ISO 22241-2 Annex I",
+          "conditions_or_tolerance": null
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Copper",
+          "unit": "mg/kg",
+          "min_value": null,
+          "max_value": "0.2",
+          "value_with_units": "Max 0.2 mg/kg",
+          "test_method": "ISO 22241-2 Annex I",
+          "conditions_or_tolerance": null
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Zinc",
+          "unit": "mg/kg",
+          "min_value": null,
+          "max_value": "0.2",
+          "value_with_units": "Max 0.2 mg/kg",
+          "test_method": "ISO 22241-2 Annex I",
+          "conditions_or_tolerance": null
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Chromium",
+          "unit": "mg/kg",
+          "min_value": null,
+          "max_value": "0.2",
+          "value_with_units": "Max 0.2 mg/kg",
+          "test_method": "ISO 22241-2 Annex I",
+          "conditions_or_tolerance": null
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Nickel",
+          "unit": "mg/kg",
+          "min_value": null,
+          "max_value": "0.2",
+          "value_with_units": "Max 0.2 mg/kg",
+          "test_method": "ISO 22241-2 Annex I",
+          "conditions_or_tolerance": null
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Aluminum",
+          "unit": "mg/kg",
+          "min_value": null,
+          "max_value": "0.5",
+          "value_with_units": "Max 0.5 mg/kg",
+          "test_method": "ISO 22241-2 Annex I",
+          "conditions_or_tolerance": null
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Magnesium",
+          "unit": "mg/kg",
+          "min_value": null,
+          "max_value": "0.5",
+          "value_with_units": "Max 0.5 mg/kg",
+          "test_method": "ISO 22241-2 Annex I",
+          "conditions_or_tolerance": null
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Sodium",
+          "unit": "mg/kg",
+          "min_value": null,
+          "max_value": "0.5",
+          "value_with_units": "Max 0.5 mg/kg",
+          "test_method": "ISO 22241-2 Annex I",
+          "conditions_or_tolerance": null
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Potassium",
+          "unit": "mg/kg",
+          "min_value": null,
+          "max_value": "0.5",
+          "value_with_units": "Max 0.5 mg/kg",
+          "test_method": "ISO 22241-2 Annex I",
+          "conditions_or_tolerance": null
+        },
+        {
+          "category": "UREA_DEF_SPEC",
+          "parameter": "Identical equation",
+          "unit": "-",
+          "min_value": null,
+          "max_value": null,
+          "value_with_units": "Identical",
+          "test_method": "ISO 22241-2 Annex J",
+          "conditions_or_tolerance": null
+        }
+      ],
+      "keypoints": [
+        "Urea (DEF) concentration specification is 31.8 to 33.2 %(m/m) (standard 32.5 %(m/m), test method ISO 22241-2 Annex B and Annex C).",
+        "Urea (DEF) density at 20°C must be 1,087 to 1,093 kg/m3 (standard 1,090 kg/m3, test method ISO 3675 or ISO 12185).",
+        "Urea (DEF) refractive index at 20°C must be 1.3814 to 1.3843 (standard 1.3829, test method ISO 22241-2 Annex C).",
+        "Urea (DEF) maximum allowed ammonia alkalinity is 0.2 %(m/m) (ISO 22241-2 Annex D).",
+        "Urea (DEF) maximum allowed biuret is 0.3 %(m/m) (ISO 22241-2 Annex E).",
+        "Urea (DEF) maximum allowed aldehyde is 5 mg/kg (ISO 22241-2 Annex F).",
+        "Urea (DEF) maximum allowed insoluble matter is 20 mg/kg (ISO 22241-2 Annex G).",
+        "Urea (DEF) maximum allowed phosphate (PO4) is 0.5 mg/kg (ISO 22241-2 Annex H).",
+        "Under ISO 22241-2 Annex I, maximum allowed trace metals in Urea (DEF) are: Calcium 0.5 mg/kg, Iron 0.5 mg/kg, Aluminum 0.5 mg/kg, Magnesium 0.5 mg/kg, Sodium 0.5 mg/kg, and Potassium 0.5 mg/kg.",
+        "Under ISO 22241-2 Annex I, maximum allowed heavy trace metals in Urea (DEF) are: Copper 0.2 mg/kg, Zinc 0.2 mg/kg, Chromium 0.2 mg/kg, and Nickel 0.2 mg/kg.",
+        "Urea (DEF) identity specification (identical equation) must be Identical per ISO 22241-2 Annex J."
+      ]
+    }
+  ]
+}

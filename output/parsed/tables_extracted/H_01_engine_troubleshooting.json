@@ -1,0 +1,159 @@
+{
+  "source_chunk_file": "sections/H_01_engine_troubleshooting.md",
+  "source_section_file": "sections/H_01_engine_troubleshooting.md",
+  "schema_type": "symptom_fault_matrix",
+  "tables": [
+    {
+      "table_index": 0,
+      "table_title": "Engine Troubleshooting Matrix",
+      "table_sha256": "dfca46e2c82f1377e7604a640ea760d85eff25e1a388cbfc309c071e1a00b93a",
+      "symptom_fault_matrix": [
+        {
+          "subsystem": "ENGINE",
+          "symptom": "The start motor does not rotate when the key switch is turned",
+          "cause_remedy_pairs": [
+            {"cause": "Clutch is not pushed in", "remedy": "Push the clutch in"},
+            {"cause": "PTO switch is in the ON position", "remedy": "Set PTO switch into the OFF position"},
+            {"cause": "Defective safety switch", "remedy": "Have it repaired or replaced by workshop"},
+            {"cause": "Battery discharged", "remedy": "Charge battery"},
+            {"cause": "Loose terminal", "remedy": "Check for looseness and corrosion; clean, tighten and apply grease"},
+            {"cause": "Faulty key switch", "remedy": "Have it repaired or replaced by workshop"},
+            {"cause": "Defective start motor", "remedy": "Have it repaired or replaced by workshop"}
+          ]
+        },
+        {
+          "subsystem": "ENGINE",
+          "symptom": "The start motor runs, but its speed cannot be increased",
+          "cause_remedy_pairs": [
+            {"cause": "Weak battery", "remedy": "Charge battery"},
+            {"cause": "Poor ground", "remedy": "Clean contact and connect ground firmly"},
+            {"cause": "Incorrect viscosity of engine oil", "remedy": "Change engine oil with proper viscosity"}
+          ]
+        },
+        {
+          "subsystem": "ENGINE",
+          "symptom": "The start motor runs, but engine cannot be started",
+          "cause_remedy_pairs": [
+            {"cause": "Air in fuel system", "remedy": "Bleed the system"},
+            {"cause": "Clogged fuel filter", "remedy": "Clean or replace the filter"},
+            {"cause": "No fuel supply", "remedy": "Open the cock and add fuel"},
+            {"cause": "Defective engine", "remedy": "Have it repaired or replaced by workshop"},
+            {"cause": "Defective key stop unit", "remedy": "Have it repaired or replaced by workshop"}
+          ]
+        },
+        {
+          "subsystem": "ENGINE",
+          "symptom": "Engine runs irregularly",
+          "cause_remedy_pairs": [
+            {"cause": "Air in fuel system", "remedy": "Bleed the system"},
+            {"cause": "Clogged fuel filter", "remedy": "Clean or replace the filter"},
+            {"cause": "Clogged injection nozzle", "remedy": "Have it repaired or replaced by workshop"},
+            {"cause": "Fuel leak from pipe", "remedy": "Tighten clamp, replace pipe or machine surface of copper washer before installation"},
+            {"cause": "Poor fuel injection", "remedy": "Have it repaired or replaced by workshop"}
+          ]
+        },
+        {
+          "subsystem": "ENGINE",
+          "symptom": "Engine stops at low speed",
+          "cause_remedy_pairs": [
+            {"cause": "Defective injection pump", "remedy": "Have it repaired or replaced by workshop"},
+            {"cause": "Incorrect engine valve clearance", "remedy": "Have it repaired or replaced by workshop"},
+            {"cause": "Low idle speed", "remedy": "Adjust speed to the rated speed"},
+            {"cause": "Faulty nozzle", "remedy": "Have it repaired or replaced by workshop"}
+          ]
+        },
+        {
+          "subsystem": "ENGINE",
+          "symptom": "The engine overruns",
+          "cause_remedy_pairs": [
+            {"cause": "Clogged governor by foreign material or dust", "remedy": "Have it repaired or replaced by workshop"},
+            {"cause": "Oil increased", "remedy": "Have it repaired or replaced by workshop"}
+          ]
+        },
+        {
+          "subsystem": "ENGINE",
+          "symptom": "The engine stalls suddenly",
+          "cause_remedy_pairs": [
+            {"cause": "Insufficient fuel", "remedy": "Add more fuel and bleed the system"},
+            {"cause": "Faulty nozzle", "remedy": "Have it repaired or replaced by workshop"},
+            {
+              "cause": "Engine seizure by insufficient oil or poor lubrication",
+              "remedy": "Have it repaired or replaced by workshop (pull the fan belt; if crank pulley is moved, it may indicate insufficient fuel and faulty nozzle)"
+            }
+          ]
+        },
+        {
+          "subsystem": "ENGINE",
+          "symptom": "The engine is overheated",
+          "cause_remedy_pairs": [
+            {"cause": "Insufficient coolant amount", "remedy": "Add coolant"},
+            {"cause": "Loose or damaged fan belt", "remedy": "Adjust fan belt tension or replace it"},
+            {"cause": "Clogged radiator", "remedy": "Clean radiator"},
+            {"cause": "Insufficient engine oil", "remedy": "Inspect and replenish"}
+          ]
+        },
+        {
+          "subsystem": "ENGINE",
+          "symptom": "The engine produces white or black smoke",
+          "cause_remedy_pairs": [
+            {"cause": "White smoke: Clogged air cleaner", "remedy": "Clean air cleaner element"},
+            {"cause": "White smoke: Excessive engine oil amount", "remedy": "Check and set the proper amount"},
+            {"cause": "White smoke: Insufficient fuel delivery amount", "remedy": "Have it repaired or replaced by workshop"},
+            {"cause": "Black smoke: Low quality fuel", "remedy": "Add specified fuel"},
+            {"cause": "Black smoke: Excessive fuel amount delivery", "remedy": "Have it repaired or replaced by workshop"},
+            {"cause": "Black smoke: Insufficient nozzle pressure", "remedy": "Have it repaired or replaced by workshop"}
+          ]
+        },
+        {
+          "subsystem": "ENGINE",
+          "symptom": "The engine power is insufficient",
+          "cause_remedy_pairs": [
+            {"cause": "Clogged or carbon on nozzle tip", "remedy": "Have it repaired or replaced by workshop"},
+            {"cause": "Insufficient compression or gas leak from valve seat", "remedy": "Have it repaired or replaced by workshop"},
+            {"cause": "Incorrectly adjusted valve clearance", "remedy": "Have it repaired or replaced by workshop"},
+            {"cause": "Incorrect injection timing", "remedy": "Have it repaired or replaced by workshop"},
+            {"cause": "Insufficient fuel", "remedy": "Add more fuel"},
+            {"cause": "Clogged air cleaner", "remedy": "Clean the air cleaner element"},
+            {"cause": "Urea supply shortage", "remedy": "Add more urea"}
+          ]
+        },
+        {
+          "subsystem": "ENGINE",
+          "symptom": "The oil warning lamp comes on during driving",
+          "cause_remedy_pairs": [
+            {"cause": "Low engine oil level", "remedy": "Add engine oil to specified level"},
+            {"cause": "Low viscosity of engine oil", "remedy": "Change oil with proper viscosity"},
+            {"cause": "Faulty pressure switch", "remedy": "Replace the switch"},
+            {"cause": "Defective oil pump", "remedy": "Have it repaired by workshop"},
+            {"cause": "Oil filter element clogged", "remedy": "Replace the element"}
+          ]
+        },
+        {
+          "subsystem": "ENGINE",
+          "symptom": "The charge warning lamp comes on during driving",
+          "cause_remedy_pairs": [
+            {"cause": "Defective wiring", "remedy": "Check for loose or missing terminal, short circuit and poor ground and repair as necessary"},
+            {"cause": "Defective alternator", "remedy": "Have it repaired by workshop"},
+            {"cause": "Defective battery or insufficient distilled water", "remedy": "Replace the battery or add distilled water"},
+            {"cause": "Loose or damaged fan belt", "remedy": "Adjust the tension or replace the belt"}
+          ]
+        }
+      ],
+      "keypoints": [
+        "Engine troubleshooting — If the starter motor does not rotate when the key switch is turned: push the clutch in if not depressed; set the PTO switch to OFF if ON; charge the battery if discharged; check loose terminals for corrosion and clean, tighten, and apply grease; have a defective safety switch, faulty key switch, or defective starter motor repaired or replaced by a workshop.",
+        "Engine troubleshooting — If the starter motor runs but its speed cannot be increased: charge a weak battery, clean contacts and connect ground firmly for poor ground, or change engine oil to the proper viscosity.",
+        "Engine troubleshooting — If the starter motor runs but the engine cannot be started: bleed air from the fuel system, clean or replace a clogged fuel filter, open the fuel cock and add fuel if there is no fuel supply, or have a defective engine or key stop unit repaired/replaced by a workshop.",
+        "Engine troubleshooting — If the engine runs irregularly: bleed air from the fuel system, clean or replace a clogged fuel filter, tighten clamps/replace leaking fuel pipes or machine copper washer surfaces, or have a clogged injection nozzle or poor fuel injection serviced by a workshop.",
+        "Engine troubleshooting — If the engine stops at low speed: adjust low idle speed to the rated speed, or have a defective injection pump, incorrect valve clearance, or faulty nozzle repaired or replaced by a workshop.",
+        "Engine troubleshooting — If the engine overruns (due to a governor clogged by foreign material/dust or increased oil level): have it repaired or replaced by a workshop.",
+        "Engine troubleshooting — If the engine stalls suddenly: add fuel and bleed the system for insufficient fuel, or have a faulty nozzle or engine seizure from insufficient oil/poor lubrication serviced by a workshop (pull the fan belt; if the crank pulley moves, it may indicate insufficient fuel and a faulty nozzle).",
+        "Engine troubleshooting — If the engine overheats: add coolant for insufficient coolant, adjust tension or replace a loose/damaged fan belt, clean a clogged radiator, and inspect/replenish insufficient engine oil.",
+        "Engine troubleshooting — If the engine produces white smoke: clean a clogged air cleaner element, check and set the proper engine oil amount if excessive, or have insufficient fuel delivery repaired by a workshop.",
+        "Engine troubleshooting — If the engine produces black smoke: add specified fuel instead of low-quality fuel, or have excessive fuel delivery or insufficient nozzle pressure repaired or replaced by a workshop.",
+        "Engine troubleshooting — If engine power is insufficient: add fuel if insufficient, clean a clogged air cleaner element, add urea if urea supply is short, or have carbon/clogged nozzle tips, low compression/valve seat gas leak, improper valve clearance, or incorrect injection timing repaired by a workshop.",
+        "Engine troubleshooting — If the oil warning lamp comes on during driving: add engine oil to the specified level, change to proper oil viscosity, replace a faulty pressure switch, replace a clogged oil filter element, or have a defective oil pump repaired by a workshop.",
+        "Engine troubleshooting — If the charge warning lamp comes on during driving: check and repair defective wiring (loose/missing terminals, short circuit, poor ground), replace the battery or add distilled water, adjust or replace a loose/damaged fan belt, or have a defective alternator repaired by a workshop."
+      ]
+    }
+  ]
+}

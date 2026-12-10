@@ -1,0 +1,76 @@
+{
+  "source_chunk_file": "sections/H_06_electric_system_troubleshooting.md",
+  "source_section_file": "sections/H_06_electric_system_troubleshooting.md",
+  "schema_type": "symptom_fault_matrix",
+  "tables": [
+    {
+      "table_index": 0,
+      "table_title": "Electric System Troubleshooting Matrix",
+      "table_sha256": "09544193caba23deaf15320230d9d84216704e53b2ccaa9b6f01ae9eeb34e6c0",
+      "symptom_fault_matrix": [
+        {
+          "subsystem": "ELECTRIC SYSTEM",
+          "symptom": "The battery won't be charged",
+          "cause_remedy_pairs": [
+            {"cause": "Blown fusible link", "remedy": "Check the wiring and replace the fusible link"},
+            {"cause": "Defective wiring", "remedy": "Check for loose or missing terminal, short circuit and poor ground and repair as necessary"},
+            {"cause": "Defective alternator", "remedy": "Have it repaired by workshop"},
+            {"cause": "Loose or damaged fan belt", "remedy": "Adjust the tension or replace the belt"},
+            {"cause": "Defective battery function", "remedy": "Check for loose or corroded terminal and insufficient electrolyte and take any necessary action"}
+          ]
+        },
+        {
+          "subsystem": "ELECTRIC SYSTEM",
+          "symptom": "The headlamp does not produce enough light",
+          "cause_remedy_pairs": [
+            {"cause": "Low charging level of battery", "remedy": "Charge"},
+            {"cause": "Contact failure in wiring", "remedy": "Check, clean and re-tighten the ground and terminal"}
+          ]
+        },
+        {
+          "subsystem": "ELECTRIC SYSTEM",
+          "symptom": "The headlamp does not come on",
+          "cause_remedy_pairs": [
+            {"cause": "Blown bulb", "remedy": "Replace the bulb"},
+            {"cause": "Blown fuse", "remedy": "Check the wiring and replace the fuse"},
+            {"cause": "Contact failure", "remedy": "Check and clean the ground and terminal"}
+          ]
+        },
+        {
+          "subsystem": "ELECTRIC SYSTEM",
+          "symptom": "The horn does not operate",
+          "cause_remedy_pairs": [
+            {"cause": "Defective horn switch", "remedy": "Replace"},
+            {"cause": "Defective wiring", "remedy": "Repair"},
+            {"cause": "Damaged horn", "remedy": "Repair or replace"}
+          ]
+        },
+        {
+          "subsystem": "ELECTRIC SYSTEM",
+          "symptom": "The turn signal lamp does not blink",
+          "cause_remedy_pairs": [
+            {"cause": "Blown bulb", "remedy": "Replace the bulb"},
+            {"cause": "Defective flasher unit", "remedy": "Replace"},
+            {"cause": "Poor contact", "remedy": "Check and clean the ground and terminal"}
+          ]
+        },
+        {
+          "subsystem": "ELECTRIC SYSTEM",
+          "symptom": "The work lamp does not come on",
+          "cause_remedy_pairs": [
+            {"cause": "Blown bulb", "remedy": "Replace the bulb"},
+            {"cause": "Contact failure", "remedy": "Check and clean the ground and terminal"}
+          ]
+        }
+      ],
+      "keypoints": [
+        "Electric system troubleshooting — If the battery will not charge: check wiring and replace a blown fusible link; repair defective wiring (loose/missing terminals, short circuit, poor ground); adjust tension or replace a loose/damaged fan belt; check for loose/corroded battery terminals or low electrolyte; or have a defective alternator repaired by a workshop.",
+        "Electric system troubleshooting — If the headlamp does not produce enough light: charge a low battery, or check, clean, and re-tighten the ground and wiring terminals.",
+        "Electric system troubleshooting — If the headlamp does not come on: replace a blown bulb, check wiring and replace a blown fuse, or check and clean the ground and terminal.",
+        "Electric system troubleshooting — If the horn does not operate: replace a defective horn switch, repair defective wiring, or repair/replace a damaged horn.",
+        "Electric system troubleshooting — If the turn signal lamp does not blink: replace a blown bulb, replace a defective flasher unit, or check and clean the ground and terminal for poor contact.",
+        "Electric system troubleshooting — If the work lamp does not come on: replace a blown bulb, or check and clean the ground and terminal for contact failure."
+      ]
+    }
+  ]
+}

@@ -46,4 +46,38 @@ n/min
 (14)=(15) (16) (17) (18) (19) (20) (21) (22) (23)=(24)
 </details>
 
-<table><tr><td>(1) TURN SIGNAL LAMPS</td><td>(2) MAIN SHIFT POSITION</td><td>(3) TACHO METER</td><td>(4) ENGINE WARNING LAMP</td><td>(5) ERROR DISPLAY</td></tr><tr><td>(6) FUEL GAUGE</td><td>(7) SPEEDO METER</td><td>(8) FORWARD/REVERSE LAMP</td><td>(9) UREA LEVEL LAMPS</td><td>(10) COOLANT TEMP. GAUGE</td></tr><tr><td>(11) HOUR METER</td><td>(12) UREA WARNING LAMP</td><td>(13) NEUTRAL LAMP</td><td>(14) CHARGE WARNING LAMP</td><td>(15) DIFFERENTIAL LOCK LAMP</td></tr><tr><td>(16) PARKING BRAKE LAMP</td><td>(17) BACK-UP LAMP</td><td>(18) TURN-UP LAMP</td><td>(19) PRE-HEATING LAMP</td><td>(20) HIGH-BEAM LAMP</td></tr><tr><td>(21) DPF WARNING LAMP</td><td>(22) DPF REGEN. LAMP</td><td>(23) SCR WARNING LAMP</td><td>(24) DPF MALFUNCTION LAMP</td><td>(25) APS LAMP</td></tr><tr><td>(26) ONE-SIDE BRAKE LAMP</td><td>(27) FUEL WARNING LAMP</td><td>(28) PTO LAMP</td><td>(29) 4WD LAMP</td><td>(30) QUICK-TURN LAMP</td></tr><tr><td colspan="2">(31) ENGINE OIL PRESSRE WARNING LAMP</td><td colspan="2">(32) HYDRAULIC CLUTCH LOW PRESSURE WARNING LAMP</td><td></td></tr><tr><td colspan="2">(33) AIR CLEANER FILTER CONTAMINATION WARNING LAMP</td><td colspan="2">(34) WATER IN FUEL WARNING LAMP</td><td>(35) PTO CRUISE LAMP</td></tr></table>
+- Cluster item (1) is Turn Signal Lamps.
+- Cluster item (2) is Main Shift Position.
+- Cluster item (3) is Tachometer (Tacho Meter).
+- Cluster item (4) is Engine Warning Lamp.
+- Cluster item (5) is Error Display.
+- Cluster item (6) is Fuel Gauge.
+- Cluster item (7) is Speedometer (Speedo Meter).
+- Cluster item (8) is Forward/Reverse Lamp.
+- Cluster item (9) is Urea Level Lamps.
+- Cluster item (10) is Coolant Temperature Gauge (Coolant Temp. Gauge).
+- Cluster item (11) is Hour Meter.
+- Cluster item (12) is Urea Warning Lamp.
+- Cluster item (13) is Neutral Lamp.
+- Cluster item (14) is Charge Warning Lamp.
+- Cluster item (15) is Differential Lock Lamp.
+- Cluster item (16) is Parking Brake Lamp.
+- Cluster item (17) is Back-Up Lamp.
+- Cluster item (18) is Turn-Up Lamp.
+- Cluster item (19) is Pre-Heating Lamp.
+- Cluster item (20) is High-Beam Lamp.
+- Cluster item (21) is DPF Warning Lamp.
+- Cluster item (22) is DPF Regeneration Lamp (DPF Regen. Lamp).
+- Cluster item (23) is SCR Warning Lamp.
+- Cluster item (24) is DPF Malfunction Lamp.
+- Cluster item (25) is APS Lamp.
+- Cluster item (26) is One-Side Brake Lamp.
+- Cluster item (27) is Fuel Warning Lamp.
+- Cluster item (28) is PTO Lamp.
+- Cluster item (29) is 4WD Lamp.
+- Cluster item (30) is Quick-Turn Lamp.
+- Cluster item (31) is Engine Oil Pressure Warning Lamp.
+- Cluster item (32) is Hydraulic Clutch Low Pressure Warning Lamp.
+- Cluster item (33) is Air Cleaner Filter Contamination Warning Lamp.
+- Cluster item (34) is Water in Fuel Warning Lamp.
+- Cluster item (35) is PTO Cruise Lamp.

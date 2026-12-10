@@ -65,7 +65,12 @@ The PTO is presently stationary but will instantly start rotating of the impleme
 
 **N/A: not applicable**
 
-<table><tr><td>PTO SWITCH</td><td>PTO AUTO SWITCH</td><td>PTO LEVER</td><td>POSITION OF IMPLEMENT</td><td>PTO LAMP</td><td>PTO SHAFT ROTATING</td></tr><tr><td>OFF</td><td colspan="3">N/A</td><td>OFF</td><td>OFF</td></tr><tr><td>N/A</td><td>OFF</td><td colspan="2">N/A</td><td>OFF</td><td>OFF</td></tr><tr><td colspan="2">N/A</td><td>OFF</td><td>N/A</td><td>OFF</td><td>OFF</td></tr><tr><td>ON</td><td>ON</td><td>ON</td><td>RAISED</td><td>BLINK</td><td>OFF</td></tr><tr><td>ON</td><td>ON</td><td>ON</td><td>LOWERED</td><td>ON</td><td>ON</td></tr><tr><td>ON</td><td>OFF</td><td>ON</td><td>N/A</td><td>ON</td><td>ON</td></tr></table>
+- When the PTO switch is OFF (regardless of PTO auto switch, PTO lever, or implement position), the PTO lamp is OFF and the PTO shaft does not rotate.
+- When the PTO auto switch is OFF and PTO switch/lever/implement conditions are not engaged (N/A), the PTO lamp is OFF and the PTO shaft does not rotate.
+- When the PTO lever is OFF (regardless of PTO switch, PTO auto switch, or implement position), the PTO lamp is OFF and the PTO shaft does not rotate.
+- When the PTO switch is ON, PTO auto switch is ON, PTO lever is ON, and the implement is RAISED, the PTO lamp BLINKS and the PTO shaft is temporarily OFF (not rotating).
+- When the PTO switch is ON, PTO auto switch is ON, PTO lever is ON, and the implement is LOWERED, the PTO lamp is ON and the PTO shaft is rotating (ON).
+- When the PTO switch is ON, PTO auto switch is OFF (manual mode), and PTO lever is ON (regardless of implement position), the PTO lamp is ON and the PTO shaft is rotating (ON).
 
 - From the table above we learn about the safety features of the PTO. When the monitor on the dash panel is blinking it indicates to the operator that the PTO is in the on position but temporarily not rotating because the implement is lifted off the ground or both.
 

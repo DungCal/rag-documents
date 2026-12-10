@@ -1,0 +1,203 @@
+{
+  "source_chunk_file": "sections/E_05_inspecting_electro_hydraulic_system__h3_03_led_blinking_by_error_code.md",
+  "source_section_file": "sections/E_05_inspecting_electro_hydraulic_system.md",
+  "schema_type": "error_codes_and_led_blinks",
+  "tables": [
+    {
+      "table_index": 0,
+      "table_title": "Electro-Hydraulic System LED Blinking by Error Code",
+      "table_sha256": "adc7e18217e1fb4b222c292b4385d86f05109857bee8d501e20c6808a2b84197",
+      "error_codes_and_led_blinks": [
+        {
+          "code": "11",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 1,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 1,
+          "blink_pattern": "OFF 2 sec -> 1 blink -> OFF 1 sec -> 1 blink",
+          "meaning": "Indicates Circuit Fault of the Lift Arm solenoid for Raising"
+        },
+        {
+          "code": "12",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 1,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 2,
+          "blink_pattern": "OFF 2 sec -> 1 blink -> OFF 1 sec -> 2 blinks",
+          "meaning": "Indicates Circuit Fault of the Lift Arm solenoid for Lowering"
+        },
+        {
+          "code": "13",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 1,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 3,
+          "blink_pattern": "OFF 2 sec -> 1 blink -> OFF 1 sec -> 3 blinks",
+          "meaning": "Indicates Short Fault of the Lift Solenoid for Raising/Lowering"
+        },
+        {
+          "code": "14",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 1,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 4,
+          "blink_pattern": "OFF 2 sec -> 1 blink -> OFF 1 sec -> 4 blinks",
+          "meaning": "Indicates Connecting Fault of Exterior (Raise and Lower) control button for Raising"
+        },
+        {
+          "code": "15",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 1,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 5,
+          "blink_pattern": "OFF 2 sec -> 1 blink -> OFF 1 sec -> 5 blinks",
+          "meaning": "Indicates Connecting Fault of Exterior (Raise and Lower) control button for Lowering"
+        },
+        {
+          "code": "16",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 1,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 6,
+          "blink_pattern": "OFF 2 sec -> 1 blink -> OFF 1 sec -> 6 blinks",
+          "meaning": "Indicates power Supply Fault of the Lift Arm controller (In short Circuit to +10V)"
+        },
+        {
+          "code": "17",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 1,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 7,
+          "blink_pattern": "OFF 2 sec -> 1 blink -> OFF 1 sec -> 7 blinks",
+          "meaning": "Indicates power Supply Fault of the Lift Arm controller (In short Circuit to +10V)"
+        },
+        {
+          "code": "22",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 2,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 2,
+          "blink_pattern": "OFF 2 sec -> 2 blinks -> OFF 1 sec -> 2 blinks",
+          "meaning": "Indicates Position Sensor Fault"
+        },
+        {
+          "code": "23",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 2,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 3,
+          "blink_pattern": "OFF 2 sec -> 2 blinks -> OFF 1 sec -> 3 blinks",
+          "meaning": "Indicates Set point knob fault"
+        },
+        {
+          "code": "24",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 2,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 4,
+          "blink_pattern": "OFF 2 sec -> 2 blinks -> OFF 1 sec -> 4 blinks",
+          "meaning": "Indicates Upper limit knob fault"
+        },
+        {
+          "code": "28",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 2,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 8,
+          "blink_pattern": "OFF 2 sec -> 2 blinks -> OFF 1 sec -> 8 blinks",
+          "meaning": "Indicates Control Lever(Lift / stop / lowering) Switch fault"
+        },
+        {
+          "code": "31",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 3,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 1,
+          "blink_pattern": "OFF 2 sec -> 3 blinks -> OFF 1 sec -> 1 blink",
+          "meaning": "Indicates Left Draft Sensor Fault"
+        },
+        {
+          "code": "32",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 3,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 2,
+          "blink_pattern": "OFF 2 sec -> 3 blinks -> OFF 1 sec -> 2 blinks",
+          "meaning": "Indicates Left Draft Sensor Fault"
+        },
+        {
+          "code": "33",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 3,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 3,
+          "blink_pattern": "OFF 2 sec -> 3 blinks -> OFF 1 sec -> 3 blinks",
+          "meaning": "Indicates Low battery voltage fault (below+8v)"
+        },
+        {
+          "code": "34",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 3,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 4,
+          "blink_pattern": "OFF 2 sec -> 3 blinks -> OFF 1 sec -> 4 blinks",
+          "meaning": "Indicates Lowering speed control knob fault"
+        },
+        {
+          "code": "36",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 3,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 5,
+          "blink_pattern": "OFF 2 sec -> 3 blinks -> OFF 1 sec -> 5 blinks (table shows 5 dots for code 36)",
+          "meaning": "Indicates Position / Draft sensitivity control knob fault"
+        },
+        {
+          "code": "44",
+          "system": "electro_hydraulic",
+          "phase_1_off_sec": 2,
+          "phase_2_first_digit_blinks": 4,
+          "phase_3_off_sec": 1,
+          "phase_4_second_digit_blinks": 4,
+          "blink_pattern": "OFF 2 sec -> 4 blinks -> OFF 1 sec -> 4 blinks",
+          "meaning": "Indicates Position Sensor needs calibration"
+        }
+      ],
+      "keypoints": [
+        "Electro-hydraulic LED error code 11 (blink pattern: 2 sec OFF, 1 blink, 1 sec OFF, 1 blink) indicates a circuit fault of the lift arm solenoid for raising.",
+        "Electro-hydraulic LED error code 12 (blink pattern: 2 sec OFF, 1 blink, 1 sec OFF, 2 blinks) indicates a circuit fault of the lift arm solenoid for lowering.",
+        "Electro-hydraulic LED error code 13 (blink pattern: 2 sec OFF, 1 blink, 1 sec OFF, 3 blinks) indicates a short fault of the lift solenoid for raising/lowering.",
+        "Electro-hydraulic LED error code 14 (blink pattern: 2 sec OFF, 1 blink, 1 sec OFF, 4 blinks) indicates a connecting fault of the exterior (raise and lower) control button for raising.",
+        "Electro-hydraulic LED error code 15 (blink pattern: 2 sec OFF, 1 blink, 1 sec OFF, 5 blinks) indicates a connecting fault of the exterior (raise and lower) control button for lowering.",
+        "Electro-hydraulic LED error code 16 (blink pattern: 2 sec OFF, 1 blink, 1 sec OFF, 6 blinks) indicates a power supply fault of the lift arm controller (short circuit to +10V).",
+        "Electro-hydraulic LED error code 17 (blink pattern: 2 sec OFF, 1 blink, 1 sec OFF, 7 blinks) indicates a power supply fault of the lift arm controller (short circuit to +10V).",
+        "Electro-hydraulic LED error code 22 (blink pattern: 2 sec OFF, 2 blinks, 1 sec OFF, 2 blinks) indicates a position sensor fault.",
+        "Electro-hydraulic LED error code 23 (blink pattern: 2 sec OFF, 2 blinks, 1 sec OFF, 3 blinks) indicates a set point knob fault.",
+        "Electro-hydraulic LED error code 24 (blink pattern: 2 sec OFF, 2 blinks, 1 sec OFF, 4 blinks) indicates an upper limit knob fault.",
+        "Electro-hydraulic LED error code 28 (blink pattern: 2 sec OFF, 2 blinks, 1 sec OFF, 8 blinks) indicates a control lever (lift / stop / lowering) switch fault.",
+        "Electro-hydraulic LED error code 31 (blink pattern: 2 sec OFF, 3 blinks, 1 sec OFF, 1 blink) indicates a left draft sensor fault.",
+        "Electro-hydraulic LED error code 32 (blink pattern: 2 sec OFF, 3 blinks, 1 sec OFF, 2 blinks) indicates a left draft sensor fault (as listed in the manual table).",
+        "Electro-hydraulic LED error code 33 (blink pattern: 2 sec OFF, 3 blinks, 1 sec OFF, 3 blinks) indicates a low battery voltage fault (below +8V).",
+        "Electro-hydraulic LED error code 34 (blink pattern: 2 sec OFF, 3 blinks, 1 sec OFF, 4 blinks) indicates a lowering speed control knob fault.",
+        "Electro-hydraulic LED error code 36 (blink pattern: 2 sec OFF, 3 blinks, 1 sec OFF, 5 blinks) indicates a position / draft sensitivity control knob fault.",
+        "Electro-hydraulic LED error code 44 (blink pattern: 2 sec OFF, 4 blinks, 1 sec OFF, 4 blinks) indicates that the position sensor needs calibration."
+      ]
+    }
+  ]
+}

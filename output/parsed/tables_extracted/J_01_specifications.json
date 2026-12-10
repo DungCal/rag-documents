@@ -1,0 +1,117 @@
+{
+  "source_chunk_file": "sections/J_01_specifications.md",
+  "source_section_file": "sections/J_01_specifications.md",
+  "schema_type": "specs_table",
+  "tables": [
+    {
+      "table_index": 0,
+      "table_title": "Tractor Technical Specifications",
+      "table_sha256": "aa311f4352a299970ff80b78e99252ce38d97ffeb4f3e53c0468c9d6a2ce6ac8",
+      "specs_table": [
+        {"category": "DIMENSION", "parameter": "OVERALL LENGTH", "value_with_units": "175.59 inch (4,460 mm)", "conditions_or_tolerance": "± 5%"},
+        {"category": "DIMENSION", "parameter": "OVERALL WIDTH", "value_with_units": "90.55 inch (2,300 mm)", "conditions_or_tolerance": "± 5%"},
+        {"category": "DIMENSION", "parameter": "OVERALL HEIGHT", "value_with_units": "116.53 inch (2,960 mm)", "conditions_or_tolerance": "± 5%"},
+        {"category": "DIMENSION", "parameter": "MIN. GROUND CLEARANCE", "value_with_units": "20.07 inch (510 mm)", "conditions_or_tolerance": "± 10%"},
+        {"category": "DIMENSION", "parameter": "WEIGHT", "value_with_units": "9,810 lb (4,450 kg)", "conditions_or_tolerance": "± 5%"},
+        {"category": "ENGINE", "parameter": "MANUFACTURER", "value_with_units": "Deutz", "conditions_or_tolerance": null},
+        {"category": "ENGINE", "parameter": "MODEL", "value_with_units": "TCD3.6L4-CFXT95(U)", "conditions_or_tolerance": null},
+        {"category": "ENGINE", "parameter": "DISPLACEMENT", "value_with_units": "3,261 cc", "conditions_or_tolerance": null},
+        {"category": "ENGINE", "parameter": "POWER/ROTATION SPEED", "value_with_units": "95 kW (129 PS) / 2,200 rpm", "conditions_or_tolerance": null},
+        {"category": "TIRE", "parameter": "FRONT", "value_with_units": "380 / 85R24", "conditions_or_tolerance": null},
+        {"category": "TIRE", "parameter": "REAR", "value_with_units": "460 / 85R38", "conditions_or_tolerance": null},
+        {"category": "DRIVE SYSTEM", "parameter": "CLUTCH (DAMPER)", "value_with_units": "WET", "conditions_or_tolerance": null},
+        {"category": "DRIVE SYSTEM", "parameter": "BRAKING", "value_with_units": "HYDRAULIC", "conditions_or_tolerance": null},
+        {"category": "DRIVE SYSTEM", "parameter": "TRANSMISSION TYPE - HYDRAULIC", "value_with_units": "POWER SHUTTLE, POWER SHIFT, POWER MAIN SHIFT, 4WD, PTO", "conditions_or_tolerance": null},
+        {"category": "DRIVE SYSTEM", "parameter": "TRANSMISSION TYPE - MECHANICAL", "value_with_units": "SUB SHIFT", "conditions_or_tolerance": null},
+        {"category": "DRIVE SYSTEM", "parameter": "NUMBER OF SPEED", "value_with_units": "F36 / R36", "conditions_or_tolerance": null},
+        {"category": "DRIVE SYSTEM", "parameter": "TRAVEL SPEED - FORWARD", "value_with_units": "0.14 ~ 21.92 mph", "conditions_or_tolerance": null},
+        {"category": "DRIVE SYSTEM", "parameter": "TRAVEL SPEED - REVERSE", "value_with_units": "0.14 ~ 22.68 mph", "conditions_or_tolerance": null},
+        {"category": "PTO", "parameter": "REVOLUTION", "value_with_units": "540 / 750 / 1,000 rpm", "conditions_or_tolerance": null},
+        {"category": "IMPLEMENT", "parameter": "CONTROL TYPE", "value_with_units": "ELECTRONICALLY CONTROLLED - POSITION/DRAFT", "conditions_or_tolerance": null},
+        {"category": "DRAFT SYSTEM", "parameter": "TYPE", "value_with_units": "SWING DRAWBAR", "conditions_or_tolerance": null}
+      ],
+      "keypoints": [
+        "The tractor overall length is 175.59 inch (4,460 mm) ± 5%.",
+        "The tractor overall width is 90.55 inch (2,300 mm) ± 5%.",
+        "The tractor overall height is 116.53 inch (2,960 mm) ± 5%.",
+        "The tractor minimum ground clearance is 20.07 inch (510 mm) ± 10%.",
+        "The tractor weight is 9,810 lb (4,450 kg) ± 5%.",
+        "The tractor engine manufacturer is Deutz.",
+        "The tractor engine model is TCD3.6L4-CFXT95(U).",
+        "The tractor engine displacement is 3,261 cc.",
+        "The tractor engine rated power and rotation speed is 95 kW (129 PS) at 2,200 rpm.",
+        "The front tire size is 380 / 85R24.",
+        "The rear tire size is 460 / 85R38.",
+        "The drive system clutch (damper) type is wet.",
+        "The tractor braking system type is hydraulic.",
+        "The hydraulic transmission type includes Power Shuttle, Power Shift, Power Main Shift, 4WD, and PTO.",
+        "The mechanical transmission type is Sub Shift.",
+        "The tractor has 36 forward and 36 reverse speeds (F36 / R36).",
+        "The tractor forward travel speed range is 0.14 to 21.92 mph.",
+        "The tractor reverse travel speed range is 0.14 to 22.68 mph.",
+        "The PTO revolution speeds are 540 / 750 / 1,000 rpm.",
+        "The implement control type is electronically controlled position/draft.",
+        "The draft system uses a swing drawbar."
+      ]
+    },
+    {
+      "table_index": 1,
+      "table_title": "Coolant, Oils, and Refrigerant Capacities and Specifications",
+      "table_sha256": "e414bee81ae485e0a7af4899b4b18a5a13515294b1c5388006f68672e5bc0e1d",
+      "specs_table": [
+        {
+          "category": "FLUIDS_CAPACITIES",
+          "parameter": "FUEL",
+          "value_with_units": "50.19 US Gal. (190 l)",
+          "conditions_or_tolerance": "DIESEL (ULTRA LOW SULFUR)"
+        },
+        {
+          "category": "FLUIDS_CAPACITIES",
+          "parameter": "COOLANT",
+          "value_with_units": "4.75 US Gal. (18 l)",
+          "conditions_or_tolerance": "Clean water and anti-freeze mix ratio (Anti-Freeze : Water): Above 5°F (-15°C) = 3.5 : 6.5; 5°F (-15°C) to -13°F (-25°C) = 4 : 6; -13°F (-25°C) to -31°F (-35°C) = 5 : 5; Below -31°F (-35°C) = 6 : 4. Mix ratio may vary depending on product and ambient temperature."
+        },
+        {
+          "category": "FLUIDS_CAPACITIES",
+          "parameter": "ENGINE OIL",
+          "value_with_units": "2.11 US Gal. (8 l)",
+          "conditions_or_tolerance": "TRACTOR ENGINE OIL EQUIVALENT TO API CJ-4 GRADE SAE 15W-40 OR HIGHER"
+        },
+        {
+          "category": "FLUIDS_CAPACITIES",
+          "parameter": "TRANSMISSION OIL",
+          "value_with_units": "26.94 US Gal. (102 l)",
+          "conditions_or_tolerance": "TRACTOR TRANSMISSION AND HYDRAULIC OIL EQUIVALENT TO API GL-4 GRADE (Above -4°F / -20°C: ISO VG 46; Below -4°F / -20°C: ISO VG 32)"
+        },
+        {
+          "category": "FLUIDS_CAPACITIES",
+          "parameter": "FRONT AXLE OIL",
+          "value_with_units": "1.90 US Gal. (7.2 l)",
+          "conditions_or_tolerance": "GEAR OIL EQUIVALENT TO API GL-4 GRADE SAE 80W/90 (Middle point: 1.58 US Gal. / 6 l; Each side of left/right wheel: 0.158 US Gal. / 0.6 l)"
+        },
+        {
+          "category": "FLUIDS_CAPACITIES",
+          "parameter": "DEF (UREA)",
+          "value_with_units": "5.28 US Gal. (20 l)",
+          "conditions_or_tolerance": "EQUIVALENT TO AdBlue®"
+        },
+        {
+          "category": "FLUIDS_CAPACITIES",
+          "parameter": "REFRIGERANT",
+          "value_with_units": "1.32 lb (0.60 kg)",
+          "conditions_or_tolerance": "R134a"
+        }
+      ],
+      "keypoints": [
+        "Fuel tank capacity is 50.19 US Gal. (190 liters) of Ultra Low Sulfur Diesel.",
+        "Coolant capacity is 4.75 US Gal. (18 liters) of clean water and anti-freeze mixture.",
+        "Recommended coolant mix ratios (Anti-Freeze : Water, varying by product and ambient temperature) are: above 5°F (-15°C) = 3.5 : 6.5; 5°F (-15°C) to -13°F (-25°C) = 4 : 6; -13°F (-25°C) to -31°F (-35°C) = 5 : 5; below -31°F (-35°C) = 6 : 4.",
+        "Engine oil capacity is 2.11 US Gal. (8 liters) of tractor engine oil equivalent to API CJ-4 grade SAE 15W-40 or higher.",
+        "Transmission oil capacity is 26.94 US Gal. (102 liters) of tractor transmission and hydraulic oil equivalent to API GL-4 grade (ISO VG 46 above -4°F / -20°C; ISO VG 32 below -4°F / -20°C).",
+        "Front axle oil total capacity is 1.90 US Gal. (7.2 liters) of gear oil equivalent to API GL-4 grade SAE 80W/90, distributed as 1.58 US Gal. (6 liters) in the middle point and 0.158 US Gal. (0.6 liters) in each side of the left and right wheels.",
+        "DEF (Urea) tank capacity is 5.28 US Gal. (20 liters) of fluid equivalent to AdBlue®.",
+        "Air conditioner refrigerant capacity is 1.32 lb (0.60 kg) of R134a."
+      ]
+    }
+  ]
+}

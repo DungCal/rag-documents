@@ -14,6 +14,8 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT))
 
 from rag_index import config  # noqa: E402
+from rag_index.noise_filter import filter_noise  # noqa: E402
+from rag_index.table_transformer import has_html_table_tags, replace_html_tables_in_text  # noqa: E402
 from rag_index.token_counter import count_tokens, get_tokenizer_name  # noqa: E402
 
 SRC_CHUNKS_DIR = REPO_ROOT / config.CHUNKS_DIR
@@ -74,6 +76,8 @@ def main() -> int:
         if not fpath.exists():
             continue
         text = fpath.read_text(encoding="utf-8").strip()
+        if config.TABLE_TRANSFORM_ENABLED:
+            check(not has_html_table_tags(text), f"{cf} still contains raw HTML table tags")
         actual_tok = count_tokens(text)
         max_tok = max(max_tok, actual_tok)
         check(0 < actual_tok <= config.MAX_CHUNK_TOKENS, f"{cf} has {actual_tok} BGE-M3 tokens (limit {config.MAX_CHUNK_TOKENS})")
@@ -117,6 +121,11 @@ def main() -> int:
     for srec in src_records:
         scf = srec["chunk_file"]
         stext = (SRC_CHUNKS_DIR / scf).read_text(encoding="utf-8").strip()
+        if config.NOISE_FILTER_ENABLED:
+            stext = filter_noise(stext).strip()
+        if config.TABLE_TRANSFORM_ENABLED and "<table" in stext.lower():
+            stext, _ = replace_html_tables_in_text(stext, tables_dir=config.TABLES_EXTRACTED_DIR)
+            stext = stext.strip()
         if srec.get("chapter"):
             stext = f"# {srec['chapter']}\n\n{stext}"
         stok = count_tokens(stext)
@@ -137,12 +146,25 @@ def main() -> int:
     check("15. Never remove, modify or repair the ROPS frame." in b02_all_text, "B_02 lost #### preamble item 15!")
     check("#### <THE TRACTOR>" in b02_all_text and "#### <DIESEL FUEL>" in b02_all_text, "B_02 missing #### sub-headings")
 
-    # 4b. E_01 splits into 2 parts with intact HTML tables (zero broken <table> tags)
-    e01_chunks = [r for r in jsonl_records if r.get("parent_chunk_file") == "sections/E_01_maintenance_schedule.md"]
-    check(len(e01_chunks) == 2, f"Expected 2 intact-table parts for E_01, got {len(e01_chunks)}")
-    for r in e01_chunks:
-        txt = (PROC_DIR / r["chunk_file"]).read_text(encoding="utf-8")
-        check(txt.count("<table") == txt.count("</table>") and txt.count("<table") >= 1, f"{r['chunk_file']} has broken <table> tag!")
+    # 4b. E_01 maintenance schedule has keypoints-transformed text and zero raw HTML tables
+    e01_chunks = [
+        r
+        for r in jsonl_records
+        if r["chunk_file"] == "sections/E_01_maintenance_schedule.md"
+        or r.get("parent_chunk_file") == "sections/E_01_maintenance_schedule.md"
+    ]
+    check(len(e01_chunks) >= 1, f"Expected at least 1 processed chunk for E_01, got {len(e01_chunks)}")
+    e01_all_text = "\n".join((PROC_DIR / r["chunk_file"]).read_text(encoding="utf-8") for r in e01_chunks)
+    if config.TABLE_TRANSFORM_ENABLED:
+        check(not has_html_table_tags(e01_all_text), "E_01 still contains raw HTML table tags!")
+        check(
+            "Engine oil and filter" in e01_all_text and "Transmission oil" in e01_all_text,
+            "E_01 missing transformed maintenance schedule keypoints!",
+        )
+    else:
+        for r in e01_chunks:
+            txt = (PROC_DIR / r["chunk_file"]).read_text(encoding="utf-8")
+            check(txt.count("<table") == txt.count("</table>") and txt.count("<table") >= 1, f"{r['chunk_file']} has broken <table> tag!")
 
     # 4c. No duplicated ## heading on unsplit chunks
     a01_txt = (PROC_DIR / "sections/A_01_exterior_view.md").read_text(encoding="utf-8")

@@ -1,0 +1,36 @@
+{
+  "source_chunk_file": "sections/H_04_steering_wheel_troubleshooting.md",
+  "source_section_file": "sections/H_04_steering_wheel_troubleshooting.md",
+  "schema_type": "symptom_fault_matrix",
+  "tables": [
+    {
+      "table_index": 0,
+      "table_title": "Steering Wheel Troubleshooting Matrix",
+      "table_sha256": "0abf7e2d39416262ddf14b881d579934c10f71be3cc19b02d18e8b4af6535d0b",
+      "symptom_fault_matrix": [
+        {
+          "subsystem": "STEERING",
+          "symptom": "The steering wheel feels heavy or vibrates",
+          "cause_remedy_pairs": [
+            {"cause": "Improper toe-in", "remedy": "Adjust toe-in"},
+            {"cause": "Incorrect tire inflation pressure", "remedy": "Set left and right tires to same specified pressure"},
+            {"cause": "Vibration from each connection", "remedy": "Tighten or replace connection"}
+          ]
+        },
+        {
+          "subsystem": "STEERING",
+          "symptom": "The free movement of steering wheel is excessive",
+          "cause_remedy_pairs": [
+            {"cause": "Worn steering wheel shaft", "remedy": "Have it repaired by workshop"},
+            {"cause": "Worn metal parts", "remedy": "Have it repaired by workshop"},
+            {"cause": "Free play from each connection", "remedy": "Tighten free play of each connection"}
+          ]
+        }
+      ],
+      "keypoints": [
+        "Steering troubleshooting — If the steering wheel feels heavy or vibrates: adjust improper toe-in, set left and right tires to the same specified inflation pressure, or tighten/replace vibrating steering connections.",
+        "Steering troubleshooting — If steering wheel free movement is excessive: tighten free play at each connection, or have a worn steering wheel shaft or worn metal parts repaired by a workshop."
+      ]
+    }
+  ]
+}
